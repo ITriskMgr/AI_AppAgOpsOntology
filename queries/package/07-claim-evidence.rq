@@ -1,0 +1,7 @@
+# Which held-out split and limitation support interpretation of the claim?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX ex: <https://leger.ca/aao/example/package#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?claim ?split ?collection ?limit
+WHERE { ?claim a aao:ResearchClaim ; aao:hasLimitation ?limit ; aao:supportedBy/aao:observedOn/aao:usesBenchmark/aao:includes ?split . ?split aao:splitOf ?collection . }

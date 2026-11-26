@@ -1,0 +1,8 @@
+# CQ2. For a sent email: which approval released it, who decided, with what assurance, on which payload hash, and was the payload identical at dispatch?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX afpint: <https://agentflowplus.local/ontology/integration/>
+PREFIX afplife: <https://agentflowplus.local/ontology/lifecycle/>
+PREFIX ex: <https://leger.ca/aao/example/monthly#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?write ?decision ?who ?assurance ?approvedHash ?sentHash (?approvedHash = ?sentHash AS ?identical) WHERE { ?write aao:operationState "confirmed" ; aao:authorizedBy ?decision ; aao:payloadHash ?sentHash . ?decision aao:decidedBy ?who ; aao:withAssurance ?assurance ; aao:payloadHash ?approvedHash . }

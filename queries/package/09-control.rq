@@ -1,0 +1,7 @@
+# Which observed run produced the evidence supporting a risk control?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX ex: <https://leger.ca/aao/example/package#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?risk ?control ?run
+WHERE { ?control aao:mitigates ?risk ; aao:supportedBy ?evidence . ?run aao:yields ?evidence . }

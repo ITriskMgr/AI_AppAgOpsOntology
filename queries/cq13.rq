@@ -1,0 +1,8 @@
+# CQ13. Which triggers can start workflow W, and what is each trigger's missed-run policy?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX afpint: <https://agentflowplus.local/ontology/integration/>
+PREFIX afplife: <https://agentflowplus.local/ontology/lifecycle/>
+PREFIX ex: <https://leger.ca/aao/example/monthly#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?trigger ?policy WHERE { ?trigger aao:startsWorkflow ex:WfMonthly ; aao:missedRunPolicy ?policy . }

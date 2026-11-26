@@ -1,0 +1,7 @@
+# Which model release processed which source collection?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX ex: <https://leger.ca/aao/example/package#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?model ?version ?source
+WHERE { ?inference aao:partOf+ ex:SessionRun ; aao:calledModel ?model ; aao:readsContext/afpai:derivedFrom+ ?source . ?model aao:version ?version . }

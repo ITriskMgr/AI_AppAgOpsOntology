@@ -1,0 +1,6050 @@
+{
+ "id": "aao",
+ "kind": "domain",
+ "version": "0.1.0",
+ "iri": "https://leger.ca/aao/",
+ "order": 100,
+ "label": {
+  "en": "AI Applications, Agents and Operations",
+  "fr": "Applications d'IA, agents et exploitation"
+ },
+ "description": {
+  "en": "Design, governance and operation of AI applications and agents. Extends the AgentFlow+ core.",
+  "fr": "Conception, gouvernance et exploitation des applications d'IA et des agents. Étend le noyau d'AgentFlow+."
+ },
+ "compat": {
+  "requires": {
+   "organization": "1",
+   "process": "1",
+   "ai_delivery": "1",
+   "governance": "1",
+   "information": "1",
+   "integration": "1",
+   "lifecycle": "1",
+   "discovery": "1"
+  },
+  "minApp": "2.0.7"
+ },
+ "classes": [
+  {
+   "term": "AIApplication",
+   "label": {
+    "en": "AI Application",
+    "fr": "Application d'IA"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Versionable software system delivering an AI-enabled use case.",
+    "fr": "Système logiciel versionnable qui offre un cas d'usage fondé sur l'IA."
+   }
+  },
+  {
+   "term": "Adapter",
+   "label": {
+    "en": "Adapter",
+    "fr": "Adaptateur"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Parameter-efficient modification intended for a compatible base model.",
+    "fr": "Modification économe en paramètres destinée à un modèle de base compatible."
+   }
+  },
+  {
+   "term": "AgentHarness",
+   "label": {
+    "en": "Agent Harness",
+    "fr": "Banc d'agent"
+   },
+   "subClassOf": [
+    "aao:Harness"
+   ],
+   "definition": {
+    "en": "Harness that coordinates agent steps, tool access and termination.",
+    "fr": "Banc d'exécution qui coordonne les étapes de l'agent, l'accès aux outils et l'arrêt."
+   }
+  },
+  {
+   "term": "AgentInstance",
+   "label": {
+    "en": "Agent Instance",
+    "fr": "Instance d'agent"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "Instantiated software actor executing an agent definition.",
+    "fr": "Acteur logiciel instancié qui exécute un agent configuré, avec sa propre identité d'exécution."
+   }
+  },
+  {
+   "term": "AgentMessage",
+   "label": {
+    "en": "Agent Message",
+    "fr": "Message d'agent"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Message exchanged between actors in a multi-agent interaction.",
+    "fr": "Message échangé entre des acteurs lors d'une interaction multi-agents."
+   }
+  },
+  {
+   "term": "AgentRun",
+   "label": {
+    "en": "Agent Run",
+    "fr": "Exécution d'agent"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "One execution by an instantiated agent.",
+    "fr": "Une exécution menée par une instance d'agent."
+   }
+  },
+  {
+   "term": "AnnotationScheme",
+   "label": {
+    "en": "Annotation Scheme",
+    "fr": "Schéma d'annotation"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Rules or vocabulary used to assign data labels.",
+    "fr": "Règles ou vocabulaire servant à attribuer des étiquettes aux données."
+   }
+  },
+  {
+   "term": "AnomalyAlert",
+   "label": {
+    "en": "Anomaly alert",
+    "fr": "Alerte d'anomalie"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "A warning raised when behaviour departs from what is expected.",
+    "fr": "Avertissement émis quand un comportement s'écarte de l'attendu."
+   }
+  },
+  {
+   "term": "ApprovalPolicy",
+   "label": {
+    "en": "Approval policy",
+    "fr": "Politique d'approbation"
+   },
+   "subClassOf": [
+    "governance:Policy"
+   ],
+   "definition": {
+    "en": "The rules that say which actions need a human decision and from whom.",
+    "fr": "Règles qui précisent quelles actions exigent une décision humaine et de qui."
+   }
+  },
+  {
+   "term": "ArchitectureInteraction",
+   "label": {
+    "en": "Architecture interaction",
+    "fr": "Interaction d'architecture"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "A declared exchange between two parts of a multi-agent architecture.",
+    "fr": "Échange déclaré entre deux parties d'une architecture multi-agents."
+   }
+  },
+  {
+   "term": "Artifact",
+   "label": {
+    "en": "Artifact",
+    "fr": "Artefact"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "Identifiable information or software item that can be used, released or produced.",
+    "fr": "Élément d'information ou de logiciel identifiable qui peut être utilisé, publié ou produit."
+   }
+  },
+  {
+   "term": "AuditEntry",
+   "label": {
+    "en": "Audit entry",
+    "fr": "Entrée de journal d'audit"
+   },
+   "subClassOf": [
+    "discovery:EvidenceRecord"
+   ],
+   "definition": {
+    "en": "A recorded fact about who did what and when, kept for review.",
+    "fr": "Fait consigné sur qui a fait quoi et quand, conservé pour examen."
+   }
+  },
+  {
+   "term": "AutonomyCeiling",
+   "label": {
+    "en": "Autonomy ceiling",
+    "fr": "Plafond d'autonomie"
+   },
+   "subClassOf": [
+    "governance:Policy"
+   ],
+   "definition": {
+    "en": "The highest autonomy level a scope allows.",
+    "fr": "Niveau d'autonomie le plus élevé qu'une portée permet."
+   }
+  },
+  {
+   "term": "AutonomyLevel",
+   "label": {
+    "en": "Autonomy level",
+    "fr": "Niveau d'autonomie"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "A step on the scale from observing to acting alone.",
+    "fr": "Échelon de l'échelle qui va de l'observation à l'action autonome."
+   }
+  },
+  {
+   "term": "Benchmark",
+   "label": {
+    "en": "Benchmark",
+    "fr": "Banc d'essai"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Defined evaluation tasks, data and scoring procedure.",
+    "fr": "Tâches d'évaluation, données et procédure de notation définies."
+   }
+  },
+  {
+   "term": "Budget",
+   "label": {
+    "en": "Budget",
+    "fr": "Budget"
+   },
+   "subClassOf": [
+    "governance:Control"
+   ],
+   "definition": {
+    "en": "A spending limit over a scope and a period.",
+    "fr": "Limite de dépenses sur une portée et une période."
+   }
+  },
+  {
+   "term": "BudgetReservation",
+   "label": {
+    "en": "Budget reservation",
+    "fr": "Réservation de budget"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "An amount held back from a budget before the work is done.",
+    "fr": "Montant retenu sur un budget avant l'exécution du travail."
+   }
+  },
+  {
+   "term": "BuildRun",
+   "label": {
+    "en": "Build Run",
+    "fr": "Exécution de construction"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "Execution that assembles a release from identified inputs.",
+    "fr": "Exécution qui assemble une version à partir d'intrants identifiés."
+   }
+  },
+  {
+   "term": "Capability",
+   "label": {
+    "en": "Capability",
+    "fr": "Capacité"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "Ability expressed independently of the implementation that realizes it.",
+    "fr": "Aptitude exprimée indépendamment de l'implémentation qui la réalise."
+   }
+  },
+  {
+   "term": "Checkpoint",
+   "label": {
+    "en": "Checkpoint",
+    "fr": "Point de contrôle"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Saved model state at an identified training step.",
+    "fr": "État sauvegardé d'un modèle à une étape d'entraînement identifiée."
+   }
+  },
+  {
+   "term": "ComputeResource",
+   "label": {
+    "en": "Compute Resource",
+    "fr": "Ressource de calcul"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Computing capacity described by hardware or allocation attributes.",
+    "fr": "Capacité de calcul décrite par des attributs matériels ou d'allocation."
+   }
+  },
+  {
+   "term": "Configuration",
+   "label": {
+    "en": "Configuration",
+    "fr": "Configuration"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Versioned settings controlling runtime or experimental behavior.",
+    "fr": "Paramètres versionnés qui commandent le comportement d'exécution ou d'expérience."
+   }
+  },
+  {
+   "term": "ConnectorReceipt",
+   "label": {
+    "en": "Connector receipt",
+    "fr": "Accusé du connecteur"
+   },
+   "subClassOf": [
+    "discovery:EvidenceRecord"
+   ],
+   "definition": {
+    "en": "The proof returned by an outside system that a write was received.",
+    "fr": "Preuve renvoyée par un système externe qu'une écriture a été reçue."
+   }
+  },
+  {
+   "term": "ConsentRecord",
+   "label": {
+    "en": "Consent Record",
+    "fr": "Enregistrement de consentement"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Evidence describing permission for a stated data use.",
+    "fr": "Preuve décrivant l'autorisation d'un usage de données déclaré."
+   }
+  },
+  {
+   "term": "ContextSnapshot",
+   "label": {
+    "en": "Context Snapshot",
+    "fr": "Instantané de contexte"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Record of the inputs actually assembled for one inference.",
+    "fr": "Enregistrement des intrants réellement assemblés pour une inférence."
+   }
+  },
+  {
+   "term": "CostState",
+   "label": {
+    "en": "Cost state",
+    "fr": "État de coût"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "How firm the cost figure of a call is.",
+    "fr": "Degré de fermeté du coût d'un appel."
+   }
+  },
+  {
+   "term": "DataPipeline",
+   "label": {
+    "en": "Data Pipeline",
+    "fr": "Pipeline de données"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Workflow specification for collecting, labeling, transforming or filtering records.",
+    "fr": "Spécification d'un flux qui collecte, étiquette, transforme ou filtre des enregistrements."
+   }
+  },
+  {
+   "term": "DataQualityCheck",
+   "label": {
+    "en": "Data Quality Check",
+    "fr": "Contrôle de qualité des données"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "Examination of quality, leakage, representativeness or contamination.",
+    "fr": "Examen de la qualité, des fuites, de la représentativité ou de la contamination des données."
+   }
+  },
+  {
+   "term": "DataStatement",
+   "label": {
+    "en": "Data Statement",
+    "fr": "Déclaration sur les données"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Documentation of collection, composition, rights and limitations of data.",
+    "fr": "Documentation de la collecte, de la composition, des droits et des limites des données."
+   }
+  },
+  {
+   "term": "DatasetSplit",
+   "label": {
+    "en": "Dataset Split",
+    "fr": "Partition de jeu de données"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Identified selection of records assigned a particular experimental role.",
+    "fr": "Sélection identifiée d'enregistrements à laquelle on a attribué un rôle expérimental."
+   }
+  },
+  {
+   "term": "DecisionRecord",
+   "label": {
+    "en": "Decision record",
+    "fr": "Enregistrement de décision"
+   },
+   "subClassOf": [
+    "discovery:EvidenceRecord"
+   ],
+   "definition": {
+    "en": "The answer a person gave to a request, with the role and the identity assurance.",
+    "fr": "Réponse qu'une personne a donnée à une demande, avec son rôle et l'assurance d'identité."
+   }
+  },
+  {
+   "term": "Delegation",
+   "label": {
+    "en": "Delegation",
+    "fr": "Délégation"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "Assignment of work to another runtime actor.",
+    "fr": "Attribution d'un travail à un autre acteur d'exécution."
+   }
+  },
+  {
+   "term": "DependencyManifest",
+   "label": {
+    "en": "Dependency Manifest",
+    "fr": "Manifeste de dépendances"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Inventory of software, models and other dependencies.",
+    "fr": "Inventaire des logiciels, des modèles et des autres dépendances."
+   }
+  },
+  {
+   "term": "DistillationRun",
+   "label": {
+    "en": "Distillation Run",
+    "fr": "Exécution de distillation"
+   },
+   "subClassOf": [
+    "aao:TrainingRun"
+   ],
+   "definition": {
+    "en": "Training a model with supervision from another model.",
+    "fr": "Entraînement d'un modèle sous la supervision d'un autre modèle."
+   }
+  },
+  {
+   "term": "DriftCheck",
+   "label": {
+    "en": "Drift check",
+    "fr": "Contrôle de dérive"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "A check that compares current behaviour with a baseline.",
+    "fr": "Contrôle qui compare le comportement actuel à une référence."
+   }
+  },
+  {
+   "term": "Embedding",
+   "label": {
+    "en": "Embedding",
+    "fr": "Plongement"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Vector representation derived from an input.",
+    "fr": "Représentation vectorielle dérivée d'un intrant."
+   }
+  },
+  {
+   "term": "EmbeddingModel",
+   "label": {
+    "en": "Embedding Model",
+    "fr": "Modèle de plongement"
+   },
+   "subClassOf": [
+    "aao:Model"
+   ],
+   "definition": {
+    "en": "Model producing vector representations for similarity or downstream tasks.",
+    "fr": "Modèle qui produit des représentations vectorielles pour la similarité ou des tâches en aval."
+   }
+  },
+  {
+   "term": "EmergencyStop",
+   "label": {
+    "en": "Emergency stop",
+    "fr": "Arrêt d'urgence"
+   },
+   "subClassOf": [
+    "governance:Control"
+   ],
+   "definition": {
+    "en": "A switch that halts all agent activity in a scope.",
+    "fr": "Interrupteur qui arrête toute activité d'agent dans une portée."
+   }
+  },
+  {
+   "term": "EngagementMonthlyBudget",
+   "label": {
+    "en": "Engagement monthly budget",
+    "fr": "Budget mensuel de mandat"
+   },
+   "subClassOf": [
+    "aao:Budget"
+   ],
+   "definition": {
+    "en": "The monthly spending limit of one engagement.",
+    "fr": "Limite mensuelle de dépenses d'un mandat."
+   }
+  },
+  {
+   "term": "Environment",
+   "label": {
+    "en": "Environment",
+    "fr": "Environnement"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "Execution context with particular resources, configuration and access boundaries.",
+    "fr": "Contexte d'exécution doté de ressources, d'une configuration et de limites d'accès particulières."
+   }
+  },
+  {
+   "term": "EvaluationHarness",
+   "label": {
+    "en": "Evaluation Harness",
+    "fr": "Banc d'évaluation"
+   },
+   "subClassOf": [
+    "aao:Harness"
+   ],
+   "definition": {
+    "en": "Harness that administers trials and records evaluation results.",
+    "fr": "Banc d'exécution qui administre les essais et consigne les résultats d'évaluation."
+   }
+  },
+  {
+   "term": "EvaluationRubric",
+   "label": {
+    "en": "Evaluation Rubric",
+    "fr": "Grille d'évaluation"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Criteria and scoring anchors used by a human or automated evaluator.",
+    "fr": "Critères et repères de notation utilisés par un évaluateur humain ou automatisé."
+   }
+  },
+  {
+   "term": "EvaluationRun",
+   "label": {
+    "en": "Evaluation Run",
+    "fr": "Exécution d'évaluation"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "Execution that assesses a target against a benchmark or rubric.",
+    "fr": "Exécution qui évalue une cible au regard d'un banc d'essai ou d'une grille."
+   }
+  },
+  {
+   "term": "ExperimentalCondition",
+   "label": {
+    "en": "Experimental Condition",
+    "fr": "Condition expérimentale"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Specification of a treatment or comparison configuration.",
+    "fr": "Spécification d'un traitement ou d'une configuration de comparaison."
+   }
+  },
+  {
+   "term": "FailureMode",
+   "label": {
+    "en": "Failure Mode",
+    "fr": "Mode de défaillance"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Recurring pattern of failure used to classify evaluation or incident evidence.",
+    "fr": "Schéma récurrent de défaillance servant à classer les preuves d'évaluation ou d'incident."
+   }
+  },
+  {
+   "term": "FeedbackReview",
+   "label": {
+    "en": "Feedback Review",
+    "fr": "Revue de rétroaction"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "Examination of feedback from users, evaluators or affected parties.",
+    "fr": "Examen de la rétroaction d'utilisateurs, d'évaluateurs ou de parties touchées."
+   }
+  },
+  {
+   "term": "FineTuningRun",
+   "label": {
+    "en": "Fine Tuning Run",
+    "fr": "Exécution de réglage fin"
+   },
+   "subClassOf": [
+    "aao:TrainingRun"
+   ],
+   "definition": {
+    "en": "Training initialized from an existing model to adapt its behavior.",
+    "fr": "Entraînement lancé à partir d'un modèle existant pour adapter son comportement."
+   }
+  },
+  {
+   "term": "Guardrail",
+   "label": {
+    "en": "Guardrail",
+    "fr": "Garde-fou"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Runtime mechanism that checks or constrains an input, action or output.",
+    "fr": "Mécanisme d'exécution qui vérifie ou contraint un intrant, une action ou un extrant."
+   }
+  },
+  {
+   "term": "Harness",
+   "label": {
+    "en": "Harness",
+    "fr": "Banc d'exécution"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Software that supplies an execution loop, context and instrumentation for a workload.",
+    "fr": "Logiciel qui fournit une boucle d'exécution, un contexte et une instrumentation pour une charge de travail."
+   }
+  },
+  {
+   "term": "HumanDecisionRequest",
+   "label": {
+    "en": "Human decision request",
+    "fr": "Demande de décision humaine"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "A request that asks a person to approve, refuse or answer.",
+    "fr": "Demande qui prie une personne d'approuver, de refuser ou de répondre."
+   }
+  },
+  {
+   "term": "HumanReview",
+   "label": {
+    "en": "Human Review",
+    "fr": "Revue humaine"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "Assessment performed with an identified human reviewer.",
+    "fr": "Évaluation menée avec un réviseur humain identifié."
+   }
+  },
+  {
+   "term": "HyperparameterSet",
+   "label": {
+    "en": "Hyperparameter Set",
+    "fr": "Jeu d'hyperparamètres"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Configuration of learning rate, optimizer, batch size or other training choices.",
+    "fr": "Configuration du taux d'apprentissage, de l'optimiseur, de la taille de lot ou d'autres choix d'entraînement."
+   }
+  },
+  {
+   "term": "Hypothesis",
+   "label": {
+    "en": "Hypothesis",
+    "fr": "Hypothèse"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Testable statement anticipating a relationship or outcome.",
+    "fr": "Énoncé vérifiable qui anticipe une relation ou un résultat."
+   }
+  },
+  {
+   "term": "IdentityAssurance",
+   "label": {
+    "en": "Identity assurance",
+    "fr": "Assurance d'identité"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "How strongly the identity of a decider was established.",
+    "fr": "Degré de certitude avec lequel l'identité d'un décideur a été établie."
+   }
+  },
+  {
+   "term": "ImpactAssessment",
+   "label": {
+    "en": "Impact Assessment",
+    "fr": "Évaluation d'impact"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Assessment of consequences for affected parties or systems.",
+    "fr": "Évaluation des conséquences pour les parties ou les systèmes touchés."
+   }
+  },
+  {
+   "term": "Incident",
+   "label": {
+    "en": "Incident",
+    "fr": "Incident"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "An unplanned event that disrupted or could have disrupted a run.",
+    "fr": "Événement imprévu qui a perturbé, ou aurait pu perturber, une exécution."
+   }
+  },
+  {
+   "term": "InterfaceSchema",
+   "label": {
+    "en": "Interface Schema",
+    "fr": "Schéma d'interface"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Contract describing admissible inputs or outputs at an interface.",
+    "fr": "Contrat qui décrit les intrants ou extrants admissibles à une interface."
+   }
+  },
+  {
+   "term": "KnowledgeGraph",
+   "label": {
+    "en": "Knowledge Graph",
+    "fr": "Graphe de connaissances"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Structured collection of entities and relationships used as knowledge.",
+    "fr": "Ensemble structuré d'entités et de relations utilisé comme connaissance."
+   }
+  },
+  {
+   "term": "LanguageModel",
+   "label": {
+    "en": "Language Model",
+    "fr": "Modèle de langage"
+   },
+   "subClassOf": [
+    "aao:Model"
+   ],
+   "definition": {
+    "en": "Model that assigns or generates representations or sequences of language tokens.",
+    "fr": "Modèle qui attribue ou génère des représentations ou des suites de jetons de langue."
+   }
+  },
+  {
+   "term": "LearningCandidate",
+   "label": {
+    "en": "Learning candidate",
+    "fr": "Candidat d'apprentissage"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "A proposed lesson that waits for review before it joins memory.",
+    "fr": "Leçon proposée qui attend une revue avant d'entrer en mémoire."
+   }
+  },
+  {
+   "term": "LearningMethod",
+   "label": {
+    "en": "Learning Method",
+    "fr": "Méthode d'apprentissage"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Description of a learning procedure such as supervised, self-supervised or reinforcement learning.",
+    "fr": "Description d'une procédure d'apprentissage, par exemple supervisée, auto-supervisée ou par renforcement."
+   }
+  },
+  {
+   "term": "License",
+   "label": {
+    "en": "License",
+    "fr": "Licence"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Terms governing rights to use, modify or distribute an artifact.",
+    "fr": "Conditions qui régissent les droits d'utiliser, de modifier ou de distribuer un artefact."
+   }
+  },
+  {
+   "term": "Limitation",
+   "label": {
+    "en": "Limitation",
+    "fr": "Limite"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Recorded boundary on interpretation or generalization.",
+    "fr": "Borne consignée à l'interprétation ou à la généralisation."
+   }
+  },
+  {
+   "term": "Measurement",
+   "label": {
+    "en": "Measurement",
+    "fr": "Mesure"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Observed value of a metric for an identified activity.",
+    "fr": "Valeur observée d'une métrique pour une activité identifiée."
+   }
+  },
+  {
+   "term": "MemoryEntry",
+   "label": {
+    "en": "Memory entry",
+    "fr": "Entrée de mémoire"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "One item kept in an agent's memory.",
+    "fr": "Un élément conservé dans la mémoire d'un agent."
+   }
+  },
+  {
+   "term": "MemoryPolicy",
+   "label": {
+    "en": "Memory Policy",
+    "fr": "Politique de mémoire"
+   },
+   "subClassOf": [
+    "governance:Policy"
+   ],
+   "definition": {
+    "en": "Rules for reading, writing, retaining or forgetting memory.",
+    "fr": "Règles de lecture, d'écriture, de conservation ou d'oubli de la mémoire."
+   }
+  },
+  {
+   "term": "MemoryStore",
+   "label": {
+    "en": "Memory Store",
+    "fr": "Magasin de mémoire"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Persistent or session-scoped store for information available across steps.",
+    "fr": "Magasin persistant ou limité à une session qui conserve l'information disponible d'une étape à l'autre."
+   }
+  },
+  {
+   "term": "Metric",
+   "label": {
+    "en": "Metric",
+    "fr": "Métrique"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Definition of a measurement, including its interpretation.",
+    "fr": "Définition d'une mesure, y compris son interprétation."
+   }
+  },
+  {
+   "term": "Mission",
+   "label": {
+    "en": "Mission",
+    "fr": "Mission"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "A unit of agent work with an objective, a plan and a budget, run for one engagement.",
+    "fr": "Unité de travail d'agent dotée d'un objectif, d'un plan et d'un budget, exécutée pour un mandat."
+   }
+  },
+  {
+   "term": "MissionArtifact",
+   "label": {
+    "en": "Mission artifact",
+    "fr": "Artefact de mission"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "A file or result that a mission produced.",
+    "fr": "Fichier ou résultat produit par une mission."
+   }
+  },
+  {
+   "term": "MissionBudget",
+   "label": {
+    "en": "Mission budget",
+    "fr": "Budget de mission"
+   },
+   "subClassOf": [
+    "aao:Budget"
+   ],
+   "definition": {
+    "en": "The spending limit of one mission.",
+    "fr": "Limite de dépenses d'une mission."
+   }
+  },
+  {
+   "term": "MissionEvent",
+   "label": {
+    "en": "Mission event",
+    "fr": "Événement de mission"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "A recorded change in the life of a mission.",
+    "fr": "Changement consigné dans la vie d'une mission."
+   }
+  },
+  {
+   "term": "MissionPlan",
+   "label": {
+    "en": "Mission plan",
+    "fr": "Plan de mission"
+   },
+   "subClassOf": [
+    "aao:Plan"
+   ],
+   "definition": {
+    "en": "One version of the ordered tasks of a mission.",
+    "fr": "Une version des tâches ordonnées d'une mission."
+   }
+  },
+  {
+   "term": "MissionTask",
+   "label": {
+    "en": "Mission task",
+    "fr": "Tâche de mission"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "One task in a mission plan.",
+    "fr": "Une tâche d'un plan de mission."
+   }
+  },
+  {
+   "term": "MissionTemplate",
+   "label": {
+    "en": "Mission template",
+    "fr": "Gabarit de mission"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "A reusable definition from which missions are created.",
+    "fr": "Définition réutilisable à partir de laquelle des missions sont créées."
+   }
+  },
+  {
+   "term": "Modality",
+   "label": {
+    "en": "Modality",
+    "fr": "Modalité"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Kind of information consumed or produced, such as text, image, audio or sensor data.",
+    "fr": "Type d'information consommée ou produite, par exemple texte, image, audio ou données de capteurs."
+   }
+  },
+  {
+   "term": "Model",
+   "label": {
+    "en": "Model",
+    "fr": "Modèle"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Identified model artifact usable for inference or training.",
+    "fr": "Artefact de modèle identifié, utilisable pour l'inférence ou l'entraînement; son comportement n'est pas figé par son identifiant."
+   }
+  },
+  {
+   "term": "ModelArchitecture",
+   "label": {
+    "en": "Model architecture",
+    "fr": "Architecture de modèle"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "The structural design of a model, including how its components are arranged.",
+    "fr": "Conception structurelle d'un modèle, y compris l'agencement de ses composants."
+   }
+  },
+  {
+   "term": "ModelBinding",
+   "label": {
+    "en": "Model binding",
+    "fr": "Liaison de modèle"
+   },
+   "subClassOf": [
+    "aao:Configuration"
+   ],
+   "definition": {
+    "en": "The choice of a model, with its settings, made for an agent or a task.",
+    "fr": "Choix d'un modèle, avec ses réglages, fait pour un agent ou une tâche."
+   }
+  },
+  {
+   "term": "ModelCall",
+   "label": {
+    "en": "Model call",
+    "fr": "Appel de modèle"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "One request to a language model, with its token use and cost.",
+    "fr": "Une requête à un modèle de langage, avec sa consommation de jetons et son coût."
+   }
+  },
+  {
+   "term": "ModelCard",
+   "label": {
+    "en": "Model Card",
+    "fr": "Fiche de modèle"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Documentation of model uses, limitations and evaluation evidence.",
+    "fr": "Documentation des usages, des limites et des preuves d'évaluation d'un modèle."
+   }
+  },
+  {
+   "term": "ModelPolicy",
+   "label": {
+    "en": "Model policy",
+    "fr": "Politique de modèles"
+   },
+   "subClassOf": [
+    "governance:Policy"
+   ],
+   "definition": {
+    "en": "The rules on which models may handle which data classifications.",
+    "fr": "Règles qui précisent quels modèles peuvent traiter quelles classifications de données."
+   }
+  },
+  {
+   "term": "ModelProvider",
+   "label": {
+    "en": "Model provider",
+    "fr": "Fournisseur de modèles"
+   },
+   "subClassOf": [
+    "integration:Connector"
+   ],
+   "definition": {
+    "en": "A vendor or local runtime that offers language models.",
+    "fr": "Fournisseur ou environnement local qui offre des modèles de langage."
+   }
+  },
+  {
+   "term": "MonitoringRun",
+   "label": {
+    "en": "Monitoring Run",
+    "fr": "Exécution de surveillance"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "Observation of a system over a specified interval.",
+    "fr": "Observation d'un système sur un intervalle précisé."
+   }
+  },
+  {
+   "term": "MultimodalModel",
+   "label": {
+    "en": "Multimodal Model",
+    "fr": "Modèle multimodal"
+   },
+   "subClassOf": [
+    "aao:Model"
+   ],
+   "definition": {
+    "en": "Model that accepts or produces multiple modalities.",
+    "fr": "Modèle qui accepte ou produit plusieurs modalités."
+   }
+  },
+  {
+   "term": "Occurrence",
+   "label": {
+    "en": "Occurrence",
+    "fr": "Occurrence"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "An event with its own execution identity, observed at a specific time.",
+    "fr": "Événement doté d'une identité d'exécution distincte, observé à un moment précis."
+   }
+  },
+  {
+   "term": "Plan",
+   "label": {
+    "en": "Plan",
+    "fr": "Plan"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Proposed sequence or dependency structure for achieving an objective.",
+    "fr": "Séquence ou structure de dépendances proposée pour atteindre un objectif."
+   }
+  },
+  {
+   "term": "PopulationSlice",
+   "label": {
+    "en": "Population Slice",
+    "fr": "Tranche de population"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Definition of a subset used to study differential performance.",
+    "fr": "Définition d'un sous-ensemble utilisé pour étudier les écarts de performance."
+   }
+  },
+  {
+   "term": "PreprocessingRun",
+   "label": {
+    "en": "Preprocessing Run",
+    "fr": "Exécution de prétraitement"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "Execution of data cleaning, filtering or transformation.",
+    "fr": "Exécution de nettoyage, de filtrage ou de transformation des données."
+   }
+  },
+  {
+   "term": "PromptTemplate",
+   "label": {
+    "en": "Prompt Template",
+    "fr": "Gabarit d'invite"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Parameterized instructions and context supplied to a model.",
+    "fr": "Instructions et contexte paramétrés fournis à un modèle."
+   }
+  },
+  {
+   "term": "Protocol",
+   "label": {
+    "en": "Protocol",
+    "fr": "Protocole"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Interaction contract implemented by communicating components.",
+    "fr": "Contrat d'interaction mis en œuvre par des composants qui communiquent."
+   }
+  },
+  {
+   "term": "Publication",
+   "label": {
+    "en": "Publication",
+    "fr": "Publication"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Research output communicating methods, findings or data.",
+    "fr": "Production de recherche qui communique des méthodes, des résultats ou des données."
+   }
+  },
+  {
+   "term": "QuantizationScheme",
+   "label": {
+    "en": "Quantization Scheme",
+    "fr": "Schéma de quantification"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Representation and precision choices used to compress numerical parameters.",
+    "fr": "Choix de représentation et de précision servant à comprimer des paramètres numériques."
+   }
+  },
+  {
+   "term": "ReplicationStudy",
+   "label": {
+    "en": "Replication Study",
+    "fr": "Étude de réplication"
+   },
+   "subClassOf": [
+    "aao:Study"
+   ],
+   "definition": {
+    "en": "Study attempting to reassess an earlier investigation.",
+    "fr": "Étude qui tente de réévaluer une investigation antérieure."
+   }
+  },
+  {
+   "term": "ResearchClaim",
+   "label": {
+    "en": "Research Claim",
+    "fr": "Énoncé de recherche"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Interpretation linked to supporting evidence and scope.",
+    "fr": "Interprétation reliée à des preuves à l'appui et à une portée."
+   }
+  },
+  {
+   "term": "ResearchMethod",
+   "label": {
+    "en": "Research Method",
+    "fr": "Méthode de recherche"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Description of an experimental, qualitative, observational or mixed method.",
+    "fr": "Description d'une méthode expérimentale, qualitative, observationnelle ou mixte."
+   }
+  },
+  {
+   "term": "ResearchQuestion",
+   "label": {
+    "en": "Research Question",
+    "fr": "Question de recherche"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Question investigated by a study.",
+    "fr": "Question qu'une étude examine."
+   }
+  },
+  {
+   "term": "RetentionPolicy",
+   "label": {
+    "en": "Retention Policy",
+    "fr": "Politique de conservation"
+   },
+   "subClassOf": [
+    "governance:Policy"
+   ],
+   "definition": {
+    "en": "Policy specifying retention periods and disposal rules.",
+    "fr": "Politique qui précise les durées de conservation et les règles de disposition."
+   }
+  },
+  {
+   "term": "Retrieval",
+   "label": {
+    "en": "Retrieval",
+    "fr": "Récupération"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "Selection of items from a corpus or index for downstream use.",
+    "fr": "Sélection d'éléments d'un corpus ou d'un index pour un usage en aval."
+   }
+  },
+  {
+   "term": "RetrievalIndex",
+   "label": {
+    "en": "Retrieval Index",
+    "fr": "Index de récupération"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Searchable representation of a corpus used to select evidence.",
+    "fr": "Représentation interrogeable d'un corpus servant à sélectionner des preuves."
+   }
+  },
+  {
+   "term": "ReviewerCredential",
+   "label": {
+    "en": "Reviewer credential",
+    "fr": "Titre de réviseur"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "The proof that a person may decide on a kind of request.",
+    "fr": "Preuve qu'une personne peut trancher un type de demande."
+   }
+  },
+  {
+   "term": "RewardFunction",
+   "label": {
+    "en": "Reward Function",
+    "fr": "Fonction de récompense"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Rule assigning a reward signal to states, actions or outputs.",
+    "fr": "Règle qui attribue un signal de récompense à des états, des actions ou des extrants."
+   }
+  },
+  {
+   "term": "RiskCriterion",
+   "label": {
+    "en": "Risk criterion",
+    "fr": "Critère de risque"
+   },
+   "subClassOf": [
+    "governance:Control"
+   ],
+   "definition": {
+    "en": "A test used to rate the risk of a write.",
+    "fr": "Critère servant à coter le risque d'une écriture."
+   }
+  },
+  {
+   "term": "RiskScenario",
+   "label": {
+    "en": "Risk Scenario",
+    "fr": "Scénario de risque"
+   },
+   "subClassOf": [
+    "governance:Risk"
+   ],
+   "definition": {
+    "en": "Description of a possible event and its consequences.",
+    "fr": "Description d'un événement possible et de ses conséquences."
+   }
+  },
+  {
+   "term": "Rollback",
+   "label": {
+    "en": "Rollback",
+    "fr": "Retour arrière"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "Action restoring a previously selected deployment state.",
+    "fr": "Action qui rétablit un état de déploiement choisi antérieurement."
+   }
+  },
+  {
+   "term": "RouterPolicy",
+   "label": {
+    "en": "Router policy",
+    "fr": "Politique de routage"
+   },
+   "subClassOf": [
+    "governance:Policy"
+   ],
+   "definition": {
+    "en": "The rules that choose a model tier for a call.",
+    "fr": "Règles qui choisissent un palier de modèle pour un appel."
+   }
+  },
+  {
+   "term": "RouterTier",
+   "label": {
+    "en": "Router tier",
+    "fr": "Palier de routage"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "A named level of a router policy, such as a cheap tier or a strong tier.",
+    "fr": "Niveau nommé d'une politique de routage, par exemple un palier économique ou un palier robuste."
+   }
+  },
+  {
+   "term": "RunLimit",
+   "label": {
+    "en": "Run limit",
+    "fr": "Limite d'exécution"
+   },
+   "subClassOf": [
+    "governance:Control"
+   ],
+   "definition": {
+    "en": "A cap on steps, time or retries for a run.",
+    "fr": "Plafond d'étapes, de temps ou de reprises pour une exécution."
+   }
+  },
+  {
+   "term": "Runbook",
+   "label": {
+    "en": "Runbook",
+    "fr": "Procédure d'exploitation"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Procedure for operating or recovering a service.",
+    "fr": "Procédure pour exploiter ou rétablir un service."
+   }
+  },
+  {
+   "term": "RuntimeImage",
+   "label": {
+    "en": "Runtime Image",
+    "fr": "Image d'exécution"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Captured software environment used to execute a workload.",
+    "fr": "Environnement logiciel capturé servant à exécuter une charge de travail."
+   }
+  },
+  {
+   "term": "ServiceObjective",
+   "label": {
+    "en": "Service Objective",
+    "fr": "Objectif de service"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Measurable service target over a stated window.",
+    "fr": "Cible de service mesurable sur une fenêtre établie."
+   }
+  },
+  {
+   "term": "SkillExecution",
+   "label": {
+    "en": "Skill Execution",
+    "fr": "Exécution de compétence"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "Observed application of a specific skill during execution.",
+    "fr": "Application observée d'une compétence précise pendant une exécution."
+   }
+  },
+  {
+   "term": "SkillManifest",
+   "label": {
+    "en": "Skill Manifest",
+    "fr": "Manifeste de compétence"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Document declaring the identity, purpose and use of a skill package.",
+    "fr": "Document qui déclare l'identité, la finalité et l'usage d'un paquet de compétence."
+   }
+  },
+  {
+   "term": "SourceRevision",
+   "label": {
+    "en": "Source Revision",
+    "fr": "Révision de source"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Identifiable revision of source code.",
+    "fr": "Révision identifiable du code source."
+   }
+  },
+  {
+   "term": "SourceRevocation",
+   "label": {
+    "en": "Source revocation",
+    "fr": "Révocation de source"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "The withdrawal of a source, so that what came from it must be reviewed.",
+    "fr": "Retrait d'une source, de sorte que ce qui en provient doit être revu."
+   }
+  },
+  {
+   "term": "StepExecution",
+   "label": {
+    "en": "Step execution",
+    "fr": "Exécution d'étape"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "The run of one workflow step inside a run.",
+    "fr": "Exécution d'une étape de flux de travail à l'intérieur d'une exécution."
+   }
+  },
+  {
+   "term": "Study",
+   "label": {
+    "en": "Study",
+    "fr": "Étude"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "Investigation addressing one or more research questions.",
+    "fr": "Investigation qui répond à une ou plusieurs questions de recherche."
+   }
+  },
+  {
+   "term": "StudyProtocol",
+   "label": {
+    "en": "Study Protocol",
+    "fr": "Protocole d'étude"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Planned methodology, conditions and analysis criteria for a study.",
+    "fr": "Méthodologie, conditions et critères d'analyse planifiés pour une étude."
+   }
+  },
+  {
+   "term": "SymbolicModel",
+   "label": {
+    "en": "Symbolic Model",
+    "fr": "Modèle symbolique"
+   },
+   "subClassOf": [
+    "aao:Model"
+   ],
+   "definition": {
+    "en": "Model that represents or reasons with explicit symbols and rules.",
+    "fr": "Modèle qui représente ou raisonne avec des symboles et des règles explicites."
+   }
+  },
+  {
+   "term": "TaskAttempt",
+   "label": {
+    "en": "Task attempt",
+    "fr": "Tentative de tâche"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "One try at running a task; a failed try can be followed by another.",
+    "fr": "Une tentative d'exécution d'une tâche; une tentative échouée peut être suivie d'une autre."
+   }
+  },
+  {
+   "term": "TaskSpecification",
+   "label": {
+    "en": "Task Specification",
+    "fr": "Spécification de tâche"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Definition of the prediction, generation, decision or interaction task.",
+    "fr": "Définition de la tâche de prédiction, de génération, de décision ou d'interaction."
+   }
+  },
+  {
+   "term": "TerminationPolicy",
+   "label": {
+    "en": "Termination Policy",
+    "fr": "Politique d'arrêt"
+   },
+   "subClassOf": [
+    "governance:Policy"
+   ],
+   "definition": {
+    "en": "Stopping rule for an agent loop, including step or budget limits.",
+    "fr": "Règle d'arrêt d'une boucle d'agent, y compris les limites d'étapes ou de budget."
+   }
+  },
+  {
+   "term": "ThreatModel",
+   "label": {
+    "en": "Threat Model",
+    "fr": "Modèle de menaces"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Representation of assets, trust boundaries and plausible threats.",
+    "fr": "Représentation des actifs, des frontières de confiance et des menaces plausibles."
+   }
+  },
+  {
+   "term": "Tokenizer",
+   "label": {
+    "en": "Tokenizer",
+    "fr": "Segmenteur"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Versioned mapping between input representations and model tokens.",
+    "fr": "Correspondance versionnée entre des représentations d'intrant et des jetons de modèle."
+   }
+  },
+  {
+   "term": "ToolEffectClass",
+   "label": {
+    "en": "Tool effect class",
+    "fr": "Classe d'effet d'outil"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "The kind of effect a tool can have on the outside world.",
+    "fr": "Type d'effet qu'un outil peut avoir sur le monde extérieur."
+   }
+  },
+  {
+   "term": "ToolGrant",
+   "label": {
+    "en": "Tool grant",
+    "fr": "Autorisation d'outil"
+   },
+   "subClassOf": [
+    "governance:PermissionRequirement"
+   ],
+   "definition": {
+    "en": "A permission that lets an agent, an instance or a person use one tool in a scope.",
+    "fr": "Permission qui autorise un agent, une instance ou une personne à utiliser un outil dans une portée."
+   }
+  },
+  {
+   "term": "ToolInvocation",
+   "label": {
+    "en": "Tool invocation",
+    "fr": "Invocation d'outil"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "One use of a tool during a run.",
+    "fr": "Un usage d'un outil pendant une exécution."
+   }
+  },
+  {
+   "term": "Trace",
+   "label": {
+    "en": "Trace",
+    "fr": "Trace"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Correlated record of the steps and events of a run.",
+    "fr": "Enregistrement corrélé des étapes et des événements d'une exécution."
+   }
+  },
+  {
+   "term": "TrainingHarness",
+   "label": {
+    "en": "Training Harness",
+    "fr": "Banc d'entraînement"
+   },
+   "subClassOf": [
+    "aao:Harness"
+   ],
+   "definition": {
+    "en": "Harness that coordinates model fitting and checkpoint capture.",
+    "fr": "Banc d'exécution qui coordonne l'ajustement du modèle et la capture des points de contrôle."
+   }
+  },
+  {
+   "term": "TrainingRun",
+   "label": {
+    "en": "Training Run",
+    "fr": "Exécution d'entraînement"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "Execution that fits model parameters from data.",
+    "fr": "Exécution qui ajuste les paramètres d'un modèle à partir de données."
+   }
+  },
+  {
+   "term": "Trial",
+   "label": {
+    "en": "Trial",
+    "fr": "Essai"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "Individual execution under a specified experimental condition.",
+    "fr": "Exécution individuelle sous une condition expérimentale précisée."
+   }
+  },
+  {
+   "term": "Trigger",
+   "label": {
+    "en": "Trigger",
+    "fr": "Déclencheur"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "A schedule or event that starts a workflow.",
+    "fr": "Calendrier ou événement qui démarre un flux de travail."
+   }
+  },
+  {
+   "term": "UncertaintyEstimate",
+   "label": {
+    "en": "Uncertainty Estimate",
+    "fr": "Estimation d'incertitude"
+   },
+   "subClassOf": [
+    "aao:Artifact"
+   ],
+   "definition": {
+    "en": "Description of variation or uncertainty associated with a finding.",
+    "fr": "Description de la variation ou de l'incertitude associée à un résultat."
+   }
+  },
+  {
+   "term": "WriteOperation",
+   "label": {
+    "en": "Write operation",
+    "fr": "Opération d'écriture"
+   },
+   "subClassOf": [
+    "aao:Occurrence"
+   ],
+   "definition": {
+    "en": "A change sent to an outside system, with a key that prevents doing it twice.",
+    "fr": "Modification envoyée à un système externe, avec une clé qui évite de la faire deux fois."
+   }
+  },
+  {
+   "term": "WriteRiskLevel",
+   "label": {
+    "en": "Write risk level",
+    "fr": "Niveau de risque d'écriture"
+   },
+   "subClassOf": [
+    "organization:Thing"
+   ],
+   "definition": {
+    "en": "A rating of how risky a write to an outside system is.",
+    "fr": "Cote du risque d'une écriture dans un système externe."
+   }
+  }
+ ],
+ "properties": [
+  {
+   "term": "acceptsModality",
+   "kind": "object",
+   "label": {
+    "en": "accepts Modality",
+    "fr": "accepte la modalité"
+   },
+   "domain": [
+    "aao:Model"
+   ],
+   "range": [
+    "aao:Modality"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies a supported input modality.",
+    "fr": "Désigne une modalité d'entrée prise en charge."
+   }
+  },
+  {
+   "term": "actualCost",
+   "kind": "datatype",
+   "label": {
+    "en": "actual cost",
+    "fr": "coût réel"
+   },
+   "domain": [
+    "aao:ModelCall"
+   ],
+   "range": [
+    "xsd:decimal"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The cost that was in fact charged.",
+    "fr": "Coût effectivement facturé."
+   }
+  },
+  {
+   "term": "addresses",
+   "kind": "object",
+   "label": {
+    "en": "addresses",
+    "fr": "répond à"
+   },
+   "domain": [
+    "aao:Study"
+   ],
+   "range": [
+    "aao:ResearchQuestion"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the question investigated.",
+    "fr": "Désigne la question examinée."
+   }
+  },
+  {
+   "term": "answeredBy",
+   "kind": "object",
+   "label": {
+    "en": "answered by",
+    "fr": "a reçu réponse de"
+   },
+   "domain": [
+    "aao:HumanDecisionRequest"
+   ],
+   "range": [
+    "aao:DecisionRecord"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a request to the decision record that answers it.",
+    "fr": "Relie une demande à l'enregistrement de décision qui y répond."
+   }
+  },
+  {
+   "term": "appliedAutonomy",
+   "kind": "object",
+   "label": {
+    "en": "applied autonomy",
+    "fr": "autonomie appliquée"
+   },
+   "domain": [
+    "aao:StepExecution"
+   ],
+   "range": [
+    "aao:AutonomyLevel"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Records the autonomy level that applied to a step execution.",
+    "fr": "Consigne le niveau d'autonomie qui s'est appliqué à une exécution d'étape."
+   }
+  },
+  {
+   "term": "appliesMethod",
+   "kind": "object",
+   "label": {
+    "en": "applies Method",
+    "fr": "applique la méthode"
+   },
+   "domain": [
+    "aao:TrainingRun"
+   ],
+   "range": [
+    "aao:LearningMethod"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Records the learning procedure actually applied.",
+    "fr": "Consigne la procédure d'apprentissage réellement appliquée."
+   }
+  },
+  {
+   "term": "approvedForClassification",
+   "kind": "object",
+   "label": {
+    "en": "approved for classification",
+    "fr": "approuvé pour la classification"
+   },
+   "domain": [
+    "aao:ModelPolicy"
+   ],
+   "range": [
+    "information:DataClassification"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "documented"
+    ],
+    "autoAccept": []
+   },
+   "definition": {
+    "en": "Links a model policy to a data classification the model may handle.",
+    "fr": "Relie une politique de modèles à une classification de données que le modèle peut traiter."
+   }
+  },
+  {
+   "term": "approvesProvider",
+   "kind": "object",
+   "label": {
+    "en": "approves provider",
+    "fr": "approuve le fournisseur"
+   },
+   "domain": [
+    "aao:ModelPolicy"
+   ],
+   "range": [
+    "aao:ModelProvider"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a model policy to a model provider it allows.",
+    "fr": "Relie une politique de modèles à un fournisseur de modèles qu'elle permet."
+   }
+  },
+  {
+   "term": "assesses",
+   "kind": "object",
+   "label": {
+    "en": "assesses",
+    "fr": "évalue"
+   },
+   "domain": [
+    "aao:EvaluationRun"
+   ],
+   "range": [
+    "aao:Artifact"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the artifact under evaluation.",
+    "fr": "Désigne l'artefact évalué."
+   }
+  },
+  {
+   "term": "attemptNumber",
+   "kind": "datatype",
+   "label": {
+    "en": "attempt number",
+    "fr": "numéro de tentative"
+   },
+   "domain": [
+    "aao:TaskAttempt"
+   ],
+   "range": [
+    "xsd:integer"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The position of an attempt among the tries of a task.",
+    "fr": "Rang d'une tentative parmi les essais d'une tâche."
+   }
+  },
+  {
+   "term": "attemptOf",
+   "kind": "object",
+   "label": {
+    "en": "attempt of",
+    "fr": "tentative de"
+   },
+   "domain": [
+    "aao:TaskAttempt"
+   ],
+   "range": [
+    "aao:MissionTask"
+   ],
+   "cardinality": "1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links an attempt to the task it tries.",
+    "fr": "Relie une tentative à la tâche qu'elle essaie."
+   }
+  },
+  {
+   "term": "authorizedBy",
+   "kind": "object",
+   "label": {
+    "en": "authorized by",
+    "fr": "autorisée par"
+   },
+   "domain": [
+    "aao:WriteOperation",
+    "aao:ToolInvocation"
+   ],
+   "range": [
+    "aao:DecisionRecord"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a write operation or a tool invocation to the decision that allowed it.",
+    "fr": "Relie une opération d'écriture ou une invocation d'outil à la décision qui l'a permise."
+   }
+  },
+  {
+   "term": "bindsModel",
+   "kind": "object",
+   "label": {
+    "en": "binds model",
+    "fr": "lie le modèle"
+   },
+   "domain": [
+    "aao:ModelBinding"
+   ],
+   "range": [
+    "aao:Model"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a model binding to the model it selects.",
+    "fr": "Relie une liaison de modèle au modèle qu'elle choisit."
+   }
+  },
+  {
+   "term": "boundToModel",
+   "kind": "object",
+   "label": {
+    "en": "bound to model",
+    "fr": "lié au modèle"
+   },
+   "domain": [
+    "ai_delivery:Agent",
+    "aao:Mission"
+   ],
+   "range": [
+    "aao:ModelBinding"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a thing to the model binding it uses.",
+    "fr": "Relie un élément à la liaison de modèle qu'il utilise."
+   }
+  },
+  {
+   "term": "calledModel",
+   "kind": "object",
+   "label": {
+    "en": "called model",
+    "fr": "a appelé le modèle"
+   },
+   "domain": [
+    "aao:ModelCall"
+   ],
+   "range": [
+    "aao:Model"
+   ],
+   "cardinality": "1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a model call to the model that answered it.",
+    "fr": "Relie un appel de modèle au modèle qui y a répondu."
+   }
+  },
+  {
+   "term": "cappedBy",
+   "kind": "object",
+   "label": {
+    "en": "capped by",
+    "fr": "plafonné par"
+   },
+   "domain": [
+    "organization:Engagement",
+    "ai_delivery:Agent"
+   ],
+   "range": [
+    "aao:AutonomyCeiling"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a scope to the autonomy ceiling that limits it.",
+    "fr": "Relie une portée au plafond d'autonomie qui la limite."
+   }
+  },
+  {
+   "term": "classifiedRisk",
+   "kind": "object",
+   "label": {
+    "en": "classified risk",
+    "fr": "risque coté"
+   },
+   "domain": [
+    "aao:WriteOperation"
+   ],
+   "range": [
+    "aao:WriteRiskLevel"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a write operation to its risk level.",
+    "fr": "Relie une opération d'écriture à son niveau de risque."
+   }
+  },
+  {
+   "term": "classifiesFailure",
+   "kind": "object",
+   "label": {
+    "en": "classifies Failure",
+    "fr": "classe la défaillance"
+   },
+   "domain": [
+    "aao:Incident"
+   ],
+   "range": [
+    "aao:FailureMode"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "reported",
+     "documented",
+     "inferred"
+    ],
+    "autoAccept": []
+   },
+   "definition": {
+    "en": "Classifies an observed operational failure.",
+    "fr": "Classe une défaillance opérationnelle observée."
+   }
+  },
+  {
+   "term": "comparesWith",
+   "kind": "object",
+   "label": {
+    "en": "compares With",
+    "fr": "se compare à"
+   },
+   "domain": [
+    "aao:ExperimentalCondition"
+   ],
+   "range": [
+    "aao:ExperimentalCondition"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the reference condition for comparison.",
+    "fr": "Désigne la condition de référence de la comparaison."
+   }
+  },
+  {
+   "term": "correlationId",
+   "kind": "datatype",
+   "label": {
+    "en": "correlation id",
+    "fr": "identifiant de corrélation"
+   },
+   "domain": [
+    "aao:Occurrence"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "An identifier that ties related records together.",
+    "fr": "Identifiant qui relie des enregistrements apparentés."
+   }
+  },
+  {
+   "term": "credentialForRole",
+   "kind": "object",
+   "label": {
+    "en": "credential for role",
+    "fr": "titre pour le rôle"
+   },
+   "domain": [
+    "aao:ReviewerCredential"
+   ],
+   "range": [
+    "organization:Role"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a reviewer credential to the role it qualifies for.",
+    "fr": "Relie un titre de réviseur au rôle auquel il habilite."
+   }
+  },
+  {
+   "term": "currency",
+   "kind": "datatype",
+   "label": {
+    "en": "currency",
+    "fr": "devise"
+   },
+   "domain": [
+    "aao:Budget",
+    "aao:ModelCall",
+    "aao:BudgetReservation"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The currency of a cost or budget figure.",
+    "fr": "Devise d'un coût ou d'un budget."
+   }
+  },
+  {
+   "term": "decidableByRole",
+   "kind": "object",
+   "label": {
+    "en": "decidable by role",
+    "fr": "décidable par le rôle"
+   },
+   "domain": [
+    "aao:ApprovalPolicy",
+    "aao:HumanDecisionRequest"
+   ],
+   "range": [
+    "organization:Role"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Names a role that may decide a kind of request.",
+    "fr": "Désigne un rôle qui peut trancher un type de demande."
+   }
+  },
+  {
+   "term": "decidedAt",
+   "kind": "datatype",
+   "label": {
+    "en": "decided at",
+    "fr": "décidé à"
+   },
+   "domain": [
+    "aao:DecisionRecord"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The time a decision was given.",
+    "fr": "Moment où une décision a été rendue."
+   }
+  },
+  {
+   "term": "decidedBy",
+   "kind": "object",
+   "label": {
+    "en": "decided by",
+    "fr": "décidé par"
+   },
+   "domain": [
+    "aao:DecisionRecord"
+   ],
+   "range": [
+    "organization:Stakeholder"
+   ],
+   "cardinality": "1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a decision record to the person who decided.",
+    "fr": "Relie un enregistrement de décision à la personne qui a décidé."
+   }
+  },
+  {
+   "term": "decidedInRole",
+   "kind": "object",
+   "label": {
+    "en": "decided in role",
+    "fr": "décidé dans le rôle"
+   },
+   "domain": [
+    "aao:DecisionRecord"
+   ],
+   "range": [
+    "organization:Role"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a decision record to the role in which the person decided.",
+    "fr": "Relie un enregistrement de décision au rôle dans lequel la personne a décidé."
+   }
+  },
+  {
+   "term": "declaresTool",
+   "kind": "object",
+   "label": {
+    "en": "declares Tool",
+    "fr": "déclare l'outil"
+   },
+   "domain": [
+    "ai_delivery:Skill"
+   ],
+   "range": [
+    "integration:MCPTool",
+    "integration:APIOperation"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Declares a tool a skill is designed to use.",
+    "fr": "Déclare un outil que la compétence est conçue pour utiliser."
+   }
+  },
+  {
+   "term": "delegatedTo",
+   "kind": "object",
+   "label": {
+    "en": "delegated To",
+    "fr": "déléguée à"
+   },
+   "domain": [
+    "aao:Delegation"
+   ],
+   "range": [
+    "aao:AgentInstance"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the agent receiving delegated work.",
+    "fr": "Désigne l'agent qui reçoit le travail délégué."
+   }
+  },
+  {
+   "term": "deploys",
+   "kind": "object",
+   "label": {
+    "en": "deploys",
+    "fr": "déploie"
+   },
+   "domain": [
+    "lifecycle:Deployment"
+   ],
+   "range": [
+    "aao:Artifact",
+    "lifecycle:Release"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the deployed artifact.",
+    "fr": "Désigne l'artefact ou la version déployée."
+   }
+  },
+  {
+   "term": "digest",
+   "kind": "datatype",
+   "label": {
+    "en": "digest",
+    "fr": "empreinte"
+   },
+   "domain": [
+    "aao:Artifact"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Records a content digest with its algorithm identifier.",
+    "fr": "Consigne une empreinte de contenu avec l'identifiant de son algorithme."
+   }
+  },
+  {
+   "term": "drawsOnBudget",
+   "kind": "object",
+   "label": {
+    "en": "draws on budget",
+    "fr": "puise dans le budget"
+   },
+   "domain": [
+    "aao:BudgetReservation",
+    "aao:ModelCall"
+   ],
+   "range": [
+    "aao:Budget"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a reservation or call to the budget it draws on.",
+    "fr": "Relie une réservation ou un appel au budget dans lequel il puise."
+   }
+  },
+  {
+   "term": "effectKind",
+   "kind": "datatype",
+   "label": {
+    "en": "effect kind",
+    "fr": "genre d'effet"
+   },
+   "domain": [
+    "aao:MissionTask",
+    "aao:WriteOperation"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The kind of effect a task or a write has.",
+    "fr": "Genre d'effet d'une tâche ou d'une écriture."
+   }
+  },
+  {
+   "term": "emitsModality",
+   "kind": "object",
+   "label": {
+    "en": "emits Modality",
+    "fr": "émet la modalité"
+   },
+   "domain": [
+    "aao:Model"
+   ],
+   "range": [
+    "aao:Modality"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies a supported output modality.",
+    "fr": "Désigne une modalité de sortie produite."
+   }
+  },
+  {
+   "term": "endedAt",
+   "kind": "datatype",
+   "label": {
+    "en": "ended At",
+    "fr": "terminée à"
+   },
+   "domain": [
+    "aao:Occurrence"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Records the end instant.",
+    "fr": "Consigne l'instant de fin."
+   }
+  },
+  {
+   "term": "errorClass",
+   "kind": "datatype",
+   "label": {
+    "en": "error class",
+    "fr": "classe d'erreur"
+   },
+   "domain": [
+    "aao:TaskAttempt",
+    "aao:ToolInvocation"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The class of an error, for example transient or permanent.",
+    "fr": "Classe d'une erreur, par exemple transitoire ou permanente."
+   }
+  },
+  {
+   "term": "estimatedMaxCost",
+   "kind": "datatype",
+   "label": {
+    "en": "estimated max cost",
+    "fr": "coût maximal estimé"
+   },
+   "domain": [
+    "aao:BudgetReservation",
+    "aao:ModelCall"
+   ],
+   "range": [
+    "xsd:decimal"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The most a call or reservation is expected to cost.",
+    "fr": "Maximum que devrait coûter un appel ou une réservation."
+   }
+  },
+  {
+   "term": "evaluatesTask",
+   "kind": "object",
+   "label": {
+    "en": "evaluates Task",
+    "fr": "évalue la tâche"
+   },
+   "domain": [
+    "aao:Benchmark"
+   ],
+   "range": [
+    "aao:TaskSpecification"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies a task covered by a benchmark.",
+    "fr": "Désigne une tâche couverte par un banc d'essai."
+   }
+  },
+  {
+   "term": "executedAsRun",
+   "kind": "object",
+   "label": {
+    "en": "executed as run",
+    "fr": "exécutée comme exécution"
+   },
+   "domain": [
+    "aao:TaskAttempt"
+   ],
+   "range": [
+    "lifecycle:Run"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links an attempt to the run that carried it out.",
+    "fr": "Relie une tentative à l'exécution qui l'a réalisée."
+   }
+  },
+  {
+   "term": "executesStep",
+   "kind": "object",
+   "label": {
+    "en": "executes step",
+    "fr": "exécute l'étape"
+   },
+   "domain": [
+    "aao:StepExecution"
+   ],
+   "range": [
+    "ai_delivery:WorkflowStep"
+   ],
+   "cardinality": "1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a step execution to the workflow step it runs.",
+    "fr": "Relie une exécution d'étape à l'étape de flux qu'elle exécute."
+   }
+  },
+  {
+   "term": "executorKind",
+   "kind": "datatype",
+   "label": {
+    "en": "executor kind",
+    "fr": "genre d'exécutant"
+   },
+   "domain": [
+    "aao:MissionTask",
+    "aao:StepExecution"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The kind of worker that runs or ran a task or step.",
+    "fr": "Genre d'exécutant qui réalise ou a réalisé une tâche ou une étape."
+   }
+  },
+  {
+   "term": "expiresAt",
+   "kind": "datatype",
+   "label": {
+    "en": "expires at",
+    "fr": "expire à"
+   },
+   "domain": [
+    "aao:HumanDecisionRequest",
+    "aao:ToolGrant",
+    "aao:MemoryEntry"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The time after which a request or grant no longer applies.",
+    "fr": "Moment après lequel une demande ou une autorisation ne s'applique plus."
+   }
+  },
+  {
+   "term": "exposes",
+   "kind": "object",
+   "label": {
+    "en": "exposes",
+    "fr": "expose"
+   },
+   "domain": [
+    "integration:Connector"
+   ],
+   "range": [
+    "integration:MCPTool",
+    "integration:APIOperation"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies a tool exposed by a connector.",
+    "fr": "Désigne un outil exposé par un connecteur."
+   }
+  },
+  {
+   "term": "failoverOf",
+   "kind": "object",
+   "label": {
+    "en": "failover of",
+    "fr": "reprise de"
+   },
+   "domain": [
+    "aao:ModelCall"
+   ],
+   "range": [
+    "aao:ModelCall"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a model call to the earlier call whose failure it replaced.",
+    "fr": "Relie un appel de modèle à l'appel antérieur dont il a pris la relève après un échec."
+   }
+  },
+  {
+   "term": "fenceToken",
+   "kind": "datatype",
+   "label": {
+    "en": "fence token",
+    "fr": "jeton d'exclusion"
+   },
+   "domain": [
+    "aao:TaskAttempt"
+   ],
+   "range": [
+    "xsd:integer"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "A number that stops an older worker from overwriting newer work.",
+    "fr": "Nombre qui empêche un exécutant plus ancien d'écraser un travail plus récent."
+   }
+  },
+  {
+   "term": "grantee",
+   "kind": "object",
+   "label": {
+    "en": "grantee",
+    "fr": "bénéficiaire"
+   },
+   "domain": [
+    "aao:ToolGrant"
+   ],
+   "range": [
+    "ai_delivery:Agent",
+    "aao:AgentInstance",
+    "organization:Stakeholder"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the actor authorized by a grant.",
+    "fr": "Désigne l'agent, l'instance ou la personne que l'autorisation habilite."
+   }
+  },
+  {
+   "term": "grantsTool",
+   "kind": "object",
+   "label": {
+    "en": "grants tool",
+    "fr": "accorde l'outil"
+   },
+   "domain": [
+    "aao:ToolGrant"
+   ],
+   "range": [
+    "integration:MCPTool",
+    "integration:APIOperation"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a tool grant to the tool it permits.",
+    "fr": "Relie une autorisation d'outil à l'outil qu'elle permet."
+   }
+  },
+  {
+   "term": "hasAutonomyLevel",
+   "kind": "object",
+   "label": {
+    "en": "has autonomy level",
+    "fr": "a pour niveau d'autonomie"
+   },
+   "domain": [
+    "ai_delivery:Agent",
+    "aao:AgentInstance"
+   ],
+   "range": [
+    "aao:AutonomyLevel"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links an agent to its autonomy level.",
+    "fr": "Relie un agent à son niveau d'autonomie."
+   }
+  },
+  {
+   "term": "hasCostState",
+   "kind": "object",
+   "label": {
+    "en": "has cost state",
+    "fr": "a pour état de coût"
+   },
+   "domain": [
+    "aao:ModelCall"
+   ],
+   "range": [
+    "aao:CostState"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a model call to the firmness of its cost.",
+    "fr": "Relie un appel de modèle à la fermeté de son coût."
+   }
+  },
+  {
+   "term": "hasEffectClass",
+   "kind": "object",
+   "label": {
+    "en": "has effect class",
+    "fr": "a pour classe d'effet"
+   },
+   "domain": [
+    "integration:MCPTool",
+    "integration:APIOperation"
+   ],
+   "range": [
+    "aao:ToolEffectClass"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a tool to its effect class.",
+    "fr": "Relie un outil à sa classe d'effet."
+   }
+  },
+  {
+   "term": "hasLicense",
+   "kind": "object",
+   "label": {
+    "en": "has License",
+    "fr": "a pour licence"
+   },
+   "domain": [
+    "aao:Artifact"
+   ],
+   "range": [
+    "aao:License"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "reported",
+     "documented",
+     "inferred"
+    ],
+    "autoAccept": []
+   },
+   "definition": {
+    "en": "Identifies applicable usage terms.",
+    "fr": "Désigne les conditions d'utilisation applicables."
+   }
+  },
+  {
+   "term": "hasLimitation",
+   "kind": "object",
+   "label": {
+    "en": "has Limitation",
+    "fr": "a pour limite"
+   },
+   "domain": [
+    "aao:ResearchClaim"
+   ],
+   "range": [
+    "aao:Limitation"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "reported",
+     "documented",
+     "inferred"
+    ],
+    "autoAccept": []
+   },
+   "definition": {
+    "en": "States a limit on interpretation.",
+    "fr": "Énonce une borne à l'interprétation."
+   }
+  },
+  {
+   "term": "hasManifest",
+   "kind": "object",
+   "label": {
+    "en": "has Manifest",
+    "fr": "a pour manifeste"
+   },
+   "domain": [
+    "ai_delivery:Skill"
+   ],
+   "range": [
+    "aao:SkillManifest"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the manifest for a skill release.",
+    "fr": "Désigne le manifeste d'une version de compétence."
+   }
+  },
+  {
+   "term": "hasModelArchitecture",
+   "kind": "object",
+   "label": {
+    "en": "has model architecture",
+    "fr": "a pour architecture de modèle"
+   },
+   "domain": [
+    "aao:Model"
+   ],
+   "range": [
+    "aao:ModelArchitecture"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Records the architectural design of a model.",
+    "fr": "Consigne la conception architecturale d'un modèle."
+   }
+  },
+  {
+   "term": "hasOwner",
+   "kind": "object",
+   "label": {
+    "en": "has Owner",
+    "fr": "a pour responsable"
+   },
+   "domain": [
+    "organization:Thing"
+   ],
+   "range": [
+    "organization:Stakeholder",
+    "organization:Organization"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "reported",
+     "documented",
+     "inferred"
+    ],
+    "autoAccept": []
+   },
+   "definition": {
+    "en": "Identifies the accountable owner.",
+    "fr": "Désigne le responsable désigné."
+   }
+  },
+  {
+   "term": "hasParameters",
+   "kind": "object",
+   "label": {
+    "en": "has Parameters",
+    "fr": "a pour paramètres"
+   },
+   "domain": [
+    "aao:TrainingRun"
+   ],
+   "range": [
+    "aao:HyperparameterSet"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Captures training hyperparameter settings.",
+    "fr": "Consigne les réglages d'hyperparamètres d'un entraînement."
+   }
+  },
+  {
+   "term": "hasPlanVersion",
+   "kind": "object",
+   "label": {
+    "en": "has plan version",
+    "fr": "a pour version de plan"
+   },
+   "domain": [
+    "aao:Mission"
+   ],
+   "range": [
+    "aao:MissionPlan"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a mission to one of its plan versions.",
+    "fr": "Relie une mission à l'une de ses versions de plan."
+   }
+  },
+  {
+   "term": "hasStepExecution",
+   "kind": "object",
+   "label": {
+    "en": "has step execution",
+    "fr": "a pour exécution d'étape"
+   },
+   "domain": [
+    "lifecycle:Run"
+   ],
+   "range": [
+    "aao:StepExecution"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a run to one of its step executions.",
+    "fr": "Relie une exécution à l'une de ses exécutions d'étape."
+   }
+  },
+  {
+   "term": "hasTier",
+   "kind": "object",
+   "label": {
+    "en": "has tier",
+    "fr": "a pour palier"
+   },
+   "domain": [
+    "aao:RouterPolicy"
+   ],
+   "range": [
+    "aao:RouterTier"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a router policy to a tier.",
+    "fr": "Relie une politique de routage à un palier."
+   }
+  },
+  {
+   "term": "hasUncertainty",
+   "kind": "object",
+   "label": {
+    "en": "has Uncertainty",
+    "fr": "a pour incertitude"
+   },
+   "domain": [
+    "aao:Measurement"
+   ],
+   "range": [
+    "aao:UncertaintyEstimate"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Associates an uncertainty estimate with an observation.",
+    "fr": "Associe une estimation d'incertitude à une observation."
+   }
+  },
+  {
+   "term": "holdsCredential",
+   "kind": "object",
+   "label": {
+    "en": "holds credential",
+    "fr": "détient le titre"
+   },
+   "domain": [
+    "organization:Stakeholder"
+   ],
+   "range": [
+    "aao:ReviewerCredential"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a person to a reviewer credential.",
+    "fr": "Relie une personne à un titre de réviseur."
+   }
+  },
+  {
+   "term": "holdsGrant",
+   "kind": "object",
+   "label": {
+    "en": "holds grant",
+    "fr": "détient l'autorisation"
+   },
+   "domain": [
+    "ai_delivery:Agent",
+    "aao:AgentInstance",
+    "organization:Stakeholder"
+   ],
+   "range": [
+    "aao:ToolGrant"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links an agent or person to a tool grant.",
+    "fr": "Relie un agent ou une personne à une autorisation d'outil."
+   }
+  },
+  {
+   "term": "idempotencyKey",
+   "kind": "datatype",
+   "label": {
+    "en": "idempotency key",
+    "fr": "clé d'idempotence"
+   },
+   "domain": [
+    "aao:WriteOperation"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "A key that lets a write be sent again without doing it twice.",
+    "fr": "Clé qui permet de renvoyer une écriture sans la faire deux fois."
+   }
+  },
+  {
+   "term": "implementsProtocol",
+   "kind": "object",
+   "label": {
+    "en": "implements Protocol",
+    "fr": "met en œuvre le protocole"
+   },
+   "domain": [
+    "integration:Connector"
+   ],
+   "range": [
+    "aao:Protocol"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Names the communications contract of a connector.",
+    "fr": "Nomme le contrat de communication d'un connecteur."
+   }
+  },
+  {
+   "term": "imposedBy",
+   "kind": "object",
+   "label": {
+    "en": "imposed by",
+    "fr": "imposée par"
+   },
+   "domain": [
+    "aao:StepExecution"
+   ],
+   "range": [
+    "ai_delivery:Agent",
+    "ai_delivery:WorkflowStep",
+    "ai_delivery:Workflow",
+    "aao:AutonomyCeiling"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Names what set the applied autonomy: the agent, the node, the workflow or the global setting.",
+    "fr": "Désigne ce qui a fixé l'autonomie appliquée : l'agent, le nœud, le flux de travail ou le réglage global."
+   }
+  },
+  {
+   "term": "inEnvironment",
+   "kind": "object",
+   "label": {
+    "en": "in Environment",
+    "fr": "dans l'environnement"
+   },
+   "domain": [
+    "aao:Occurrence"
+   ],
+   "range": [
+    "aao:Environment"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the environment of execution.",
+    "fr": "Désigne l'environnement d'exécution."
+   }
+  },
+  {
+   "term": "incidentAbout",
+   "kind": "object",
+   "label": {
+    "en": "incident about",
+    "fr": "incident au sujet de"
+   },
+   "domain": [
+    "aao:Incident"
+   ],
+   "range": [
+    "organization:Thing"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links an incident to the thing it concerns.",
+    "fr": "Relie un incident à l'élément qu'il concerne."
+   }
+  },
+  {
+   "term": "incidentStatus",
+   "kind": "datatype",
+   "label": {
+    "en": "incident status",
+    "fr": "statut de l'incident"
+   },
+   "domain": [
+    "aao:Incident"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The status of an incident.",
+    "fr": "Statut d'un incident."
+   }
+  },
+  {
+   "term": "includes",
+   "kind": "object",
+   "label": {
+    "en": "includes",
+    "fr": "inclut"
+   },
+   "domain": [
+    "aao:Artifact",
+    "lifecycle:Release"
+   ],
+   "range": [
+    "aao:Artifact"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies a structural part of an artifact.",
+    "fr": "Désigne une partie structurelle d'un artefact ou d'une version."
+   }
+  },
+  {
+   "term": "informedBy",
+   "kind": "object",
+   "label": {
+    "en": "informed by",
+    "fr": "éclairée par"
+   },
+   "domain": [
+    "aao:LearningCandidate"
+   ],
+   "range": [
+    "discovery:EvidenceRecord"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a learning candidate to the evidence behind it.",
+    "fr": "Relie un candidat d'apprentissage aux preuves qui le fondent."
+   }
+  },
+  {
+   "term": "inputHash",
+   "kind": "datatype",
+   "label": {
+    "en": "input hash",
+    "fr": "empreinte de l'intrant"
+   },
+   "domain": [
+    "aao:ToolInvocation",
+    "aao:ModelCall",
+    "aao:StepExecution"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "A hash of the input given.",
+    "fr": "Empreinte de l'intrant fourni."
+   }
+  },
+  {
+   "term": "inputSchema",
+   "kind": "object",
+   "label": {
+    "en": "input Schema",
+    "fr": "schéma d'entrée"
+   },
+   "domain": [
+    "integration:MCPTool",
+    "integration:APIOperation"
+   ],
+   "range": [
+    "aao:InterfaceSchema"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Describes a tool input contract.",
+    "fr": "Décrit le contrat d'entrée d'un outil."
+   }
+  },
+  {
+   "term": "inputTokens",
+   "kind": "datatype",
+   "label": {
+    "en": "input tokens",
+    "fr": "jetons d'entrée"
+   },
+   "domain": [
+    "aao:ModelCall"
+   ],
+   "range": [
+    "xsd:integer"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The number of input tokens of a model call.",
+    "fr": "Nombre de jetons d'entrée d'un appel de modèle."
+   }
+  },
+  {
+   "term": "instantiates",
+   "kind": "object",
+   "label": {
+    "en": "instantiates",
+    "fr": "instancie"
+   },
+   "domain": [
+    "aao:AgentInstance"
+   ],
+   "range": [
+    "ai_delivery:Agent"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the agent definition of a runtime actor.",
+    "fr": "Désigne l'agent configuré dont un acteur d'exécution est l'instance."
+   }
+  },
+  {
+   "term": "instantiatesTemplate",
+   "kind": "object",
+   "label": {
+    "en": "instantiates template",
+    "fr": "instancie le gabarit"
+   },
+   "domain": [
+    "aao:Mission"
+   ],
+   "range": [
+    "aao:MissionTemplate"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a mission to the template it came from.",
+    "fr": "Relie une mission au gabarit dont elle provient."
+   }
+  },
+  {
+   "term": "invocationOf",
+   "kind": "object",
+   "label": {
+    "en": "invocation of",
+    "fr": "invocation de"
+   },
+   "domain": [
+    "aao:ToolInvocation"
+   ],
+   "range": [
+    "integration:MCPTool",
+    "integration:APIOperation"
+   ],
+   "cardinality": "1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a tool invocation to the tool used.",
+    "fr": "Relie une invocation d'outil à l'outil utilisé."
+   }
+  },
+  {
+   "term": "leaseUntil",
+   "kind": "datatype",
+   "label": {
+    "en": "lease until",
+    "fr": "bail jusqu'à"
+   },
+   "domain": [
+    "aao:TaskAttempt"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The time until which a worker holds an attempt.",
+    "fr": "Moment jusqu'auquel un exécutant détient une tentative."
+   }
+  },
+  {
+   "term": "metric",
+   "kind": "object",
+   "label": {
+    "en": "metric",
+    "fr": "métrique"
+   },
+   "domain": [
+    "aao:Measurement"
+   ],
+   "range": [
+    "aao:Metric"
+   ],
+   "cardinality": "1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the metric definition.",
+    "fr": "Désigne la définition de la métrique."
+   }
+  },
+  {
+   "term": "missedRunPolicy",
+   "kind": "datatype",
+   "label": {
+    "en": "missed run policy",
+    "fr": "politique d'exécution manquée"
+   },
+   "domain": [
+    "aao:Trigger"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "What a trigger does when a run was missed.",
+    "fr": "Ce que fait un déclencheur quand une exécution a été manquée."
+   }
+  },
+  {
+   "term": "missionStatus",
+   "kind": "datatype",
+   "label": {
+    "en": "mission status",
+    "fr": "statut de la mission"
+   },
+   "domain": [
+    "aao:Mission"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The status of a mission.",
+    "fr": "Statut d'une mission."
+   }
+  },
+  {
+   "term": "mitigates",
+   "kind": "object",
+   "label": {
+    "en": "mitigates",
+    "fr": "atténue"
+   },
+   "domain": [
+    "governance:Control"
+   ],
+   "range": [
+    "aao:RiskScenario"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "reported",
+     "documented",
+     "inferred"
+    ],
+    "autoAccept": []
+   },
+   "definition": {
+    "en": "Links a control to the risk it addresses.",
+    "fr": "Relie un contrôle au risque qu'il traite."
+   }
+  },
+  {
+   "term": "modelId",
+   "kind": "datatype",
+   "label": {
+    "en": "model id",
+    "fr": "identifiant du modèle"
+   },
+   "domain": [
+    "aao:Model"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The identifier a provider gives a model.",
+    "fr": "Identifiant qu'un fournisseur donne à un modèle."
+   }
+  },
+  {
+   "term": "observedModelCall",
+   "kind": "object",
+   "label": {
+    "en": "observed model call",
+    "fr": "appel de modèle observé"
+   },
+   "domain": [
+    "aao:StepExecution"
+   ],
+   "range": [
+    "aao:ModelCall"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a step execution to a model call made during it.",
+    "fr": "Relie une exécution d'étape à un appel de modèle fait pendant celle-ci."
+   }
+  },
+  {
+   "term": "observedOn",
+   "kind": "object",
+   "label": {
+    "en": "observed On",
+    "fr": "observée sur"
+   },
+   "domain": [
+    "aao:Measurement"
+   ],
+   "range": [
+    "aao:Occurrence"
+   ],
+   "cardinality": "1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the activity to which the measured value applies.",
+    "fr": "Désigne l'occurrence à laquelle la valeur mesurée s'applique."
+   }
+  },
+  {
+   "term": "offeredBy",
+   "kind": "object",
+   "label": {
+    "en": "offered by",
+    "fr": "offert par"
+   },
+   "domain": [
+    "aao:Model"
+   ],
+   "range": [
+    "aao:ModelProvider"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a model to the provider that offers it.",
+    "fr": "Relie un modèle au fournisseur qui l'offre."
+   }
+  },
+  {
+   "term": "offersSkill",
+   "kind": "object",
+   "label": {
+    "en": "offers Skill",
+    "fr": "offre la compétence"
+   },
+   "domain": [
+    "ai_delivery:Agent"
+   ],
+   "range": [
+    "ai_delivery:Skill"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Declares a skill available to an agent design.",
+    "fr": "Déclare une compétence disponible pour la conception d'un agent."
+   }
+  },
+  {
+   "term": "onSlice",
+   "kind": "object",
+   "label": {
+    "en": "on Slice",
+    "fr": "sur la tranche"
+   },
+   "domain": [
+    "aao:Measurement"
+   ],
+   "range": [
+    "aao:PopulationSlice"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the population subset for a measurement.",
+    "fr": "Désigne le sous-ensemble de population visé par une mesure."
+   }
+  },
+  {
+   "term": "operationState",
+   "kind": "datatype",
+   "label": {
+    "en": "operation state",
+    "fr": "état de l'opération"
+   },
+   "domain": [
+    "aao:WriteOperation"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The state of a write operation.",
+    "fr": "État d'une opération d'écriture."
+   }
+  },
+  {
+   "term": "outcome",
+   "kind": "datatype",
+   "label": {
+    "en": "outcome",
+    "fr": "issue"
+   },
+   "domain": [
+    "aao:Occurrence",
+    "aao:DecisionRecord"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Records an activity outcome such as approved, denied or succeeded.",
+    "fr": "Consigne l'issue d'une occurrence ou d'une décision, par exemple approuvée, refusée ou réussie."
+   }
+  },
+  {
+   "term": "outputHash",
+   "kind": "datatype",
+   "label": {
+    "en": "output hash",
+    "fr": "empreinte du résultat"
+   },
+   "domain": [
+    "aao:ToolInvocation",
+    "aao:ModelCall"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "A hash of the result returned.",
+    "fr": "Empreinte du résultat renvoyé."
+   }
+  },
+  {
+   "term": "outputSchema",
+   "kind": "object",
+   "label": {
+    "en": "output Schema",
+    "fr": "schéma de sortie"
+   },
+   "domain": [
+    "integration:MCPTool",
+    "integration:APIOperation"
+   ],
+   "range": [
+    "aao:InterfaceSchema"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Describes a tool response contract.",
+    "fr": "Décrit le contrat de réponse d'un outil."
+   }
+  },
+  {
+   "term": "outputTokens",
+   "kind": "datatype",
+   "label": {
+    "en": "output tokens",
+    "fr": "jetons de sortie"
+   },
+   "domain": [
+    "aao:ModelCall"
+   ],
+   "range": [
+    "xsd:integer"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The number of output tokens of a model call.",
+    "fr": "Nombre de jetons de sortie d'un appel de modèle."
+   }
+  },
+  {
+   "term": "partOf",
+   "kind": "object",
+   "label": {
+    "en": "part Of",
+    "fr": "fait partie de"
+   },
+   "domain": [
+    "aao:Occurrence"
+   ],
+   "range": [
+    "aao:Occurrence"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies an enclosing execution or study.",
+    "fr": "Désigne l'exécution ou l'étude englobante."
+   }
+  },
+  {
+   "term": "payloadHash",
+   "kind": "datatype",
+   "label": {
+    "en": "payload hash",
+    "fr": "empreinte de la charge utile"
+   },
+   "domain": [
+    "aao:WriteOperation",
+    "aao:ToolInvocation",
+    "aao:DecisionRecord"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "A hash of the data sent or approved.",
+    "fr": "Empreinte des données envoyées ou approuvées."
+   }
+  },
+  {
+   "term": "performedBy",
+   "kind": "object",
+   "label": {
+    "en": "performed By",
+    "fr": "exécutée par"
+   },
+   "domain": [
+    "aao:Occurrence"
+   ],
+   "range": [
+    "aao:AgentInstance",
+    "organization:Stakeholder",
+    "organization:Organization"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Attributes an observed activity to a participating actor.",
+    "fr": "Attribue une occurrence observée à un acteur participant."
+   }
+  },
+  {
+   "term": "performedInvocation",
+   "kind": "object",
+   "label": {
+    "en": "performed invocation",
+    "fr": "a effectué l'invocation"
+   },
+   "domain": [
+    "aao:StepExecution"
+   ],
+   "range": [
+    "aao:ToolInvocation"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a step execution to a tool invocation made during it.",
+    "fr": "Relie une exécution d'étape à une invocation d'outil faite pendant celle-ci."
+   }
+  },
+  {
+   "term": "planVersion",
+   "kind": "datatype",
+   "label": {
+    "en": "plan version",
+    "fr": "version du plan"
+   },
+   "domain": [
+    "aao:MissionPlan"
+   ],
+   "range": [
+    "xsd:integer"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The version number of a mission plan.",
+    "fr": "Numéro de version d'un plan de mission."
+   }
+  },
+  {
+   "term": "plansTask",
+   "kind": "object",
+   "label": {
+    "en": "plans task",
+    "fr": "planifie la tâche"
+   },
+   "domain": [
+    "aao:MissionPlan"
+   ],
+   "range": [
+    "aao:MissionTask"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a plan to a task it contains.",
+    "fr": "Relie un plan à une tâche qu'il contient."
+   }
+  },
+  {
+   "term": "precedes",
+   "kind": "object",
+   "label": {
+    "en": "precedes",
+    "fr": "précède"
+   },
+   "domain": [
+    "ai_delivery:WorkflowStep"
+   ],
+   "range": [
+    "ai_delivery:WorkflowStep"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Declares an ordering dependency between steps.",
+    "fr": "Déclare une dépendance d'ordre entre des étapes."
+   }
+  },
+  {
+   "term": "priceRevision",
+   "kind": "datatype",
+   "label": {
+    "en": "price revision",
+    "fr": "révision des prix"
+   },
+   "domain": [
+    "aao:ModelCall"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The version of the price list used.",
+    "fr": "Version de la liste de prix utilisée."
+   }
+  },
+  {
+   "term": "providerId",
+   "kind": "datatype",
+   "label": {
+    "en": "provider id",
+    "fr": "identifiant du fournisseur"
+   },
+   "domain": [
+    "aao:ModelProvider"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The identifier of a model provider.",
+    "fr": "Identifiant d'un fournisseur de modèles."
+   }
+  },
+  {
+   "term": "pursues",
+   "kind": "object",
+   "label": {
+    "en": "pursues",
+    "fr": "poursuit"
+   },
+   "domain": [
+    "ai_delivery:Agent"
+   ],
+   "range": [
+    "organization:BusinessObjective"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Associates an agent design with an intended outcome.",
+    "fr": "Associe la conception d'un agent à un résultat visé."
+   }
+  },
+  {
+   "term": "raisedRequest",
+   "kind": "object",
+   "label": {
+    "en": "raised request",
+    "fr": "a soulevé la demande"
+   },
+   "domain": [
+    "aao:StepExecution"
+   ],
+   "range": [
+    "aao:HumanDecisionRequest"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a step execution to a human decision request it raised.",
+    "fr": "Relie une exécution d'étape à une demande de décision humaine qu'elle a soulevée."
+   }
+  },
+  {
+   "term": "readsContext",
+   "kind": "object",
+   "label": {
+    "en": "reads Context",
+    "fr": "lit le contexte"
+   },
+   "domain": [
+    "aao:ModelCall"
+   ],
+   "range": [
+    "aao:ContextSnapshot"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the context presented at inference.",
+    "fr": "Désigne le contexte présenté lors de l'appel au modèle."
+   }
+  },
+  {
+   "term": "realizes",
+   "kind": "object",
+   "label": {
+    "en": "realizes",
+    "fr": "réalise"
+   },
+   "domain": [
+    "aao:Artifact"
+   ],
+   "range": [
+    "aao:Capability"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies an ability implemented by the subject.",
+    "fr": "Désigne une aptitude mise en œuvre par le sujet."
+   }
+  },
+  {
+   "term": "reasoningTokens",
+   "kind": "datatype",
+   "label": {
+    "en": "reasoning tokens",
+    "fr": "jetons de raisonnement"
+   },
+   "domain": [
+    "aao:ModelCall"
+   ],
+   "range": [
+    "xsd:integer"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The number of reasoning tokens of a model call.",
+    "fr": "Nombre de jetons de raisonnement d'un appel de modèle."
+   }
+  },
+  {
+   "term": "recordsWrite",
+   "kind": "object",
+   "label": {
+    "en": "records write",
+    "fr": "consigne l'écriture"
+   },
+   "domain": [
+    "aao:ToolInvocation"
+   ],
+   "range": [
+    "aao:WriteOperation"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a tool invocation to the write operation it caused.",
+    "fr": "Relie une invocation d'outil à l'opération d'écriture qu'elle a causée."
+   }
+  },
+  {
+   "term": "replicates",
+   "kind": "object",
+   "label": {
+    "en": "replicates",
+    "fr": "réplique"
+   },
+   "domain": [
+    "aao:ReplicationStudy"
+   ],
+   "range": [
+    "aao:Study"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies an earlier study being reassessed.",
+    "fr": "Désigne l'étude antérieure qu'on réévalue."
+   }
+  },
+  {
+   "term": "requestKind",
+   "kind": "datatype",
+   "label": {
+    "en": "request kind",
+    "fr": "genre de demande"
+   },
+   "domain": [
+    "aao:HumanDecisionRequest"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The kind of a human decision request.",
+    "fr": "Genre d'une demande de décision humaine."
+   }
+  },
+  {
+   "term": "requestStatus",
+   "kind": "datatype",
+   "label": {
+    "en": "request status",
+    "fr": "statut de la demande"
+   },
+   "domain": [
+    "aao:HumanDecisionRequest"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The status of a human decision request.",
+    "fr": "Statut d'une demande de décision humaine."
+   }
+  },
+  {
+   "term": "reservationState",
+   "kind": "datatype",
+   "label": {
+    "en": "reservation state",
+    "fr": "état de la réservation"
+   },
+   "domain": [
+    "aao:BudgetReservation"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The state of a budget reservation.",
+    "fr": "État d'une réservation de budget."
+   }
+  },
+  {
+   "term": "reservedFor",
+   "kind": "object",
+   "label": {
+    "en": "reserved for",
+    "fr": "réservé pour"
+   },
+   "domain": [
+    "aao:BudgetReservation"
+   ],
+   "range": [
+    "aao:ModelCall",
+    "aao:TaskAttempt"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a budget reservation to the call or task it was held for.",
+    "fr": "Relie une réservation de budget à l'appel ou à la tâche pour lesquels elle a été retenue."
+   }
+  },
+  {
+   "term": "restores",
+   "kind": "object",
+   "label": {
+    "en": "restores",
+    "fr": "rétablit"
+   },
+   "domain": [
+    "aao:Rollback"
+   ],
+   "range": [
+    "lifecycle:Deployment"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the earlier deployment selected for restoration.",
+    "fr": "Désigne le déploiement antérieur choisi pour le rétablissement."
+   }
+  },
+  {
+   "term": "retryClass",
+   "kind": "datatype",
+   "label": {
+    "en": "retry class",
+    "fr": "classe de reprise"
+   },
+   "domain": [
+    "aao:MissionTask",
+    "aao:TaskAttempt"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "How a failed step may be retried.",
+    "fr": "Manière dont une étape échouée peut être reprise."
+   }
+  },
+  {
+   "term": "revision",
+   "kind": "datatype",
+   "label": {
+    "en": "revision",
+    "fr": "révision"
+   },
+   "domain": [
+    "organization:Thing"
+   ],
+   "range": [
+    "xsd:integer"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "A revision counter of a record.",
+    "fr": "Compteur de révisions d'un enregistrement."
+   }
+  },
+  {
+   "term": "revokesSource",
+   "kind": "object",
+   "label": {
+    "en": "revokes source",
+    "fr": "révoque la source"
+   },
+   "domain": [
+    "aao:SourceRevocation"
+   ],
+   "range": [
+    "information:Document"
+   ],
+   "cardinality": "1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a source revocation to the source withdrawn.",
+    "fr": "Relie une révocation de source à la source retirée."
+   }
+  },
+  {
+   "term": "rootCause",
+   "kind": "object",
+   "label": {
+    "en": "root cause",
+    "fr": "cause première"
+   },
+   "domain": [
+    "aao:Incident"
+   ],
+   "range": [
+    "organization:Thing"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links an incident to its root cause.",
+    "fr": "Relie un incident à sa cause première."
+   }
+  },
+  {
+   "term": "routedBy",
+   "kind": "object",
+   "label": {
+    "en": "routed by",
+    "fr": "acheminé par"
+   },
+   "domain": [
+    "aao:ModelBinding"
+   ],
+   "range": [
+    "aao:RouterPolicy"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a binding to the router policy that chooses its model.",
+    "fr": "Relie une liaison à la politique de routage qui choisit son modèle."
+   }
+  },
+  {
+   "term": "runsWith",
+   "kind": "object",
+   "label": {
+    "en": "runs With",
+    "fr": "s'exécute avec"
+   },
+   "domain": [
+    "aao:Occurrence"
+   ],
+   "range": [
+    "aao:Harness"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the harness used for this execution.",
+    "fr": "Désigne le banc d'exécution utilisé pour cette exécution."
+   }
+  },
+  {
+   "term": "scopeEnvironment",
+   "kind": "object",
+   "label": {
+    "en": "scope Environment",
+    "fr": "environnement de portée"
+   },
+   "domain": [
+    "aao:ToolGrant"
+   ],
+   "range": [
+    "aao:Environment"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the environment in which a grant applies.",
+    "fr": "Désigne l'environnement où une autorisation s'applique."
+   }
+  },
+  {
+   "term": "scopedToEngagement",
+   "kind": "object",
+   "label": {
+    "en": "scoped to engagement",
+    "fr": "rattaché au mandat"
+   },
+   "domain": [
+    "aao:Mission",
+    "aao:Budget",
+    "aao:Incident",
+    "aao:ToolGrant"
+   ],
+   "range": [
+    "organization:Engagement"
+   ],
+   "cardinality": "1",
+   "review": {
+    "bases": [
+     "reported",
+     "documented",
+     "inferred"
+    ],
+    "autoAccept": []
+   },
+   "definition": {
+    "en": "Links an operational record to the one engagement it belongs to.",
+    "fr": "Relie un enregistrement opérationnel au seul mandat auquel il appartient."
+   }
+  },
+  {
+   "term": "seed",
+   "kind": "datatype",
+   "label": {
+    "en": "seed",
+    "fr": "graine"
+   },
+   "domain": [
+    "aao:Trial"
+   ],
+   "range": [
+    "xsd:integer"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Records the random seed for an experimental trial.",
+    "fr": "Consigne la graine aléatoire d'un essai expérimental."
+   }
+  },
+  {
+   "term": "settledByReceipt",
+   "kind": "object",
+   "label": {
+    "en": "settled by receipt",
+    "fr": "réglée par l'accusé"
+   },
+   "domain": [
+    "aao:WriteOperation"
+   ],
+   "range": [
+    "aao:ConnectorReceipt"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a write operation to the connector receipt that closes it.",
+    "fr": "Relie une opération d'écriture à l'accusé du connecteur qui la clôt."
+   }
+  },
+  {
+   "term": "splitOf",
+   "kind": "object",
+   "label": {
+    "en": "split Of",
+    "fr": "partition de"
+   },
+   "domain": [
+    "aao:DatasetSplit"
+   ],
+   "range": [
+    "information:Dataset"
+   ],
+   "cardinality": "1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the parent collection of a split.",
+    "fr": "Désigne l'ensemble parent d'une partition."
+   }
+  },
+  {
+   "term": "splitRole",
+   "kind": "datatype",
+   "label": {
+    "en": "split Role",
+    "fr": "rôle de partition"
+   },
+   "domain": [
+    "aao:DatasetSplit"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the experimental role such as training or held-out test.",
+    "fr": "Désigne le rôle expérimental, par exemple entraînement ou test réservé."
+   }
+  },
+  {
+   "term": "startedAt",
+   "kind": "datatype",
+   "label": {
+    "en": "started At",
+    "fr": "démarrée à"
+   },
+   "domain": [
+    "aao:Occurrence"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Records the start instant.",
+    "fr": "Consigne l'instant de début."
+   }
+  },
+  {
+   "term": "startsWorkflow",
+   "kind": "object",
+   "label": {
+    "en": "starts workflow",
+    "fr": "démarre le flux"
+   },
+   "domain": [
+    "aao:Trigger"
+   ],
+   "range": [
+    "ai_delivery:Workflow"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a trigger to the workflow it starts.",
+    "fr": "Relie un déclencheur au flux de travail qu'il démarre."
+   }
+  },
+  {
+   "term": "supportedBy",
+   "kind": "object",
+   "label": {
+    "en": "supported By",
+    "fr": "appuyé par"
+   },
+   "domain": [
+    "aao:Artifact"
+   ],
+   "range": [
+    "aao:Artifact"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "reported",
+     "documented",
+     "inferred"
+    ],
+    "autoAccept": []
+   },
+   "definition": {
+    "en": "Identifies evidence or results supporting an assertion.",
+    "fr": "Désigne les preuves ou les résultats qui appuient une assertion."
+   }
+  },
+  {
+   "term": "targets",
+   "kind": "object",
+   "label": {
+    "en": "targets",
+    "fr": "vise"
+   },
+   "domain": [
+    "aao:AnomalyAlert"
+   ],
+   "range": [
+    "organization:Thing"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the monitored entity about which an alert was raised.",
+    "fr": "Désigne l'entité surveillée sur laquelle une alerte a été émise."
+   }
+  },
+  {
+   "term": "taskDependsOnTask",
+   "kind": "object",
+   "label": {
+    "en": "task depends on task",
+    "fr": "tâche dépend de la tâche"
+   },
+   "domain": [
+    "aao:MissionTask"
+   ],
+   "range": [
+    "aao:MissionTask"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Says that a task cannot start before another task has finished.",
+    "fr": "Indique qu'une tâche ne peut commencer avant la fin d'une autre."
+   }
+  },
+  {
+   "term": "taskState",
+   "kind": "datatype",
+   "label": {
+    "en": "task state",
+    "fr": "état de la tâche"
+   },
+   "domain": [
+    "aao:MissionTask",
+    "aao:TaskAttempt"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The state of a task or attempt, such as pending, running, failed or done.",
+    "fr": "État d'une tâche ou d'une tentative, par exemple en attente, en cours, échouée ou terminée."
+   }
+  },
+  {
+   "term": "tests",
+   "kind": "object",
+   "label": {
+    "en": "tests",
+    "fr": "met à l'épreuve"
+   },
+   "domain": [
+    "aao:Study"
+   ],
+   "range": [
+    "aao:Hypothesis"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies a hypothesis examined.",
+    "fr": "Désigne l'hypothèse examinée."
+   }
+  },
+  {
+   "term": "thinkingMode",
+   "kind": "datatype",
+   "label": {
+    "en": "thinking mode",
+    "fr": "mode de réflexion"
+   },
+   "domain": [
+    "aao:ModelBinding",
+    "aao:ModelCall"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The reasoning mode requested from a model.",
+    "fr": "Mode de raisonnement demandé à un modèle."
+   }
+  },
+  {
+   "term": "triggerKind",
+   "kind": "datatype",
+   "label": {
+    "en": "trigger kind",
+    "fr": "genre de déclencheur"
+   },
+   "domain": [
+    "aao:Trigger"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "The kind of a trigger.",
+    "fr": "Genre d'un déclencheur."
+   }
+  },
+  {
+   "term": "triggeredBy",
+   "kind": "object",
+   "label": {
+    "en": "triggered By",
+    "fr": "déclenchée par"
+   },
+   "domain": [
+    "aao:Occurrence"
+   ],
+   "range": [
+    "aao:Occurrence"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies an activity which prompted this activity.",
+    "fr": "Désigne l'occurrence qui a provoqué celle-ci."
+   }
+  },
+  {
+   "term": "underCondition",
+   "kind": "object",
+   "label": {
+    "en": "under Condition",
+    "fr": "sous la condition"
+   },
+   "domain": [
+    "aao:Trial"
+   ],
+   "range": [
+    "aao:ExperimentalCondition"
+   ],
+   "cardinality": "1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the treatment applied in a trial.",
+    "fr": "Désigne le traitement appliqué dans un essai."
+   }
+  },
+  {
+   "term": "underGrant",
+   "kind": "object",
+   "label": {
+    "en": "under Grant",
+    "fr": "sous l'autorisation"
+   },
+   "domain": [
+    "aao:ToolInvocation"
+   ],
+   "range": [
+    "aao:ToolGrant"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the authorization asserted for a call.",
+    "fr": "Désigne l'autorisation invoquée pour un appel."
+   }
+  },
+  {
+   "term": "unit",
+   "kind": "datatype",
+   "label": {
+    "en": "unit",
+    "fr": "unité"
+   },
+   "domain": [
+    "aao:Metric"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Names the measurement unit or scale.",
+    "fr": "Nomme l'unité ou l'échelle de mesure."
+   }
+  },
+  {
+   "term": "uses",
+   "kind": "object",
+   "label": {
+    "en": "uses",
+    "fr": "utilise"
+   },
+   "domain": [
+    "aao:Occurrence"
+   ],
+   "range": [
+    "aao:Artifact"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Records an artifact actually used by an activity.",
+    "fr": "Consigne un artefact réellement utilisé par une occurrence."
+   }
+  },
+  {
+   "term": "usesBenchmark",
+   "kind": "object",
+   "label": {
+    "en": "uses Benchmark",
+    "fr": "utilise le banc d'essai"
+   },
+   "domain": [
+    "aao:EvaluationRun"
+   ],
+   "range": [
+    "aao:Benchmark"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the evaluation procedure administered.",
+    "fr": "Désigne la procédure d'évaluation administrée."
+   }
+  },
+  {
+   "term": "usesMethod",
+   "kind": "object",
+   "label": {
+    "en": "uses Method",
+    "fr": "utilise la méthode"
+   },
+   "domain": [
+    "aao:Study"
+   ],
+   "range": [
+    "aao:ResearchMethod"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies a research method adopted in a study.",
+    "fr": "Désigne une méthode de recherche adoptée dans une étude."
+   }
+  },
+  {
+   "term": "usesSkill",
+   "kind": "object",
+   "label": {
+    "en": "uses Skill",
+    "fr": "utilise la compétence"
+   },
+   "domain": [
+    "aao:SkillExecution"
+   ],
+   "range": [
+    "ai_delivery:Skill"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Identifies the skill release actually executed.",
+    "fr": "Désigne la version de compétence réellement exécutée."
+   }
+  },
+  {
+   "term": "value",
+   "kind": "datatype",
+   "label": {
+    "en": "value",
+    "fr": "valeur"
+   },
+   "domain": [
+    "aao:Measurement"
+   ],
+   "range": [
+    "xsd:decimal"
+   ],
+   "cardinality": "1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Numeric observation in the unit defined by the metric.",
+    "fr": "Observation numérique dans l'unité définie par la métrique."
+   }
+  },
+  {
+   "term": "version",
+   "kind": "datatype",
+   "label": {
+    "en": "version",
+    "fr": "version"
+   },
+   "domain": [
+    "aao:Artifact"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "configured",
+     "observed",
+     "inferred"
+    ],
+    "autoAccept": [
+     "configured",
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Records a release identifier scoped to the artifact family.",
+    "fr": "Consigne un identifiant de version propre à la famille d'artefacts."
+   }
+  },
+  {
+   "term": "viaTier",
+   "kind": "object",
+   "label": {
+    "en": "via tier",
+    "fr": "par le palier"
+   },
+   "domain": [
+    "aao:ModelCall"
+   ],
+   "range": [
+    "aao:RouterTier"
+   ],
+   "cardinality": "0..1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a model call to the router tier that served it.",
+    "fr": "Relie un appel de modèle au palier de routage qui l'a servi."
+   }
+  },
+  {
+   "term": "withAssurance",
+   "kind": "object",
+   "label": {
+    "en": "with assurance",
+    "fr": "avec assurance"
+   },
+   "domain": [
+    "aao:DecisionRecord"
+   ],
+   "range": [
+    "aao:IdentityAssurance"
+   ],
+   "cardinality": "1",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Links a decision record to the identity assurance it carries.",
+    "fr": "Relie un enregistrement de décision à l'assurance d'identité qu'il porte."
+   }
+  },
+  {
+   "term": "yields",
+   "kind": "object",
+   "label": {
+    "en": "yields",
+    "fr": "produit"
+   },
+   "domain": [
+    "aao:Occurrence"
+   ],
+   "range": [
+    "aao:Artifact"
+   ],
+   "cardinality": "0..n",
+   "review": {
+    "bases": [
+     "observed"
+    ],
+    "autoAccept": [
+     "observed"
+    ]
+   },
+   "definition": {
+    "en": "Names an artifact that an occurrence produced.",
+    "fr": "Désigne un artefact qu'une occurrence a produit."
+   }
+  }
+ ]
+}

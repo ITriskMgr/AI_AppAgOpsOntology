@@ -1,0 +1,7 @@
+# Which release and environment were associated with the incident?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX ex: <https://leger.ca/aao/example/package#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?incident ?release ?environment
+WHERE { ?incident a aao:Incident ; aao:triggeredBy ?deployment ; aao:uses/aao:targets ?release . ?deployment aao:deploys ?release ; aao:inEnvironment ?environment . }

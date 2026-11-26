@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use AAO, please cite it as below."
+title: "AI Applications, Agents and Operations Ontology (AAO)"
+version: 0.1.0
+date-released: 2026-11-26
+license: CC-BY-NC-4.0
+repository-code: "https://github.com/ITriskMgr/AI_AppAgOpsOntology"
+authors:
+  - family-names: "Léger"
+    given-names: "Marc-André"
+abstract: "An OWL 2 vocabulary for AI applications, agents and their operation: models, tools, grants, autonomy, missions, runs, model calls, writes, approvals, budgets, incidents and learning. It extends the AgentFlow+ core vocabulary by IRI, with English and French labels and definitions. A first draft."
+keywords: [ontology, OWL 2, AI agents, AgentOps, governance, MCP, SHACL, AgentFlow+]

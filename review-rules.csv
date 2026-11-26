@@ -1,0 +1,147 @@
+term,kind,domain,range,cardinality,bases,autoAccept
+acceptsModality,object,aao:Model,aao:Modality,0..n,"configured, observed, inferred","configured, observed"
+actualCost,datatype,aao:ModelCall,xsd:decimal,0..1,observed,observed
+addresses,object,aao:Study,aao:ResearchQuestion,0..n,"configured, observed, inferred","configured, observed"
+answeredBy,object,aao:HumanDecisionRequest,aao:DecisionRecord,0..n,observed,observed
+appliedAutonomy,object,aao:StepExecution,aao:AutonomyLevel,0..1,observed,observed
+appliesMethod,object,aao:TrainingRun,aao:LearningMethod,0..n,observed,observed
+approvedForClassification,object,aao:ModelPolicy,information:DataClassification,0..n,"configured, documented",
+approvesProvider,object,aao:ModelPolicy,aao:ModelProvider,0..n,"configured, observed, inferred","configured, observed"
+assesses,object,aao:EvaluationRun,aao:Artifact,0..n,observed,observed
+attemptNumber,datatype,aao:TaskAttempt,xsd:integer,0..1,observed,observed
+attemptOf,object,aao:TaskAttempt,aao:MissionTask,1,observed,observed
+authorizedBy,object,aao:WriteOperation | aao:ToolInvocation,aao:DecisionRecord,0..n,observed,observed
+bindsModel,object,aao:ModelBinding,aao:Model,0..1,"configured, observed, inferred","configured, observed"
+boundToModel,object,ai_delivery:Agent | aao:Mission,aao:ModelBinding,0..n,"configured, observed, inferred","configured, observed"
+calledModel,object,aao:ModelCall,aao:Model,1,observed,observed
+cappedBy,object,organization:Engagement | ai_delivery:Agent,aao:AutonomyCeiling,0..1,"configured, observed, inferred","configured, observed"
+classifiedRisk,object,aao:WriteOperation,aao:WriteRiskLevel,0..1,observed,observed
+classifiesFailure,object,aao:Incident,aao:FailureMode,0..n,"reported, documented, inferred",
+comparesWith,object,aao:ExperimentalCondition,aao:ExperimentalCondition,0..n,"configured, observed, inferred","configured, observed"
+correlationId,datatype,aao:Occurrence,xsd:string,0..1,observed,observed
+credentialForRole,object,aao:ReviewerCredential,organization:Role,0..n,"configured, observed, inferred","configured, observed"
+currency,datatype,aao:Budget | aao:ModelCall | aao:BudgetReservation,xsd:string,0..1,"configured, observed, inferred","configured, observed"
+decidableByRole,object,aao:ApprovalPolicy | aao:HumanDecisionRequest,organization:Role,0..n,"configured, observed, inferred","configured, observed"
+decidedAt,datatype,aao:DecisionRecord,xsd:dateTime,0..1,observed,observed
+decidedBy,object,aao:DecisionRecord,organization:Stakeholder,1,observed,observed
+decidedInRole,object,aao:DecisionRecord,organization:Role,0..1,observed,observed
+declaresTool,object,ai_delivery:Skill,integration:MCPTool | integration:APIOperation,0..n,"configured, observed, inferred","configured, observed"
+delegatedTo,object,aao:Delegation,aao:AgentInstance,0..1,observed,observed
+deploys,object,lifecycle:Deployment,aao:Artifact | lifecycle:Release,0..n,"configured, observed, inferred","configured, observed"
+digest,datatype,aao:Artifact,xsd:string,0..1,observed,observed
+drawsOnBudget,object,aao:BudgetReservation | aao:ModelCall,aao:Budget,0..1,observed,observed
+effectKind,datatype,aao:MissionTask | aao:WriteOperation,xsd:string,0..1,observed,observed
+emitsModality,object,aao:Model,aao:Modality,0..n,"configured, observed, inferred","configured, observed"
+endedAt,datatype,aao:Occurrence,xsd:dateTime,0..1,observed,observed
+errorClass,datatype,aao:TaskAttempt | aao:ToolInvocation,xsd:string,0..1,observed,observed
+estimatedMaxCost,datatype,aao:BudgetReservation | aao:ModelCall,xsd:decimal,0..1,observed,observed
+evaluatesTask,object,aao:Benchmark,aao:TaskSpecification,0..n,"configured, observed, inferred","configured, observed"
+executedAsRun,object,aao:TaskAttempt,lifecycle:Run,0..1,observed,observed
+executesStep,object,aao:StepExecution,ai_delivery:WorkflowStep,1,observed,observed
+executorKind,datatype,aao:MissionTask | aao:StepExecution,xsd:string,0..1,observed,observed
+expiresAt,datatype,aao:HumanDecisionRequest | aao:ToolGrant | aao:MemoryEntry,xsd:dateTime,0..1,observed,observed
+exposes,object,integration:Connector,integration:MCPTool | integration:APIOperation,0..n,"configured, observed, inferred","configured, observed"
+failoverOf,object,aao:ModelCall,aao:ModelCall,0..1,observed,observed
+fenceToken,datatype,aao:TaskAttempt,xsd:integer,0..1,observed,observed
+grantee,object,aao:ToolGrant,ai_delivery:Agent | aao:AgentInstance | organization:Stakeholder,0..n,"configured, observed, inferred","configured, observed"
+grantsTool,object,aao:ToolGrant,integration:MCPTool | integration:APIOperation,0..n,"configured, observed, inferred","configured, observed"
+hasAutonomyLevel,object,ai_delivery:Agent | aao:AgentInstance,aao:AutonomyLevel,0..1,"configured, observed, inferred","configured, observed"
+hasCostState,object,aao:ModelCall,aao:CostState,0..1,observed,observed
+hasEffectClass,object,integration:MCPTool | integration:APIOperation,aao:ToolEffectClass,0..1,"configured, observed, inferred","configured, observed"
+hasLicense,object,aao:Artifact,aao:License,0..n,"reported, documented, inferred",
+hasLimitation,object,aao:ResearchClaim,aao:Limitation,0..n,"reported, documented, inferred",
+hasManifest,object,ai_delivery:Skill,aao:SkillManifest,0..n,"configured, observed, inferred","configured, observed"
+hasModelArchitecture,object,aao:Model,aao:ModelArchitecture,0..1,"configured, observed, inferred","configured, observed"
+hasOwner,object,organization:Thing,organization:Stakeholder | organization:Organization,0..n,"reported, documented, inferred",
+hasParameters,object,aao:TrainingRun,aao:HyperparameterSet,0..1,observed,observed
+hasPlanVersion,object,aao:Mission,aao:MissionPlan,0..n,observed,observed
+hasStepExecution,object,lifecycle:Run,aao:StepExecution,0..n,observed,observed
+hasTier,object,aao:RouterPolicy,aao:RouterTier,0..n,"configured, observed, inferred","configured, observed"
+hasUncertainty,object,aao:Measurement,aao:UncertaintyEstimate,0..n,observed,observed
+holdsCredential,object,organization:Stakeholder,aao:ReviewerCredential,0..n,"configured, observed, inferred","configured, observed"
+holdsGrant,object,ai_delivery:Agent | aao:AgentInstance | organization:Stakeholder,aao:ToolGrant,0..n,"configured, observed, inferred","configured, observed"
+idempotencyKey,datatype,aao:WriteOperation,xsd:string,0..1,observed,observed
+implementsProtocol,object,integration:Connector,aao:Protocol,0..n,"configured, observed, inferred","configured, observed"
+imposedBy,object,aao:StepExecution,ai_delivery:Agent | ai_delivery:WorkflowStep | ai_delivery:Workflow | aao:AutonomyCeiling,0..1,observed,observed
+inEnvironment,object,aao:Occurrence,aao:Environment,0..n,observed,observed
+incidentAbout,object,aao:Incident,organization:Thing,0..n,observed,observed
+incidentStatus,datatype,aao:Incident,xsd:string,0..1,observed,observed
+includes,object,aao:Artifact | lifecycle:Release,aao:Artifact,0..n,"configured, observed, inferred","configured, observed"
+informedBy,object,aao:LearningCandidate,discovery:EvidenceRecord,0..n,observed,observed
+inputHash,datatype,aao:ToolInvocation | aao:ModelCall | aao:StepExecution,xsd:string,0..1,observed,observed
+inputSchema,object,integration:MCPTool | integration:APIOperation,aao:InterfaceSchema,0..1,"configured, observed, inferred","configured, observed"
+inputTokens,datatype,aao:ModelCall,xsd:integer,0..1,observed,observed
+instantiates,object,aao:AgentInstance,ai_delivery:Agent,0..1,observed,observed
+instantiatesTemplate,object,aao:Mission,aao:MissionTemplate,0..1,observed,observed
+invocationOf,object,aao:ToolInvocation,integration:MCPTool | integration:APIOperation,1,observed,observed
+leaseUntil,datatype,aao:TaskAttempt,xsd:dateTime,0..1,observed,observed
+metric,object,aao:Measurement,aao:Metric,1,observed,observed
+missedRunPolicy,datatype,aao:Trigger,xsd:string,0..1,"configured, observed, inferred","configured, observed"
+missionStatus,datatype,aao:Mission,xsd:string,0..1,observed,observed
+mitigates,object,governance:Control,aao:RiskScenario,0..n,"reported, documented, inferred",
+modelId,datatype,aao:Model,xsd:string,0..1,"configured, observed, inferred","configured, observed"
+observedModelCall,object,aao:StepExecution,aao:ModelCall,0..n,observed,observed
+observedOn,object,aao:Measurement,aao:Occurrence,1,observed,observed
+offeredBy,object,aao:Model,aao:ModelProvider,0..1,"configured, observed, inferred","configured, observed"
+offersSkill,object,ai_delivery:Agent,ai_delivery:Skill,0..n,"configured, observed, inferred","configured, observed"
+onSlice,object,aao:Measurement,aao:PopulationSlice,0..n,observed,observed
+operationState,datatype,aao:WriteOperation,xsd:string,0..1,observed,observed
+outcome,datatype,aao:Occurrence | aao:DecisionRecord,xsd:string,0..1,observed,observed
+outputHash,datatype,aao:ToolInvocation | aao:ModelCall,xsd:string,0..1,observed,observed
+outputSchema,object,integration:MCPTool | integration:APIOperation,aao:InterfaceSchema,0..1,"configured, observed, inferred","configured, observed"
+outputTokens,datatype,aao:ModelCall,xsd:integer,0..1,observed,observed
+partOf,object,aao:Occurrence,aao:Occurrence,0..1,observed,observed
+payloadHash,datatype,aao:WriteOperation | aao:ToolInvocation | aao:DecisionRecord,xsd:string,0..1,observed,observed
+performedBy,object,aao:Occurrence,aao:AgentInstance | organization:Stakeholder | organization:Organization,0..n,observed,observed
+performedInvocation,object,aao:StepExecution,aao:ToolInvocation,0..n,observed,observed
+planVersion,datatype,aao:MissionPlan,xsd:integer,0..1,observed,observed
+plansTask,object,aao:MissionPlan,aao:MissionTask,0..n,observed,observed
+precedes,object,ai_delivery:WorkflowStep,ai_delivery:WorkflowStep,0..n,"configured, observed, inferred","configured, observed"
+priceRevision,datatype,aao:ModelCall,xsd:string,0..1,observed,observed
+providerId,datatype,aao:ModelProvider,xsd:string,0..1,"configured, observed, inferred","configured, observed"
+pursues,object,ai_delivery:Agent,organization:BusinessObjective,0..n,"configured, observed, inferred","configured, observed"
+raisedRequest,object,aao:StepExecution,aao:HumanDecisionRequest,0..n,observed,observed
+readsContext,object,aao:ModelCall,aao:ContextSnapshot,0..1,observed,observed
+realizes,object,aao:Artifact,aao:Capability,0..n,"configured, observed, inferred","configured, observed"
+reasoningTokens,datatype,aao:ModelCall,xsd:integer,0..1,observed,observed
+recordsWrite,object,aao:ToolInvocation,aao:WriteOperation,0..n,observed,observed
+replicates,object,aao:ReplicationStudy,aao:Study,0..1,observed,observed
+requestKind,datatype,aao:HumanDecisionRequest,xsd:string,0..1,observed,observed
+requestStatus,datatype,aao:HumanDecisionRequest,xsd:string,0..1,observed,observed
+reservationState,datatype,aao:BudgetReservation,xsd:string,0..1,observed,observed
+reservedFor,object,aao:BudgetReservation,aao:ModelCall | aao:TaskAttempt,0..n,observed,observed
+restores,object,aao:Rollback,lifecycle:Deployment,0..1,observed,observed
+retryClass,datatype,aao:MissionTask | aao:TaskAttempt,xsd:string,0..1,observed,observed
+revision,datatype,organization:Thing,xsd:integer,0..1,observed,observed
+revokesSource,object,aao:SourceRevocation,information:Document,1,observed,observed
+rootCause,object,aao:Incident,organization:Thing,0..n,observed,observed
+routedBy,object,aao:ModelBinding,aao:RouterPolicy,0..1,"configured, observed, inferred","configured, observed"
+runsWith,object,aao:Occurrence,aao:Harness,0..n,observed,observed
+scopeEnvironment,object,aao:ToolGrant,aao:Environment,0..n,"configured, observed, inferred","configured, observed"
+scopedToEngagement,object,aao:Mission | aao:Budget | aao:Incident | aao:ToolGrant,organization:Engagement,1,"reported, documented, inferred",
+seed,datatype,aao:Trial,xsd:integer,0..1,observed,observed
+settledByReceipt,object,aao:WriteOperation,aao:ConnectorReceipt,0..1,observed,observed
+splitOf,object,aao:DatasetSplit,information:Dataset,1,"configured, observed, inferred","configured, observed"
+splitRole,datatype,aao:DatasetSplit,xsd:string,0..1,"configured, observed, inferred","configured, observed"
+startedAt,datatype,aao:Occurrence,xsd:dateTime,0..1,observed,observed
+startsWorkflow,object,aao:Trigger,ai_delivery:Workflow,0..n,"configured, observed, inferred","configured, observed"
+supportedBy,object,aao:Artifact,aao:Artifact,0..n,"reported, documented, inferred",
+targets,object,aao:AnomalyAlert,organization:Thing,0..n,observed,observed
+taskDependsOnTask,object,aao:MissionTask,aao:MissionTask,0..n,observed,observed
+taskState,datatype,aao:MissionTask | aao:TaskAttempt,xsd:string,0..1,observed,observed
+tests,object,aao:Study,aao:Hypothesis,0..n,"configured, observed, inferred","configured, observed"
+thinkingMode,datatype,aao:ModelBinding | aao:ModelCall,xsd:string,0..1,"configured, observed, inferred","configured, observed"
+triggerKind,datatype,aao:Trigger,xsd:string,0..1,"configured, observed, inferred","configured, observed"
+triggeredBy,object,aao:Occurrence,aao:Occurrence,0..n,observed,observed
+underCondition,object,aao:Trial,aao:ExperimentalCondition,1,observed,observed
+underGrant,object,aao:ToolInvocation,aao:ToolGrant,0..1,observed,observed
+unit,datatype,aao:Metric,xsd:string,0..1,"configured, observed, inferred","configured, observed"
+uses,object,aao:Occurrence,aao:Artifact,0..n,observed,observed
+usesBenchmark,object,aao:EvaluationRun,aao:Benchmark,0..n,observed,observed
+usesMethod,object,aao:Study,aao:ResearchMethod,0..n,"configured, observed, inferred","configured, observed"
+usesSkill,object,aao:SkillExecution,ai_delivery:Skill,0..1,observed,observed
+value,datatype,aao:Measurement,xsd:decimal,1,observed,observed
+version,datatype,aao:Artifact,xsd:string,0..1,"configured, observed, inferred","configured, observed"
+viaTier,object,aao:ModelCall,aao:RouterTier,0..1,observed,observed
+withAssurance,object,aao:DecisionRecord,aao:IdentityAssurance,1,observed,observed
+yields,object,aao:Occurrence,aao:Artifact,0..n,observed,observed

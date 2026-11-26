@@ -1,0 +1,145 @@
+# Turtle 1.1. SHACL shapes of the package example, ported.
+@prefix aao: <https://leger.ca/aao/> .
+@prefix afporg: <https://agentflowplus.local/ontology/organization/> .
+@prefix afpai: <https://agentflowplus.local/ontology/ai_delivery/> .
+@prefix afpgov: <https://agentflowplus.local/ontology/governance/> .
+@prefix afpinfo: <https://agentflowplus.local/ontology/information/> .
+@prefix afpint: <https://agentflowplus.local/ontology/integration/> .
+@prefix afplife: <https://agentflowplus.local/ontology/lifecycle/> .
+@prefix ex: <https://leger.ca/aao/example/package#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aao:AgentInstanceShape a sh:NodeShape ;
+    sh:property [ sh:class afpai:Agent ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:instantiates ] ;
+    sh:targetClass aao:AgentInstance .
+
+aao:AgentRunShape a sh:NodeShape ;
+    sh:property [ sh:class aao:AgentHarness ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:runsWith ],
+        [ sh:class aao:AgentInstance ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:performedBy ] ;
+    sh:targetClass aao:AgentRun .
+
+aao:DecisionRecordShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:outcome ],
+        [ sh:class afporg:Stakeholder ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:decidedBy ],
+        [ sh:class aao:IdentityAssurance ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:withAssurance ] ;
+    sh:targetClass aao:DecisionRecord .
+
+aao:DatasetSplitShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:splitRole ],
+        [ sh:class afpinfo:Dataset ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:splitOf ] ;
+    sh:targetClass aao:DatasetSplit .
+
+aao:DeploymentShape a sh:NodeShape ;
+    sh:property [ sh:or ( [ sh:class aao:Artifact ] [ sh:class afplife:Release ] ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:deploys ],
+        [ sh:class aao:Environment ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:inEnvironment ] ;
+    sh:targetClass afplife:Deployment .
+
+aao:EvaluationRunShape a sh:NodeShape ;
+    sh:property [ sh:class aao:Benchmark ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:usesBenchmark ],
+        [ sh:class aao:EvaluationHarness ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:runsWith ] ;
+    sh:targetClass aao:EvaluationRun .
+
+aao:ModelCallShape a sh:NodeShape ;
+    sh:property [ sh:class aao:Model ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:calledModel ] ;
+    sh:targetClass aao:ModelCall .
+
+aao:MeasurementShape a sh:NodeShape ;
+    sh:property [ sh:class aao:Metric ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:metric ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:value ],
+        [ sh:class aao:Occurrence ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:observedOn ] ;
+    sh:targetClass aao:Measurement .
+
+aao:MetricShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:unit ] ;
+    sh:targetClass aao:Metric .
+
+aao:PermissionGrantShape a sh:NodeShape ;
+    sh:property [ sh:or ( [ sh:class aao:AgentInstance ] [ sh:class afpai:Agent ] [ sh:class afporg:Stakeholder ] ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:grantee ],
+        [ sh:class aao:Environment ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:scopeEnvironment ],
+        [ sh:class afpint:MCPTool ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:grantsTool ] ;
+    sh:targetClass aao:ToolGrant .
+
+aao:SkillExecutionShape a sh:NodeShape ;
+    sh:property [ sh:class afpai:Skill ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:usesSkill ] ;
+    sh:targetClass aao:SkillExecution .
+
+aao:ToolInvocationShape a sh:NodeShape ;
+    sh:property [ sh:class afpint:MCPTool ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:invocationOf ] ;
+    sh:sparql [ sh:message "A cited grant must cover the call actor, tool and environment." ;
+            sh:select "PREFIX aao: <https://leger.ca/aao/> SELECT $this WHERE { $this aao:underGrant ?grant . FILTER NOT EXISTS { $this aao:performedBy ?actor ; aao:invocationOf ?tool ; aao:inEnvironment ?env . ?grant aao:grantee ?actor ; aao:grantsTool ?tool ; aao:scopeEnvironment ?env . } }" ] ;
+    sh:targetClass aao:ToolInvocation .
+
+aao:TrialShape a sh:NodeShape ;
+    sh:property [ sh:class aao:ExperimentalCondition ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path aao:underCondition ] ;
+    sh:targetClass aao:Trial .
+

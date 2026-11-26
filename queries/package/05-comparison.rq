@@ -1,0 +1,7 @@
+# How did the recorded metric differ between paired conditions?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX ex: <https://leger.ca/aao/example/package#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?metric ?baseline ?treatment (?treatment - ?baseline AS ?difference)
+WHERE { ?ta aao:partOf ex:RetrievalStudy ; aao:underCondition ?a ; aao:seed ?seed . ?tb aao:partOf ex:RetrievalStudy ; aao:underCondition/aao:comparesWith ?a ; aao:seed ?seed . ?x aao:observedOn/aao:partOf ?ta ; aao:metric ?metric ; aao:value ?baseline . ?y aao:observedOn/aao:partOf ?tb ; aao:metric ?metric ; aao:value ?treatment . }

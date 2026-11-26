@@ -1,0 +1,79 @@
+{
+ "AC1_syntax": "turtle",
+ "AC4_validate_problems": [],
+ "AC3_property_clashes": [],
+ "AC3_inventory_redeclared": [],
+ "AC2_stage": {
+  "module": "aao",
+  "syntax": "turtle",
+  "state": "staged",
+  "ontologyIRI": "https://leger.ca/aao",
+  "namespace": "https://leger.ca/aao/",
+  "counts": {
+   "triples": 3035,
+   "classes": 135,
+   "objectProperties": 102,
+   "datatypeProperties": 44,
+   "annotationProperties": 0,
+   "otherProperties": 0,
+   "individuals": 20,
+   "restrictions": 0,
+   "expressions": 0,
+   "unsupported": 0,
+   "imports": 0,
+   "datatypes": 0,
+   "languages": 2
+  }
+ },
+ "AC2_findings": [],
+ "AC2_blocking": [],
+ "AC2_dependencies": {
+  "resolved": [],
+  "unresolved": [],
+  "cyclic": [],
+  "versionConflicts": []
+ },
+ "AC2_publish": {
+  "state": "published",
+  "version": "1.0.0"
+ },
+ "AC2_imported_classes": 135,
+ "AC2_imported_properties": 146,
+ "AC2_classes_missing_after_import": [],
+ "AC2_props_missing_after_import": [],
+ "AC2_dropped_domain_range": [],
+ "AC2_superclass_changes": [],
+ "AC2_module_requires": {
+  "organization": "1",
+  "governance": "1",
+  "discovery": "1",
+  "integration": "1",
+  "information": "1",
+  "ai_delivery": "1",
+  "lifecycle": "1"
+ },
+ "AC7_complete": true,
+ "AC7_verification_ok": true,
+ "AC7_roundtrip_equal": true,
+ "AC7_manifest_consistency": "not checked",
+ "AC7_export_counts": {
+  "classes": 135,
+  "properties": 146,
+  "unsupported": 0
+ },
+ "AC7_reimport_blocking": [
+  "unresolved-import",
+  "unresolved-import",
+  "unresolved-import",
+  "unresolved-import",
+  "unresolved-import",
+  "unresolved-import"
+ ],
+ "AC7_reimport_counts": {
+  "classes": 135,
+  "objectProperties": 102,
+  "datatypeProperties": 44,
+  "individuals": 0,
+  "unsupported": 0
+ }
+}

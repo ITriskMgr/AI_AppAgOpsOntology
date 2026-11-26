@@ -1,0 +1,8 @@
+# CQ9. Which incidents trace back to which deployment, and what was the root cause?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX afpint: <https://agentflowplus.local/ontology/integration/>
+PREFIX afplife: <https://agentflowplus.local/ontology/lifecycle/>
+PREFIX ex: <https://leger.ca/aao/example/monthly#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?incident ?deployment ?cause WHERE { ?incident a aao:Incident ; aao:incidentAbout ?run ; aao:rootCause ?cause . ?run afplife:observedUnder ?deployment . }

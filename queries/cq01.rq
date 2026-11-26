@@ -1,0 +1,8 @@
+# CQ1. Which agents in engagement E can perform an external write at autonomy A4 or A5 with a tool grant whose effect is not read-only?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX afpint: <https://agentflowplus.local/ontology/integration/>
+PREFIX afplife: <https://agentflowplus.local/ontology/lifecycle/>
+PREFIX ex: <https://leger.ca/aao/example/monthly#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?agent ?tool WHERE { VALUES ?lvl { aao:A4 aao:A5 } ?agent aao:hasAutonomyLevel ?lvl ; aao:holdsGrant ?g . ?g aao:scopedToEngagement ex:EngDemo ; aao:grantsTool ?tool . ?tool aao:hasEffectClass ?c . FILTER (?c != aao:ReadOnly) }

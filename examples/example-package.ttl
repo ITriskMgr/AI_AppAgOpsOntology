@@ -1,0 +1,286 @@
+# Turtle 1.1. The worked example of the AI_Ontology v0.1.0 package, ported to the AAO vocabulary. Fictional.
+@prefix aao: <https://leger.ca/aao/> .
+@prefix afporg: <https://agentflowplus.local/ontology/organization/> .
+@prefix afpai: <https://agentflowplus.local/ontology/ai_delivery/> .
+@prefix afpgov: <https://agentflowplus.local/ontology/governance/> .
+@prefix afpinfo: <https://agentflowplus.local/ontology/information/> .
+@prefix afpint: <https://agentflowplus.local/ontology/integration/> .
+@prefix afplife: <https://agentflowplus.local/ontology/lifecycle/> .
+@prefix ex: <https://leger.ca/aao/example/package#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:AnswerGeneration a aao:ModelCall ;
+    rdfs:label "Answer Generation"@en ;
+    aao:partOf ex:SessionRun ;
+    aao:readsContext ex:EvidenceContext ;
+    aao:calledModel ex:LocalModel .
+
+ex:CitationReview a afpgov:Control ;
+    rdfs:label "Citation Review"@en ;
+    aao:mitigates ex:IncorrectCitation ;
+    aao:supportedBy ex:ExecutionTrace .
+
+ex:Investigation a aao:Incident ;
+    rdfs:label "Investigation"@en ;
+    aao:triggeredBy ex:LabRollout ;
+    aao:uses ex:DriftAlert .
+
+ex:PilotClaim a aao:ResearchClaim ;
+    rdfs:label "Pilot Claim"@en ;
+    aao:hasLimitation ex:SmallSample ;
+    aao:supportedBy ex:ScoreA,
+        ex:ScoreB .
+
+ex:ReviewDecision a aao:DecisionRecord ;
+    rdfs:label "Review Decision"@en ;
+    
+    aao:outcome "approved"^^xsd:string ;
+    aao:decidedBy ex:Reviewer ;
+    aao:withAssurance aao:LocalAttribution .
+
+ex:SourceAdapter a afpint:Connector ;
+    rdfs:label "Source Adapter"@en ;
+    aao:exposes ex:ReadSource ;
+    aao:implementsProtocol ex:MCP .
+
+ex:AccessPolicy a afpgov:Policy ;
+    rdfs:label "Access Policy"@en .
+
+ex:CitationHypothesis a aao:Hypothesis ;
+    rdfs:label "Citation Hypothesis"@en .
+
+ex:DriftAlert a aao:AnomalyAlert ;
+    rdfs:label "Drift Alert"@en ;
+    aao:targets ex:ReleaseOne .
+
+ex:EvalA a aao:EvaluationRun ;
+    rdfs:label "Eval A"@en ;
+    aao:assesses ex:AnalystDesign ;
+    aao:partOf ex:TrialA ;
+    aao:yields ex:ScoreA ;
+    aao:runsWith ex:BenchRunner ;
+    aao:usesBenchmark ex:CitationBenchmark .
+
+ex:EvalB a aao:EvaluationRun ;
+    rdfs:label "Eval B"@en ;
+    aao:assesses ex:AnalystDesign ;
+    aao:partOf ex:TrialB ;
+    aao:yields ex:ScoreB ;
+    aao:runsWith ex:BenchRunner ;
+    aao:usesBenchmark ex:CitationBenchmark .
+
+ex:EvidenceContext a aao:ContextSnapshot ;
+    rdfs:label "Evidence Context"@en ;
+    afpai:derivedFrom ex:SourceCollection .
+
+ex:FrozenIndex a aao:RetrievalIndex ;
+    rdfs:label "Frozen Index"@en ;
+    afpai:derivedFrom ex:SourceCollection ;
+    aao:version "1"^^xsd:string .
+
+ex:IncorrectCitation a aao:RiskScenario ;
+    rdfs:label "Incorrect Citation"@en .
+
+ex:LabRollout a afplife:Deployment ;
+    rdfs:label "Lab Rollout"@en ;
+    aao:deploys ex:ReleaseOne ;
+    aao:inEnvironment ex:Lab .
+
+ex:MCP a aao:Protocol ;
+    rdfs:label "MCP"@en .
+
+ex:Manifest a aao:SkillManifest ;
+    rdfs:label "Manifest"@en .
+
+ex:PairedProtocol a aao:StudyProtocol ;
+    rdfs:label "Paired Protocol"@en .
+
+ex:ReadAttempt a aao:ToolInvocation ;
+    aao:authorizedBy ex:ReviewDecision ;
+    rdfs:label "Read Attempt"@en ;
+    aao:inEnvironment ex:Lab ;
+    aao:invocationOf ex:ReadSource ;
+    aao:outcome "succeeded"^^xsd:string ;
+    aao:partOf ex:VerificationStep ;
+    aao:performedBy ex:AnalystSession ;
+    aao:underGrant ex:ReadGrant .
+
+ex:ReadGrant a aao:ToolGrant ;
+    rdfs:label "Read Grant"@en ;
+    afpgov:governedBy ex:AccessPolicy ;
+    aao:grantee ex:AnalystSession ;
+    aao:grantsTool ex:ReadSource ;
+    aao:scopeEnvironment ex:Lab .
+
+ex:ResearchFlow a afpai:Workflow ;
+    rdfs:label "Research Flow"@en ;
+    afpai:hasStep ex:RetrieveStep,
+        ex:ReviewStep .
+
+ex:ResearchTeam a afporg:Organization ;
+    rdfs:label "Research Team"@en .
+
+ex:ResearchWorkbench a aao:AIApplication ;
+    rdfs:label "Research Workbench"@en ;
+    aao:hasOwner ex:ResearchTeam ;
+    aao:includes ex:AnalystDesign,
+        ex:ResearchFlow,
+        ex:Runner .
+
+ex:RetrieveStep a afpai:WorkflowStep ;
+    rdfs:label "Retrieve Step"@en ;
+    aao:precedes ex:ReviewStep .
+
+ex:Reviewer a afporg:Stakeholder ;
+    rdfs:label "Reviewer"@en .
+
+ex:SmallSample a aao:Limitation ;
+    rdfs:label "Small Sample"@en ;
+    rdfs:comment "One illustrative trial per condition. No sampling uncertainty estimate." .
+
+ex:SourceVerification a aao:Capability ;
+    rdfs:label "Source Verification"@en .
+
+ex:StudyQuestion a aao:ResearchQuestion ;
+    rdfs:label "Study Question"@en .
+
+ex:TraceableBrief a afporg:BusinessObjective ;
+    rdfs:label "Traceable Brief"@en .
+
+ex:TrialA a aao:Trial ;
+    rdfs:label "Trial A"@en ;
+    aao:partOf ex:RetrievalStudy ;
+    aao:seed 42 ;
+    aao:underCondition ex:Baseline ;
+    aao:uses ex:FrozenCode,
+        ex:FrozenRuntime,
+        ex:HeldOut,
+        ex:LocalModel .
+
+ex:TrialB a aao:Trial ;
+    rdfs:label "Trial B"@en ;
+    aao:partOf ex:RetrievalStudy ;
+    aao:seed 42 ;
+    aao:underCondition ex:WithRetrieval ;
+    aao:uses ex:FrozenCode,
+        ex:FrozenRuntime,
+        ex:HeldOut,
+        ex:LocalModel .
+
+ex:VerificationStep a aao:SkillExecution ;
+    rdfs:label "Verification Step"@en ;
+    aao:partOf ex:SessionRun ;
+    aao:usesSkill ex:VerifySources .
+
+ex:WithRetrieval a aao:ExperimentalCondition ;
+    rdfs:label "With Retrieval"@en ;
+    aao:comparesWith ex:Baseline ;
+    aao:includes ex:BaselinePrompt,
+        ex:FrozenIndex .
+
+ex:Baseline a aao:ExperimentalCondition ;
+    rdfs:label "Baseline"@en ;
+    aao:includes ex:BaselinePrompt .
+
+ex:BaselinePrompt a aao:PromptTemplate ;
+    rdfs:label "Baseline Prompt"@en ;
+    aao:version "1"^^xsd:string .
+
+ex:BenchRunner a aao:EvaluationHarness ;
+    rdfs:label "Bench Runner"@en ;
+    aao:version "1.1"^^xsd:string .
+
+ex:CitationAccuracy a aao:Metric ;
+    rdfs:label "Citation Accuracy"@en ;
+    aao:unit "fraction of evaluated answers with a correct citation"^^xsd:string .
+
+ex:CitationBenchmark a aao:Benchmark ;
+    rdfs:label "Citation Benchmark"@en ;
+    aao:includes ex:HeldOut .
+
+ex:ExecutionTrace a aao:Trace ;
+    rdfs:label "Execution Trace"@en .
+
+ex:FrozenCode a aao:SourceRevision ;
+    rdfs:label "Frozen Code"@en ;
+    aao:version "demo-commit-A"^^xsd:string .
+
+ex:FrozenRuntime a aao:RuntimeImage ;
+    rdfs:label "Frozen Runtime"@en ;
+    aao:version "demo-image-A"^^xsd:string .
+
+ex:ReleaseOne a afplife:Release ;
+    rdfs:label "Release One"@en ;
+    aao:includes ex:ResearchWorkbench ;
+    aao:version "1.0"^^xsd:string .
+
+ex:RetrievalStudy a aao:Study ;
+    rdfs:label "Retrieval Study"@en ;
+    aao:addresses ex:StudyQuestion ;
+    aao:tests ex:CitationHypothesis ;
+    aao:uses ex:PairedProtocol .
+
+ex:ReviewStep a afpai:WorkflowStep ;
+    rdfs:label "Review Step"@en .
+
+ex:Runner a aao:AgentHarness ;
+    rdfs:label "Runner"@en ;
+    aao:version "2.0"^^xsd:string .
+
+ex:ScoreA a aao:Measurement ;
+    rdfs:label "Score A"@en ;
+    aao:metric ex:CitationAccuracy ;
+    aao:observedOn ex:EvalA ;
+    aao:value 0.70 .
+
+ex:ScoreB a aao:Measurement ;
+    rdfs:label "Score B"@en ;
+    aao:metric ex:CitationAccuracy ;
+    aao:observedOn ex:EvalB ;
+    aao:value 0.85 .
+
+ex:SessionRun a aao:AgentRun ;
+    rdfs:label "Session Run"@en ;
+    aao:inEnvironment ex:Lab ;
+    aao:performedBy ex:AnalystSession ;
+    aao:yields ex:ExecutionTrace ;
+    aao:runsWith ex:Runner .
+
+ex:VerifySources a afpai:Skill ;
+    rdfs:label "Verify Sources"@en ;
+    aao:declaresTool ex:ReadSource ;
+    aao:hasManifest ex:Manifest ;
+    aao:realizes ex:SourceVerification ;
+    aao:version "1.2.0"^^xsd:string .
+
+ex:AnalystSession a aao:AgentInstance ;
+    rdfs:label "Analyst Session"@en ;
+    aao:instantiates ex:AnalystDesign .
+
+ex:HeldOut a aao:DatasetSplit ;
+    rdfs:label "Held Out"@en ;
+    aao:splitOf ex:SourceCollection ;
+    aao:splitRole "held-out test"^^xsd:string .
+
+ex:LocalModel a aao:LanguageModel ;
+    rdfs:label "Local Model"@en ;
+    aao:version "demo-r1"^^xsd:string .
+
+ex:SourceCollection a afpinfo:Dataset ;
+    rdfs:label "Source Collection"@en ;
+    aao:version "2026-demo"^^xsd:string .
+
+ex:AnalystDesign a afpai:Agent ;
+    rdfs:label "Analyst Design"@en ;
+    aao:offersSkill ex:VerifySources ;
+    aao:pursues ex:TraceableBrief .
+
+ex:Lab a aao:Environment ;
+    rdfs:label "Lab"@en .
+
+ex:ReadSource a afpint:MCPTool ;
+    rdfs:label "Read Source"@en .
+

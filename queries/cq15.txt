@@ -1,0 +1,5 @@
+# CQ15. Which assertions about agent A are configured, which are observed, and which are inferred? Which are stale?
+# Answered by the AgentFlow+ assertion contract (KG specification section 5.4), not by the ontology file: every assertion carries an epistemic basis
+# (configured, reported, documented, observed, inferred), a review state and a freshness. The ontology supports it by keeping the
+# configured, permitted and observed predicates apart (hasAutonomyLevel/boundToModel/holdsGrant against appliedAutonomy/observedModelCall/performedInvocation)
+# and by giving every property a review rule (review-rules.csv).

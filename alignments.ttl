@@ -1,0 +1,25 @@
+# Turtle 1.1. Alignments of AAO to external vocabularies. Annotations only: no owl:sameAs, no owl:equivalentClass,
+# no external superclass. AgentFlow+ drops external superclasses silently on import, so these stay as annotations.
+@prefix aao: <https://leger.ca/aao/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix otel: <https://opentelemetry.io/docs/specs/otel/trace/api/#> .
+@prefix otelgen: <https://opentelemetry.io/docs/specs/semconv/gen-ai/#> .
+@prefix mcp: <https://modelcontextprotocol.io/specification/server/tools#> .
+
+aao:Artifact skos:broadMatch prov:Entity .
+aao:Occurrence skos:broadMatch prov:Activity .
+aao:AgentInstance skos:closeMatch prov:SoftwareAgent .
+aao:ModelCall skos:closeMatch otelgen:ModelInferenceSpan .
+aao:ToolInvocation skos:closeMatch mcp:ToolCall .
+aao:Occurrence rdfs:seeAlso otel:Span .
+aao:uses skos:broadMatch prov:used .
+aao:startedAt skos:closeMatch prov:startedAtTime .
+aao:endedAt skos:closeMatch prov:endedAtTime .
+aao:performedBy skos:broadMatch prov:wasAssociatedWith .
+aao:invocationOf rdfs:seeAlso mcp:Tool .
+aao:DecisionRecord skos:broadMatch prov:Entity .
+aao:Trace skos:closeMatch otel:Trace .
+aao:splitOf rdfs:seeAlso dcat:Dataset .

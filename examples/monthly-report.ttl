@@ -1,0 +1,121 @@
+# Turtle 1.1. Synthetic instances for one mission of the monthly_report template (AgentFlow+ User Guide, Walkthrough P).
+# Every name is fictional. Core terms are referenced by IRI; the core is not imported.
+@prefix aao: <https://leger.ca/aao/> .
+@prefix afporg: <https://agentflowplus.local/ontology/organization/> .
+@prefix afpai: <https://agentflowplus.local/ontology/ai_delivery/> .
+@prefix afpgov: <https://agentflowplus.local/ontology/governance/> .
+@prefix afpint: <https://agentflowplus.local/ontology/integration/> .
+@prefix afpinfo: <https://agentflowplus.local/ontology/information/> .
+@prefix afplife: <https://agentflowplus.local/ontology/lifecycle/> .
+@prefix afpdisc: <https://agentflowplus.local/ontology/discovery/> .
+@prefix ex: <https://leger.ca/aao/example/monthly#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ---- Engagement, people, roles
+ex:EngDemo a afporg:Engagement ; rdfs:label "Demo engagement (fictional)"@en .
+ex:RoleApprover a afporg:Role ; rdfs:label "approver"@en .
+ex:Dana a afporg:Stakeholder ; rdfs:label "Dana Example (fictional)"@en ; aao:holdsCredential ex:CredDana .
+ex:CredDana a aao:ReviewerCredential ; rdfs:label "Approver credential, Dana"@en ; aao:credentialForRole ex:RoleApprover .
+ex:PolApproval a aao:ApprovalPolicy ; rdfs:label "Mail needs an approver"@en ; aao:decidableByRole ex:RoleApprover ; aao:scopedToEngagement ex:EngDemo .
+
+# ---- Design: provider, model, binding, router, agents, tools, grants
+ex:ProvLocal a aao:ModelProvider ; rdfs:label "Local runtime (fictional)"@en ; aao:providerId "ollama" .
+ex:ModelSmall a aao:LanguageModel ; rdfs:label "Small demo model"@en ; aao:modelId "demo-small" ; aao:offeredBy ex:ProvLocal ; aao:version "1" .
+ex:ModelLarge a aao:LanguageModel ; rdfs:label "Large demo model"@en ; aao:modelId "demo-large" ; aao:offeredBy ex:ProvLocal ; aao:version "1" .
+ex:BindReport a aao:ModelBinding ; rdfs:label "Report binding"@en ; aao:bindsModel ex:ModelSmall ; aao:routedBy ex:RouterBalanced ; aao:thinkingMode "model decides" .
+ex:RouterBalanced a aao:RouterPolicy ; rdfs:label "Balanced router"@en ; aao:hasTier ex:TierCheap, ex:TierStrong .
+ex:TierCheap a aao:RouterTier ; rdfs:label "cheap tier"@en .
+ex:TierStrong a aao:RouterTier ; rdfs:label "strong tier"@en .
+ex:PolModels a aao:ModelPolicy ; rdfs:label "Confidential data on local runtime only"@en ; aao:approvesProvider ex:ProvLocal ; aao:approvedForClassification ex:ClsConfidential .
+ex:ClsConfidential a afpinfo:DataClassification ; rdfs:label "confidential"@en .
+
+ex:ToolMailSend a afpint:MCPTool ; rdfs:label "mail send"@en ; aao:hasEffectClass aao:ExternallyMutating .
+ex:ToolSql a afpint:MCPTool ; rdfs:label "sql read"@en ; aao:hasEffectClass aao:ReadOnly .
+ex:ToolExtra a afpint:MCPTool ; rdfs:label "calendar read (not configured for the report agent)"@en ; aao:hasEffectClass aao:ReadOnly .
+ex:AgentReport a afpai:Agent ; rdfs:label "Report agent"@en ; aao:hasAutonomyLevel aao:A3 ; aao:boundToModel ex:BindReport ; aao:holdsGrant ex:GrantMailReport ;
+    afpint:invokesTool ex:ToolSql, ex:ToolMailSend .
+ex:AgentOps a afpai:Agent ; rdfs:label "Operations agent"@en ; aao:hasAutonomyLevel aao:A4 ; aao:holdsGrant ex:GrantMailOps .
+ex:GrantMailReport a aao:ToolGrant ; aao:grantsTool ex:ToolMailSend ; aao:scopedToEngagement ex:EngDemo .
+ex:GrantMailOps a aao:ToolGrant ; aao:grantsTool ex:ToolMailSend ; aao:scopedToEngagement ex:EngDemo .
+ex:CeilingEng a aao:AutonomyCeiling ; rdfs:label "Engagement ceiling A4"@en ; aao:scopedToEngagement ex:EngDemo .
+ex:WfMonthly a afpai:Workflow ; rdfs:label "Monthly report workflow"@en .
+ex:StepApproval a afpai:WorkflowStep ; rdfs:label "approval step"@en .
+ex:StepMailSend a afpai:WorkflowStep ; rdfs:label "mail send step"@en .
+ex:StepAgent a afpai:WorkflowStep ; rdfs:label "agent step"@en .
+ex:TrgMonthly a aao:Trigger ; rdfs:label "First of the month"@en ; aao:triggerKind "schedule" ; aao:startsWorkflow ex:WfMonthly ; aao:missedRunPolicy "once" .
+ex:DepProd a afplife:Deployment ; rdfs:label "Production deployment"@en .
+
+# ---- Mission M1 (succeeded)
+ex:TplMonthly a aao:MissionTemplate ; rdfs:label "monthly_report"@en .
+ex:M1 a aao:Mission ; rdfs:label "Monthly report, October (fictional)"@en ; aao:instantiatesTemplate ex:TplMonthly ; aao:scopedToEngagement ex:EngDemo ;
+    aao:missionStatus "succeeded" ; aao:hasPlanVersion ex:M1Plan1 ; aao:correlationId "m1-corr" .
+ex:BudgetM1 a aao:MissionBudget ; rdfs:label "Budget of mission M1"@en ; aao:scopedToEngagement ex:EngDemo ; aao:currency "CAD" .
+ex:M1Plan1 a aao:MissionPlan ; aao:planVersion 1 ; aao:plansTask ex:T1, ex:T2, ex:T3, ex:T4, ex:T5, ex:T6 .
+ex:T1 a aao:MissionTask ; rdfs:label "sql_read"@en ; aao:executorKind "sql_read" ; aao:effectKind "read" ; aao:retryClass "transient" ; aao:taskState "succeeded" .
+ex:T2 a aao:MissionTask ; rdfs:label "agent"@en ; aao:executorKind "agent" ; aao:effectKind "none" ; aao:retryClass "transient" ; aao:taskState "succeeded" ; aao:taskDependsOnTask ex:T1 .
+ex:T3 a aao:MissionTask ; rdfs:label "pdf"@en ; aao:executorKind "pdf" ; aao:effectKind "none" ; aao:retryClass "none" ; aao:taskState "succeeded" ; aao:taskDependsOnTask ex:T2 .
+ex:T4 a aao:MissionTask ; rdfs:label "mail_compose"@en ; aao:executorKind "mail_compose" ; aao:effectKind "none" ; aao:retryClass "none" ; aao:taskState "succeeded" ; aao:taskDependsOnTask ex:T3 .
+ex:T5 a aao:MissionTask ; rdfs:label "approval"@en ; aao:executorKind "approval" ; aao:effectKind "none" ; aao:retryClass "none" ; aao:taskState "succeeded" ; aao:taskDependsOnTask ex:T4 .
+ex:T6 a aao:MissionTask ; rdfs:label "mail_send"@en ; aao:executorKind "mail_send" ; aao:effectKind "external_write" ; aao:retryClass "none" ; aao:taskState "succeeded" ; aao:taskDependsOnTask ex:T5 .
+
+ex:Run1 a afplife:Run ; rdfs:label "Run of M1"@en ; aao:performedBy ex:AgentInstReport ; aao:hasStepExecution ex:SE1, ex:SE2, ex:SE5, ex:SE6 .
+ex:A1_1 a aao:TaskAttempt ; aao:attemptOf ex:T1 ; aao:attemptNumber 1 ; aao:taskState "succeeded" ; aao:executedAsRun ex:Run1 .
+ex:A2_1 a aao:TaskAttempt ; aao:attemptOf ex:T2 ; aao:attemptNumber 1 ; aao:taskState "failed" ; aao:errorClass "transient" ; aao:retryClass "transient" ; aao:executedAsRun ex:Run1 ;
+    aao:startedAt "2026-11-02T08:00:00Z"^^xsd:dateTime ; aao:endedAt "2026-11-02T08:00:09Z"^^xsd:dateTime .
+ex:A2_2 a aao:TaskAttempt ; aao:attemptOf ex:T2 ; aao:attemptNumber 2 ; aao:taskState "succeeded" ; aao:executedAsRun ex:Run1 ;
+    aao:startedAt "2026-11-02T08:00:20Z"^^xsd:dateTime ; aao:endedAt "2026-11-02T08:01:00Z"^^xsd:dateTime ; aao:fenceToken 2 .
+ex:A3_1 a aao:TaskAttempt ; aao:attemptOf ex:T3 ; aao:attemptNumber 1 ; aao:taskState "succeeded" ; aao:executedAsRun ex:Run1 .
+ex:A4_1 a aao:TaskAttempt ; aao:attemptOf ex:T4 ; aao:attemptNumber 1 ; aao:taskState "succeeded" ; aao:executedAsRun ex:Run1 .
+ex:A5_1 a aao:TaskAttempt ; aao:attemptOf ex:T5 ; aao:attemptNumber 1 ; aao:taskState "succeeded" ; aao:executedAsRun ex:Run1 .
+ex:A6_1 a aao:TaskAttempt ; aao:attemptOf ex:T6 ; aao:attemptNumber 1 ; aao:taskState "succeeded" ; aao:executedAsRun ex:Run1 .
+
+ex:SE1 a aao:StepExecution ; aao:executesStep ex:StepSql ; aao:executorKind "sql_read" ; aao:performedInvocation ex:TI0 .
+ex:StepSql a afpai:WorkflowStep ; rdfs:label "sql read step"@en .
+ex:TI0 a aao:ToolInvocation ; aao:invocationOf ex:ToolSql ; aao:outputHash "sha256:0001" ; aao:performedBy ex:AgentInstReport .
+ex:SE2 a aao:StepExecution ; aao:executesStep ex:StepAgent ; aao:executorKind "agent" ; aao:observedModelCall ex:MC1, ex:MC2 ;
+    aao:appliedAutonomy aao:A3 ; aao:imposedBy ex:AgentReport .
+ex:AgentInstReport a aao:AgentInstance ; aao:instantiates ex:AgentReport .
+ex:MC1 a aao:ModelCall ; aao:calledModel ex:ModelSmall ; aao:viaTier ex:TierCheap ; aao:hasCostState aao:CostUnknown ; aao:errorClass "transient" ;
+    aao:inputTokens 1800 ; aao:currency "CAD" ; aao:drawsOnBudget ex:BudgetM1 .
+ex:MC2 a aao:ModelCall ; aao:calledModel ex:ModelLarge ; aao:viaTier ex:TierStrong ; aao:failoverOf ex:MC1 ; aao:hasCostState aao:CostEstimated ;
+    aao:inputTokens 1800 ; aao:outputTokens 950 ; aao:reasoningTokens 0 ; aao:actualCost 0.0123 ; aao:currency "CAD" ; aao:priceRevision "demo-2026-10" ;
+    aao:drawsOnBudget ex:BudgetM1 .
+ex:Res1 a aao:BudgetReservation ; aao:reservedFor ex:MC1 ; aao:drawsOnBudget ex:BudgetM1 ; aao:estimatedMaxCost 0.05 ; aao:currency "CAD" ; aao:reservationState "released" .
+ex:Res2 a aao:BudgetReservation ; aao:reservedFor ex:MC2 ; aao:drawsOnBudget ex:BudgetM1 ; aao:estimatedMaxCost 0.05 ; aao:currency "CAD" ; aao:reservationState "settled" .
+
+ex:SE5 a aao:StepExecution ; aao:executesStep ex:StepApproval ; aao:executorKind "approval" ; aao:raisedRequest ex:Req1 .
+ex:Req1 a aao:HumanDecisionRequest ; aao:requestKind "approval" ; aao:requestStatus "decided" ; aao:decidableByRole ex:RoleApprover ;
+    aao:startedAt "2026-11-02T08:05:00Z"^^xsd:dateTime ; aao:answeredBy ex:Dec1 ; aao:scopedToEngagement ex:EngDemo .
+ex:Dec1 a aao:DecisionRecord ; aao:decidedBy ex:Dana ; aao:decidedInRole ex:RoleApprover ; aao:withAssurance aao:Authenticated ; aao:outcome "approved" ;
+    aao:decidedAt "2026-11-02T09:00:00Z"^^xsd:dateTime ; aao:payloadHash "sha256:9f2c-demo-mail-payload" .
+
+ex:SE6 a aao:StepExecution ; aao:executesStep ex:StepMailSend ; aao:executorKind "mail_send" ; aao:performedInvocation ex:TI1 .
+ex:TI1 a aao:ToolInvocation ; aao:invocationOf ex:ToolMailSend ; aao:underGrant ex:GrantMailReport ; aao:authorizedBy ex:Dec1 ; aao:recordsWrite ex:WO1 ; aao:performedBy ex:AgentInstReport .
+ex:WO1 a aao:WriteOperation ; aao:effectKind "external_write" ; aao:operationState "confirmed" ; aao:payloadHash "sha256:9f2c-demo-mail-payload" ;
+    aao:idempotencyKey "m1-mail-1" ; aao:authorizedBy ex:Dec1 ; aao:settledByReceipt ex:Rcpt1 ; aao:classifiedRisk aao:RiskMedium .
+ex:Rcpt1 a aao:ConnectorReceipt ; rdfs:label "Mail receipt (fictional)"@en .
+
+# ---- Mission M2 (a write that is still uncertain, and a request that waits)
+ex:M2 a aao:Mission ; rdfs:label "Monthly report, November (fictional)"@en ; aao:instantiatesTemplate ex:TplMonthly ; aao:scopedToEngagement ex:EngDemo ;
+    aao:missionStatus "needs_reconciliation" ; aao:hasPlanVersion ex:M2Plan1 .
+ex:M2Plan1 a aao:MissionPlan ; aao:planVersion 1 ; aao:plansTask ex:M2T6 .
+ex:M2T6 a aao:MissionTask ; rdfs:label "mail_send"@en ; aao:executorKind "mail_send" ; aao:effectKind "external_write" ; aao:retryClass "none" ; aao:taskState "needs_reconciliation" .
+ex:M2A6_1 a aao:TaskAttempt ; aao:attemptOf ex:M2T6 ; aao:attemptNumber 1 ; aao:taskState "failed" ; aao:errorClass "uncertain_external" ; aao:executedAsRun ex:Run2 .
+ex:Run2 a afplife:Run ; rdfs:label "Run of M2"@en ; aao:hasStepExecution ex:M2SE6 .
+ex:M2SE6 a aao:StepExecution ; aao:executesStep ex:StepMailSend ; aao:executorKind "mail_send" ; aao:performedInvocation ex:TI2 ; aao:raisedRequest ex:Req2 .
+ex:TI2 a aao:ToolInvocation ; aao:invocationOf ex:ToolMailSend ; aao:underGrant ex:GrantMailOps ; aao:recordsWrite ex:WO2 .
+ex:WO2 a aao:WriteOperation ; aao:effectKind "external_write" ; aao:operationState "uncertain" ; aao:payloadHash "sha256:aaaa-demo-2" ; aao:idempotencyKey "m2-mail-1" ; aao:classifiedRisk aao:RiskHigh .
+ex:Req2 a aao:HumanDecisionRequest ; aao:requestKind "action" ; aao:requestStatus "pending" ; aao:decidableByRole ex:RoleApprover ;
+    aao:startedAt "2026-11-03T08:00:00Z"^^xsd:dateTime ; aao:scopedToEngagement ex:EngDemo .
+
+# ---- Incident, learning, source revocation
+ex:Inc1 a aao:Incident ; rdfs:label "Mail dispatch uncertain"@en ; aao:scopedToEngagement ex:EngDemo ; aao:incidentStatus "open" ; aao:incidentAbout ex:Run2 ; aao:rootCause ex:WO2 .
+ex:Run2 afplife:observedUnder ex:DepProd .
+ex:LC1 a aao:LearningCandidate ; rdfs:label "Prefer short subject lines"@en ; aao:informedBy ex:EvidenceX .
+ex:EvidenceX a afpdisc:EvidenceRecord ; rdfs:label "Reviewer note"@en .
+ex:Mem1 a aao:MemoryEntry ; rdfs:label "Short subject lines"@en ; aao:expiresAt "2027-01-01T00:00:00Z"^^xsd:dateTime ; afpai:derivedFrom ex:Src1 .
+ex:Src1 a afpinfo:Document ; rdfs:label "Style note (fictional)"@en .
+ex:SE2 aao:performedInvocation ex:TI0 .
+ex:Run1 aao:uses ex:Mem1 ; afpint:observedToolInvocation ex:ToolSql, ex:ToolMailSend, ex:ToolExtra .
+ex:Rev1 a aao:SourceRevocation ; aao:revokesSource ex:Src1 ; aao:performedBy ex:Dana ; aao:startedAt "2026-11-10T10:00:00Z"^^xsd:dateTime ; aao:scopedToEngagement ex:EngDemo .

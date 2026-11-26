@@ -1,0 +1,8 @@
+# CQ5. Which tools did agent A invoke that it was not configured to invoke (observed but not configured)?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX afpint: <https://agentflowplus.local/ontology/integration/>
+PREFIX afplife: <https://agentflowplus.local/ontology/lifecycle/>
+PREFIX ex: <https://leger.ca/aao/example/monthly#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?agent ?tool WHERE { ?run aao:performedBy ?inst ; afpint:observedToolInvocation ?tool . ?inst aao:instantiates ?agent . FILTER NOT EXISTS { ?agent afpint:invokesTool ?tool } }

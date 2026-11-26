@@ -1,0 +1,7 @@
+# Who approved the observed call?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX ex: <https://leger.ca/aao/example/package#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?reviewer ?call
+WHERE { ?call aao:authorizedBy ?decision . ?decision aao:decidedBy ?reviewer ; aao:outcome "approved"^^xsd:string . ?call a aao:ToolInvocation . }

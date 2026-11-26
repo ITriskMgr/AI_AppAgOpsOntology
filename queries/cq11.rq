@@ -1,0 +1,8 @@
+# CQ11. Which tasks of mission M failed, with which failure class, after how many attempts, and was a repair tried?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX afpint: <https://agentflowplus.local/ontology/integration/>
+PREFIX afplife: <https://agentflowplus.local/ontology/lifecycle/>
+PREFIX ex: <https://leger.ca/aao/example/monthly#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?task ?class ?attempts ?retry WHERE { { SELECT ?task (COUNT(?a) AS ?attempts) WHERE { ex:M1 aao:hasPlanVersion/aao:plansTask ?task . ?a aao:attemptOf ?task } GROUP BY ?task } ?f aao:attemptOf ?task ; aao:taskState "failed" ; aao:errorClass ?class . ?task aao:retryClass ?retry . }

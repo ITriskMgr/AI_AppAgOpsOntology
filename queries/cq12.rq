@@ -1,0 +1,8 @@
+# CQ12. Which runs used model X through the router, and how often did failover move them to another tier?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX afpint: <https://agentflowplus.local/ontology/integration/>
+PREFIX afplife: <https://agentflowplus.local/ontology/lifecycle/>
+PREFIX ex: <https://leger.ca/aao/example/monthly#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?run ?call ?tier ?failoverOf WHERE { ?call aao:calledModel ex:ModelLarge ; aao:viaTier ?tier . ?run aao:hasStepExecution/aao:observedModelCall ?call . OPTIONAL { ?call aao:failoverOf ?failoverOf } }

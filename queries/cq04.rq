@@ -1,0 +1,8 @@
+# CQ4. What did mission M cost against what was reserved? Which calls had an unknown price, and under which budget?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX afpint: <https://agentflowplus.local/ontology/integration/>
+PREFIX afplife: <https://agentflowplus.local/ontology/lifecycle/>
+PREFIX ex: <https://leger.ca/aao/example/monthly#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?call ?cost ?state ?reserved ?budget WHERE { ex:M1 aao:hasPlanVersion/aao:plansTask ?task . ?att aao:attemptOf ?task ; aao:executedAsRun ?run . ?run aao:hasStepExecution/aao:observedModelCall ?call . ?call aao:hasCostState ?state ; aao:drawsOnBudget ?budget . OPTIONAL { ?call aao:actualCost ?cost } OPTIONAL { ?r aao:reservedFor ?call ; aao:estimatedMaxCost ?reserved } }

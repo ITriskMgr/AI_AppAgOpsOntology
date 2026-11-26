@@ -1,0 +1,8 @@
+# CQ14. Which data sources were revoked for engagement E, by whom and when? Which runs used items derived from them?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX afpint: <https://agentflowplus.local/ontology/integration/>
+PREFIX afplife: <https://agentflowplus.local/ontology/lifecycle/>
+PREFIX ex: <https://leger.ca/aao/example/monthly#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?source ?by ?at ?run WHERE { ?rev aao:revokesSource ?source ; aao:performedBy ?by ; aao:startedAt ?at ; aao:scopedToEngagement ex:EngDemo . OPTIONAL { ?m afpai:derivedFrom ?source . ?run aao:uses ?m } }

@@ -1,0 +1,2644 @@
+# Turtle 1.1. AI Applications, Agents and Operations Ontology (AAO), version 0.1.0.
+# The file starts with a comment on purpose: AgentFlow+ detects the syntax from the first character.
+@prefix aao: <https://leger.ca/aao/> .
+@prefix afporg: <https://agentflowplus.local/ontology/organization/> .
+@prefix afpproc: <https://agentflowplus.local/ontology/process/> .
+@prefix afpai: <https://agentflowplus.local/ontology/ai_delivery/> .
+@prefix afpgov: <https://agentflowplus.local/ontology/governance/> .
+@prefix afpinfo: <https://agentflowplus.local/ontology/information/> .
+@prefix afpint: <https://agentflowplus.local/ontology/integration/> .
+@prefix afplife: <https://agentflowplus.local/ontology/lifecycle/> .
+@prefix afpdisc: <https://agentflowplus.local/ontology/discovery/> .
+@prefix afp: <https://agentflowplus.local/ontology/afp#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+
+<https://leger.ca/aao> a owl:Ontology ;
+    owl:versionIRI <https://leger.ca/aao/0.1.0/> ;
+    owl:versionInfo "0.1.0" ;
+    vann:preferredNamespacePrefix "aao" ;
+    vann:preferredNamespaceUri "https://leger.ca/aao/" ;
+    dcterms:title "AI Applications, Agents and Operations Ontology"@en, "Ontologie des applications d'IA, des agents et de leur exploitation"@fr ;
+    dcterms:creator "Marc-André Léger" ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
+    rdfs:comment "Describes AI applications, agents and their operation: design, governance and what happened in a run. It extends the AgentFlow+ core vocabulary by IRI and does not import it. A property with several domains or ranges has one rdfs:domain or rdfs:range triple per class and is read as 'any of', which is the AgentFlow+ convention; a strict OWL reasoner reads several domains as their intersection. Consistency is not checked by AgentFlow+."@en, "Décrit les applications d'IA, les agents et leur exploitation : conception, gouvernance et ce qui s'est passé lors d'une exécution. Elle étend le vocabulaire de base d'AgentFlow+ par IRI sans l'importer. Une propriété à plusieurs domaines ou portées porte un triplet rdfs:domain ou rdfs:range par classe et se lit « l'un ou l'autre », selon la convention d'AgentFlow+; un raisonneur OWL strict lit plusieurs domaines comme leur intersection. AgentFlow+ ne vérifie pas la cohérence."@fr ;
+    .
+
+#------------------------------------------------------------
+# Classes
+#------------------------------------------------------------
+aao:AIApplication a owl:Class ;
+    rdfs:label "AI Application"@en, "Application d'IA"@fr ;
+    skos:definition "Versionable software system delivering an AI-enabled use case."@en, "Système logiciel versionnable qui offre un cas d'usage fondé sur l'IA."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Adapter a owl:Class ;
+    rdfs:label "Adapter"@en, "Adaptateur"@fr ;
+    skos:definition "Parameter-efficient modification intended for a compatible base model."@en, "Modification économe en paramètres destinée à un modèle de base compatible."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:AgentHarness a owl:Class ;
+    rdfs:label "Agent Harness"@en, "Banc d'agent"@fr ;
+    skos:definition "Harness that coordinates agent steps, tool access and termination."@en, "Banc d'exécution qui coordonne les étapes de l'agent, l'accès aux outils et l'arrêt."@fr ;
+    rdfs:subClassOf aao:Harness ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:AgentInstance a owl:Class ;
+    rdfs:label "Agent Instance"@en, "Instance d'agent"@fr ;
+    skos:definition "Instantiated software actor executing an agent definition."@en, "Acteur logiciel instancié qui exécute un agent configuré, avec sa propre identité d'exécution."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:AgentMessage a owl:Class ;
+    rdfs:label "Agent Message"@en, "Message d'agent"@fr ;
+    skos:definition "Message exchanged between actors in a multi-agent interaction."@en, "Message échangé entre des acteurs lors d'une interaction multi-agents."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:AgentRun a owl:Class ;
+    rdfs:label "Agent Run"@en, "Exécution d'agent"@fr ;
+    skos:definition "One execution by an instantiated agent."@en, "Une exécution menée par une instance d'agent."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:AnnotationScheme a owl:Class ;
+    rdfs:label "Annotation Scheme"@en, "Schéma d'annotation"@fr ;
+    skos:definition "Rules or vocabulary used to assign data labels."@en, "Règles ou vocabulaire servant à attribuer des étiquettes aux données."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:AnomalyAlert a owl:Class ;
+    rdfs:label "Anomaly alert"@en, "Alerte d'anomalie"@fr ;
+    skos:definition "A warning raised when behaviour departs from what is expected."@en, "Avertissement émis quand un comportement s'écarte de l'attendu."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "agentflowplus/operate.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ApprovalPolicy a owl:Class ;
+    rdfs:label "Approval policy"@en, "Politique d'approbation"@fr ;
+    skos:definition "The rules that say which actions need a human decision and from whom."@en, "Règles qui précisent quelles actions exigent une décision humaine et de qui."@fr ;
+    rdfs:subClassOf afpgov:Policy ;
+    dcterms:source "agentflowplus/policy.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ArchitectureInteraction a owl:Class ;
+    rdfs:label "Architecture interaction"@en, "Interaction d'architecture"@fr ;
+    skos:definition "A declared exchange between two parts of a multi-agent architecture."@en, "Échange déclaré entre deux parties d'une architecture multi-agents."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    dcterms:source "agentflowplus/architectures.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Artifact a owl:Class ;
+    rdfs:label "Artifact"@en, "Artefact"@fr ;
+    skos:definition "Identifiable information or software item that can be used, released or produced."@en, "Élément d'information ou de logiciel identifiable qui peut être utilisé, publié ou produit."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:AuditEntry a owl:Class ;
+    rdfs:label "Audit entry"@en, "Entrée de journal d'audit"@fr ;
+    skos:definition "A recorded fact about who did what and when, kept for review."@en, "Fait consigné sur qui a fait quoi et quand, conservé pour examen."@fr ;
+    rdfs:subClassOf afpdisc:EvidenceRecord ;
+    dcterms:source "agentflowplus/governance.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:AutonomyCeiling a owl:Class ;
+    rdfs:label "Autonomy ceiling"@en, "Plafond d'autonomie"@fr ;
+    skos:definition "The highest autonomy level a scope allows."@en, "Niveau d'autonomie le plus élevé qu'une portée permet."@fr ;
+    rdfs:subClassOf afpgov:Policy ;
+    dcterms:source "agentflowplus/governance.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:AutonomyLevel a owl:Class ;
+    rdfs:label "Autonomy level"@en, "Niveau d'autonomie"@fr ;
+    skos:definition "A step on the scale from observing to acting alone."@en, "Échelon de l'échelle qui va de l'observation à l'action autonome."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    dcterms:source "agentflowplus/governance.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Benchmark a owl:Class ;
+    rdfs:label "Benchmark"@en, "Banc d'essai"@fr ;
+    skos:definition "Defined evaluation tasks, data and scoring procedure."@en, "Tâches d'évaluation, données et procédure de notation définies."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Budget a owl:Class ;
+    rdfs:label "Budget"@en, "Budget"@fr ;
+    skos:definition "A spending limit over a scope and a period."@en, "Limite de dépenses sur une portée et une période."@fr ;
+    rdfs:subClassOf afpgov:Control ;
+    dcterms:source "agentflowplus/missions.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:BudgetReservation a owl:Class ;
+    rdfs:label "Budget reservation"@en, "Réservation de budget"@fr ;
+    skos:definition "An amount held back from a budget before the work is done."@en, "Montant retenu sur un budget avant l'exécution du travail."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "agentflowplus/missions.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:BuildRun a owl:Class ;
+    rdfs:label "Build Run"@en, "Exécution de construction"@fr ;
+    skos:definition "Execution that assembles a release from identified inputs."@en, "Exécution qui assemble une version à partir d'intrants identifiés."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Capability a owl:Class ;
+    rdfs:label "Capability"@en, "Capacité"@fr ;
+    skos:definition "Ability expressed independently of the implementation that realizes it."@en, "Aptitude exprimée indépendamment de l'implémentation qui la réalise."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Checkpoint a owl:Class ;
+    rdfs:label "Checkpoint"@en, "Point de contrôle"@fr ;
+    skos:definition "Saved model state at an identified training step."@en, "État sauvegardé d'un modèle à une étape d'entraînement identifiée."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ComputeResource a owl:Class ;
+    rdfs:label "Compute Resource"@en, "Ressource de calcul"@fr ;
+    skos:definition "Computing capacity described by hardware or allocation attributes."@en, "Capacité de calcul décrite par des attributs matériels ou d'allocation."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Configuration a owl:Class ;
+    rdfs:label "Configuration"@en, "Configuration"@fr ;
+    skos:definition "Versioned settings controlling runtime or experimental behavior."@en, "Paramètres versionnés qui commandent le comportement d'exécution ou d'expérience."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ConnectorReceipt a owl:Class ;
+    rdfs:label "Connector receipt"@en, "Accusé du connecteur"@fr ;
+    skos:definition "The proof returned by an outside system that a write was received."@en, "Preuve renvoyée par un système externe qu'une écriture a été reçue."@fr ;
+    rdfs:subClassOf afpdisc:EvidenceRecord ;
+    dcterms:source "agentflowplus/writepath.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ConsentRecord a owl:Class ;
+    rdfs:label "Consent Record"@en, "Enregistrement de consentement"@fr ;
+    skos:definition "Evidence describing permission for a stated data use."@en, "Preuve décrivant l'autorisation d'un usage de données déclaré."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ContextSnapshot a owl:Class ;
+    rdfs:label "Context Snapshot"@en, "Instantané de contexte"@fr ;
+    skos:definition "Record of the inputs actually assembled for one inference."@en, "Enregistrement des intrants réellement assemblés pour une inférence."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:CostState a owl:Class ;
+    rdfs:label "Cost state"@en, "État de coût"@fr ;
+    skos:definition "How firm the cost figure of a call is."@en, "Degré de fermeté du coût d'un appel."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    dcterms:source "agentflowplus/providers.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:DataPipeline a owl:Class ;
+    rdfs:label "Data Pipeline"@en, "Pipeline de données"@fr ;
+    skos:definition "Workflow specification for collecting, labeling, transforming or filtering records."@en, "Spécification d'un flux qui collecte, étiquette, transforme ou filtre des enregistrements."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:DataQualityCheck a owl:Class ;
+    rdfs:label "Data Quality Check"@en, "Contrôle de qualité des données"@fr ;
+    skos:definition "Examination of quality, leakage, representativeness or contamination."@en, "Examen de la qualité, des fuites, de la représentativité ou de la contamination des données."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:DataStatement a owl:Class ;
+    rdfs:label "Data Statement"@en, "Déclaration sur les données"@fr ;
+    skos:definition "Documentation of collection, composition, rights and limitations of data."@en, "Documentation de la collecte, de la composition, des droits et des limites des données."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:DatasetSplit a owl:Class ;
+    rdfs:label "Dataset Split"@en, "Partition de jeu de données"@fr ;
+    skos:definition "Identified selection of records assigned a particular experimental role."@en, "Sélection identifiée d'enregistrements à laquelle on a attribué un rôle expérimental."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:DecisionRecord a owl:Class ;
+    rdfs:label "Decision record"@en, "Enregistrement de décision"@fr ;
+    skos:definition "The answer a person gave to a request, with the role and the identity assurance."@en, "Réponse qu'une personne a donnée à une demande, avec son rôle et l'assurance d'identité."@fr ;
+    rdfs:subClassOf afpdisc:EvidenceRecord ;
+    dcterms:source "agentflowplus/operate.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Delegation a owl:Class ;
+    rdfs:label "Delegation"@en, "Délégation"@fr ;
+    skos:definition "Assignment of work to another runtime actor."@en, "Attribution d'un travail à un autre acteur d'exécution."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:DependencyManifest a owl:Class ;
+    rdfs:label "Dependency Manifest"@en, "Manifeste de dépendances"@fr ;
+    skos:definition "Inventory of software, models and other dependencies."@en, "Inventaire des logiciels, des modèles et des autres dépendances."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:DistillationRun a owl:Class ;
+    rdfs:label "Distillation Run"@en, "Exécution de distillation"@fr ;
+    skos:definition "Training a model with supervision from another model."@en, "Entraînement d'un modèle sous la supervision d'un autre modèle."@fr ;
+    rdfs:subClassOf aao:TrainingRun ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:DriftCheck a owl:Class ;
+    rdfs:label "Drift check"@en, "Contrôle de dérive"@fr ;
+    skos:definition "A check that compares current behaviour with a baseline."@en, "Contrôle qui compare le comportement actuel à une référence."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "agentflowplus/operate.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Embedding a owl:Class ;
+    rdfs:label "Embedding"@en, "Plongement"@fr ;
+    skos:definition "Vector representation derived from an input."@en, "Représentation vectorielle dérivée d'un intrant."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:EmbeddingModel a owl:Class ;
+    rdfs:label "Embedding Model"@en, "Modèle de plongement"@fr ;
+    skos:definition "Model producing vector representations for similarity or downstream tasks."@en, "Modèle qui produit des représentations vectorielles pour la similarité ou des tâches en aval."@fr ;
+    rdfs:subClassOf aao:Model ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:EmergencyStop a owl:Class ;
+    rdfs:label "Emergency stop"@en, "Arrêt d'urgence"@fr ;
+    skos:definition "A switch that halts all agent activity in a scope."@en, "Interrupteur qui arrête toute activité d'agent dans une portée."@fr ;
+    rdfs:subClassOf afpgov:Control ;
+    dcterms:source "agentflowplus/governance.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:EngagementMonthlyBudget a owl:Class ;
+    rdfs:label "Engagement monthly budget"@en, "Budget mensuel de mandat"@fr ;
+    skos:definition "The monthly spending limit of one engagement."@en, "Limite mensuelle de dépenses d'un mandat."@fr ;
+    rdfs:subClassOf aao:Budget ;
+    dcterms:source "agentflowplus/engagements.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Environment a owl:Class ;
+    rdfs:label "Environment"@en, "Environnement"@fr ;
+    skos:definition "Execution context with particular resources, configuration and access boundaries."@en, "Contexte d'exécution doté de ressources, d'une configuration et de limites d'accès particulières."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:EvaluationHarness a owl:Class ;
+    rdfs:label "Evaluation Harness"@en, "Banc d'évaluation"@fr ;
+    skos:definition "Harness that administers trials and records evaluation results."@en, "Banc d'exécution qui administre les essais et consigne les résultats d'évaluation."@fr ;
+    rdfs:subClassOf aao:Harness ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:EvaluationRubric a owl:Class ;
+    rdfs:label "Evaluation Rubric"@en, "Grille d'évaluation"@fr ;
+    skos:definition "Criteria and scoring anchors used by a human or automated evaluator."@en, "Critères et repères de notation utilisés par un évaluateur humain ou automatisé."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:EvaluationRun a owl:Class ;
+    rdfs:label "Evaluation Run"@en, "Exécution d'évaluation"@fr ;
+    skos:definition "Execution that assesses a target against a benchmark or rubric."@en, "Exécution qui évalue une cible au regard d'un banc d'essai ou d'une grille."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ExperimentalCondition a owl:Class ;
+    rdfs:label "Experimental Condition"@en, "Condition expérimentale"@fr ;
+    skos:definition "Specification of a treatment or comparison configuration."@en, "Spécification d'un traitement ou d'une configuration de comparaison."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:FailureMode a owl:Class ;
+    rdfs:label "Failure Mode"@en, "Mode de défaillance"@fr ;
+    skos:definition "Recurring pattern of failure used to classify evaluation or incident evidence."@en, "Schéma récurrent de défaillance servant à classer les preuves d'évaluation ou d'incident."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:FeedbackReview a owl:Class ;
+    rdfs:label "Feedback Review"@en, "Revue de rétroaction"@fr ;
+    skos:definition "Examination of feedback from users, evaluators or affected parties."@en, "Examen de la rétroaction d'utilisateurs, d'évaluateurs ou de parties touchées."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:FineTuningRun a owl:Class ;
+    rdfs:label "Fine Tuning Run"@en, "Exécution de réglage fin"@fr ;
+    skos:definition "Training initialized from an existing model to adapt its behavior."@en, "Entraînement lancé à partir d'un modèle existant pour adapter son comportement."@fr ;
+    rdfs:subClassOf aao:TrainingRun ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Guardrail a owl:Class ;
+    rdfs:label "Guardrail"@en, "Garde-fou"@fr ;
+    skos:definition "Runtime mechanism that checks or constrains an input, action or output."@en, "Mécanisme d'exécution qui vérifie ou contraint un intrant, une action ou un extrant."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Harness a owl:Class ;
+    rdfs:label "Harness"@en, "Banc d'exécution"@fr ;
+    skos:definition "Software that supplies an execution loop, context and instrumentation for a workload."@en, "Logiciel qui fournit une boucle d'exécution, un contexte et une instrumentation pour une charge de travail."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:HumanDecisionRequest a owl:Class ;
+    rdfs:label "Human decision request"@en, "Demande de décision humaine"@fr ;
+    skos:definition "A request that asks a person to approve, refuse or answer."@en, "Demande qui prie une personne d'approuver, de refuser ou de répondre."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "agentflowplus/operate.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:HumanReview a owl:Class ;
+    rdfs:label "Human Review"@en, "Revue humaine"@fr ;
+    skos:definition "Assessment performed with an identified human reviewer."@en, "Évaluation menée avec un réviseur humain identifié."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:HyperparameterSet a owl:Class ;
+    rdfs:label "Hyperparameter Set"@en, "Jeu d'hyperparamètres"@fr ;
+    skos:definition "Configuration of learning rate, optimizer, batch size or other training choices."@en, "Configuration du taux d'apprentissage, de l'optimiseur, de la taille de lot ou d'autres choix d'entraînement."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Hypothesis a owl:Class ;
+    rdfs:label "Hypothesis"@en, "Hypothèse"@fr ;
+    skos:definition "Testable statement anticipating a relationship or outcome."@en, "Énoncé vérifiable qui anticipe une relation ou un résultat."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:IdentityAssurance a owl:Class ;
+    rdfs:label "Identity assurance"@en, "Assurance d'identité"@fr ;
+    skos:definition "How strongly the identity of a decider was established."@en, "Degré de certitude avec lequel l'identité d'un décideur a été établie."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    dcterms:source "agentflowplus/policy.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ImpactAssessment a owl:Class ;
+    rdfs:label "Impact Assessment"@en, "Évaluation d'impact"@fr ;
+    skos:definition "Assessment of consequences for affected parties or systems."@en, "Évaluation des conséquences pour les parties ou les systèmes touchés."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Incident a owl:Class ;
+    rdfs:label "Incident"@en, "Incident"@fr ;
+    skos:definition "An unplanned event that disrupted or could have disrupted a run."@en, "Événement imprévu qui a perturbé, ou aurait pu perturber, une exécution."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "agentflowplus/operate.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:InterfaceSchema a owl:Class ;
+    rdfs:label "Interface Schema"@en, "Schéma d'interface"@fr ;
+    skos:definition "Contract describing admissible inputs or outputs at an interface."@en, "Contrat qui décrit les intrants ou extrants admissibles à une interface."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:KnowledgeGraph a owl:Class ;
+    rdfs:label "Knowledge Graph"@en, "Graphe de connaissances"@fr ;
+    skos:definition "Structured collection of entities and relationships used as knowledge."@en, "Ensemble structuré d'entités et de relations utilisé comme connaissance."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:LanguageModel a owl:Class ;
+    rdfs:label "Language Model"@en, "Modèle de langage"@fr ;
+    skos:definition "Model that assigns or generates representations or sequences of language tokens."@en, "Modèle qui attribue ou génère des représentations ou des suites de jetons de langue."@fr ;
+    rdfs:subClassOf aao:Model ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:LearningCandidate a owl:Class ;
+    rdfs:label "Learning candidate"@en, "Candidat d'apprentissage"@fr ;
+    skos:definition "A proposed lesson that waits for review before it joins memory."@en, "Leçon proposée qui attend une revue avant d'entrer en mémoire."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "agentflowplus/operate.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:LearningMethod a owl:Class ;
+    rdfs:label "Learning Method"@en, "Méthode d'apprentissage"@fr ;
+    skos:definition "Description of a learning procedure such as supervised, self-supervised or reinforcement learning."@en, "Description d'une procédure d'apprentissage, par exemple supervisée, auto-supervisée ou par renforcement."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:License a owl:Class ;
+    rdfs:label "License"@en, "Licence"@fr ;
+    skos:definition "Terms governing rights to use, modify or distribute an artifact."@en, "Conditions qui régissent les droits d'utiliser, de modifier ou de distribuer un artefact."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Limitation a owl:Class ;
+    rdfs:label "Limitation"@en, "Limite"@fr ;
+    skos:definition "Recorded boundary on interpretation or generalization."@en, "Borne consignée à l'interprétation ou à la généralisation."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Measurement a owl:Class ;
+    rdfs:label "Measurement"@en, "Mesure"@fr ;
+    skos:definition "Observed value of a metric for an identified activity."@en, "Valeur observée d'une métrique pour une activité identifiée."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:MemoryEntry a owl:Class ;
+    rdfs:label "Memory entry"@en, "Entrée de mémoire"@fr ;
+    skos:definition "One item kept in an agent's memory."@en, "Un élément conservé dans la mémoire d'un agent."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "agentflowplus/operate.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:MemoryPolicy a owl:Class ;
+    rdfs:label "Memory Policy"@en, "Politique de mémoire"@fr ;
+    skos:definition "Rules for reading, writing, retaining or forgetting memory."@en, "Règles de lecture, d'écriture, de conservation ou d'oubli de la mémoire."@fr ;
+    rdfs:subClassOf afpgov:Policy ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:MemoryStore a owl:Class ;
+    rdfs:label "Memory Store"@en, "Magasin de mémoire"@fr ;
+    skos:definition "Persistent or session-scoped store for information available across steps."@en, "Magasin persistant ou limité à une session qui conserve l'information disponible d'une étape à l'autre."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Metric a owl:Class ;
+    rdfs:label "Metric"@en, "Métrique"@fr ;
+    skos:definition "Definition of a measurement, including its interpretation."@en, "Définition d'une mesure, y compris son interprétation."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Mission a owl:Class ;
+    rdfs:label "Mission"@en, "Mission"@fr ;
+    skos:definition "A unit of agent work with an objective, a plan and a budget, run for one engagement."@en, "Unité de travail d'agent dotée d'un objectif, d'un plan et d'un budget, exécutée pour un mandat."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "agentflowplus/missions.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:MissionArtifact a owl:Class ;
+    rdfs:label "Mission artifact"@en, "Artefact de mission"@fr ;
+    skos:definition "A file or result that a mission produced."@en, "Fichier ou résultat produit par une mission."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "agentflowplus/missions.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:MissionBudget a owl:Class ;
+    rdfs:label "Mission budget"@en, "Budget de mission"@fr ;
+    skos:definition "The spending limit of one mission."@en, "Limite de dépenses d'une mission."@fr ;
+    rdfs:subClassOf aao:Budget ;
+    dcterms:source "agentflowplus/missions.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:MissionEvent a owl:Class ;
+    rdfs:label "Mission event"@en, "Événement de mission"@fr ;
+    skos:definition "A recorded change in the life of a mission."@en, "Changement consigné dans la vie d'une mission."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "agentflowplus/missions.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:MissionPlan a owl:Class ;
+    rdfs:label "Mission plan"@en, "Plan de mission"@fr ;
+    skos:definition "One version of the ordered tasks of a mission."@en, "Une version des tâches ordonnées d'une mission."@fr ;
+    rdfs:subClassOf aao:Plan ;
+    dcterms:source "agentflowplus/missions.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:MissionTask a owl:Class ;
+    rdfs:label "Mission task"@en, "Tâche de mission"@fr ;
+    skos:definition "One task in a mission plan."@en, "Une tâche d'un plan de mission."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    dcterms:source "agentflowplus/missions.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:MissionTemplate a owl:Class ;
+    rdfs:label "Mission template"@en, "Gabarit de mission"@fr ;
+    skos:definition "A reusable definition from which missions are created."@en, "Définition réutilisable à partir de laquelle des missions sont créées."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "agentflowplus/missions.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Modality a owl:Class ;
+    rdfs:label "Modality"@en, "Modalité"@fr ;
+    skos:definition "Kind of information consumed or produced, such as text, image, audio or sensor data."@en, "Type d'information consommée ou produite, par exemple texte, image, audio ou données de capteurs."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Model a owl:Class ;
+    rdfs:label "Model"@en, "Modèle"@fr ;
+    skos:definition "Identified model artifact usable for inference or training."@en, "Artefact de modèle identifié, utilisable pour l'inférence ou l'entraînement; son comportement n'est pas figé par son identifiant."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ModelArchitecture a owl:Class ;
+    rdfs:label "Model architecture"@en, "Architecture de modèle"@fr ;
+    skos:definition "The structural design of a model, including how its components are arranged."@en, "Conception structurelle d'un modèle, y compris l'agencement de ses composants."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ModelBinding a owl:Class ;
+    rdfs:label "Model binding"@en, "Liaison de modèle"@fr ;
+    skos:definition "The choice of a model, with its settings, made for an agent or a task."@en, "Choix d'un modèle, avec ses réglages, fait pour un agent ou une tâche."@fr ;
+    rdfs:subClassOf aao:Configuration ;
+    dcterms:source "agentflowplus/providers.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ModelCall a owl:Class ;
+    rdfs:label "Model call"@en, "Appel de modèle"@fr ;
+    skos:definition "One request to a language model, with its token use and cost."@en, "Une requête à un modèle de langage, avec sa consommation de jetons et son coût."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "agentflowplus/providers.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ModelCard a owl:Class ;
+    rdfs:label "Model Card"@en, "Fiche de modèle"@fr ;
+    skos:definition "Documentation of model uses, limitations and evaluation evidence."@en, "Documentation des usages, des limites et des preuves d'évaluation d'un modèle."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ModelPolicy a owl:Class ;
+    rdfs:label "Model policy"@en, "Politique de modèles"@fr ;
+    skos:definition "The rules on which models may handle which data classifications."@en, "Règles qui précisent quels modèles peuvent traiter quelles classifications de données."@fr ;
+    rdfs:subClassOf afpgov:Policy ;
+    dcterms:source "agentflowplus/policy.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ModelProvider a owl:Class ;
+    rdfs:label "Model provider"@en, "Fournisseur de modèles"@fr ;
+    skos:definition "A vendor or local runtime that offers language models."@en, "Fournisseur ou environnement local qui offre des modèles de langage."@fr ;
+    rdfs:subClassOf afpint:Connector ;
+    dcterms:source "agentflowplus/providers.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:MonitoringRun a owl:Class ;
+    rdfs:label "Monitoring Run"@en, "Exécution de surveillance"@fr ;
+    skos:definition "Observation of a system over a specified interval."@en, "Observation d'un système sur un intervalle précisé."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:MultimodalModel a owl:Class ;
+    rdfs:label "Multimodal Model"@en, "Modèle multimodal"@fr ;
+    skos:definition "Model that accepts or produces multiple modalities."@en, "Modèle qui accepte ou produit plusieurs modalités."@fr ;
+    rdfs:subClassOf aao:Model ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Occurrence a owl:Class ;
+    rdfs:label "Occurrence"@en, "Occurrence"@fr ;
+    skos:definition "An event with its own execution identity, observed at a specific time."@en, "Événement doté d'une identité d'exécution distincte, observé à un moment précis."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    owl:disjointWith aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Plan a owl:Class ;
+    rdfs:label "Plan"@en, "Plan"@fr ;
+    skos:definition "Proposed sequence or dependency structure for achieving an objective."@en, "Séquence ou structure de dépendances proposée pour atteindre un objectif."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:PopulationSlice a owl:Class ;
+    rdfs:label "Population Slice"@en, "Tranche de population"@fr ;
+    skos:definition "Definition of a subset used to study differential performance."@en, "Définition d'un sous-ensemble utilisé pour étudier les écarts de performance."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:PreprocessingRun a owl:Class ;
+    rdfs:label "Preprocessing Run"@en, "Exécution de prétraitement"@fr ;
+    skos:definition "Execution of data cleaning, filtering or transformation."@en, "Exécution de nettoyage, de filtrage ou de transformation des données."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:PromptTemplate a owl:Class ;
+    rdfs:label "Prompt Template"@en, "Gabarit d'invite"@fr ;
+    skos:definition "Parameterized instructions and context supplied to a model."@en, "Instructions et contexte paramétrés fournis à un modèle."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Protocol a owl:Class ;
+    rdfs:label "Protocol"@en, "Protocole"@fr ;
+    skos:definition "Interaction contract implemented by communicating components."@en, "Contrat d'interaction mis en œuvre par des composants qui communiquent."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Publication a owl:Class ;
+    rdfs:label "Publication"@en, "Publication"@fr ;
+    skos:definition "Research output communicating methods, findings or data."@en, "Production de recherche qui communique des méthodes, des résultats ou des données."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:QuantizationScheme a owl:Class ;
+    rdfs:label "Quantization Scheme"@en, "Schéma de quantification"@fr ;
+    skos:definition "Representation and precision choices used to compress numerical parameters."@en, "Choix de représentation et de précision servant à comprimer des paramètres numériques."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ReplicationStudy a owl:Class ;
+    rdfs:label "Replication Study"@en, "Étude de réplication"@fr ;
+    skos:definition "Study attempting to reassess an earlier investigation."@en, "Étude qui tente de réévaluer une investigation antérieure."@fr ;
+    rdfs:subClassOf aao:Study ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ResearchClaim a owl:Class ;
+    rdfs:label "Research Claim"@en, "Énoncé de recherche"@fr ;
+    skos:definition "Interpretation linked to supporting evidence and scope."@en, "Interprétation reliée à des preuves à l'appui et à une portée."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ResearchMethod a owl:Class ;
+    rdfs:label "Research Method"@en, "Méthode de recherche"@fr ;
+    skos:definition "Description of an experimental, qualitative, observational or mixed method."@en, "Description d'une méthode expérimentale, qualitative, observationnelle ou mixte."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ResearchQuestion a owl:Class ;
+    rdfs:label "Research Question"@en, "Question de recherche"@fr ;
+    skos:definition "Question investigated by a study."@en, "Question qu'une étude examine."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:RetentionPolicy a owl:Class ;
+    rdfs:label "Retention Policy"@en, "Politique de conservation"@fr ;
+    skos:definition "Policy specifying retention periods and disposal rules."@en, "Politique qui précise les durées de conservation et les règles de disposition."@fr ;
+    rdfs:subClassOf afpgov:Policy ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Retrieval a owl:Class ;
+    rdfs:label "Retrieval"@en, "Récupération"@fr ;
+    skos:definition "Selection of items from a corpus or index for downstream use."@en, "Sélection d'éléments d'un corpus ou d'un index pour un usage en aval."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:RetrievalIndex a owl:Class ;
+    rdfs:label "Retrieval Index"@en, "Index de récupération"@fr ;
+    skos:definition "Searchable representation of a corpus used to select evidence."@en, "Représentation interrogeable d'un corpus servant à sélectionner des preuves."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ReviewerCredential a owl:Class ;
+    rdfs:label "Reviewer credential"@en, "Titre de réviseur"@fr ;
+    skos:definition "The proof that a person may decide on a kind of request."@en, "Preuve qu'une personne peut trancher un type de demande."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    dcterms:source "agentflowplus/policy.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:RewardFunction a owl:Class ;
+    rdfs:label "Reward Function"@en, "Fonction de récompense"@fr ;
+    skos:definition "Rule assigning a reward signal to states, actions or outputs."@en, "Règle qui attribue un signal de récompense à des états, des actions ou des extrants."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:RiskCriterion a owl:Class ;
+    rdfs:label "Risk criterion"@en, "Critère de risque"@fr ;
+    skos:definition "A test used to rate the risk of a write."@en, "Critère servant à coter le risque d'une écriture."@fr ;
+    rdfs:subClassOf afpgov:Control ;
+    dcterms:source "agentflowplus/writepath.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:RiskScenario a owl:Class ;
+    rdfs:label "Risk Scenario"@en, "Scénario de risque"@fr ;
+    skos:definition "Description of a possible event and its consequences."@en, "Description d'un événement possible et de ses conséquences."@fr ;
+    rdfs:subClassOf afpgov:Risk ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Rollback a owl:Class ;
+    rdfs:label "Rollback"@en, "Retour arrière"@fr ;
+    skos:definition "Action restoring a previously selected deployment state."@en, "Action qui rétablit un état de déploiement choisi antérieurement."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:RouterPolicy a owl:Class ;
+    rdfs:label "Router policy"@en, "Politique de routage"@fr ;
+    skos:definition "The rules that choose a model tier for a call."@en, "Règles qui choisissent un palier de modèle pour un appel."@fr ;
+    rdfs:subClassOf afpgov:Policy ;
+    dcterms:source "agentflowplus/routing.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:RouterTier a owl:Class ;
+    rdfs:label "Router tier"@en, "Palier de routage"@fr ;
+    skos:definition "A named level of a router policy, such as a cheap tier or a strong tier."@en, "Niveau nommé d'une politique de routage, par exemple un palier économique ou un palier robuste."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    dcterms:source "agentflowplus/routing.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:RunLimit a owl:Class ;
+    rdfs:label "Run limit"@en, "Limite d'exécution"@fr ;
+    skos:definition "A cap on steps, time or retries for a run."@en, "Plafond d'étapes, de temps ou de reprises pour une exécution."@fr ;
+    rdfs:subClassOf afpgov:Control ;
+    dcterms:source "agentflowplus/operate.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Runbook a owl:Class ;
+    rdfs:label "Runbook"@en, "Procédure d'exploitation"@fr ;
+    skos:definition "Procedure for operating or recovering a service."@en, "Procédure pour exploiter ou rétablir un service."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:RuntimeImage a owl:Class ;
+    rdfs:label "Runtime Image"@en, "Image d'exécution"@fr ;
+    skos:definition "Captured software environment used to execute a workload."@en, "Environnement logiciel capturé servant à exécuter une charge de travail."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ServiceObjective a owl:Class ;
+    rdfs:label "Service Objective"@en, "Objectif de service"@fr ;
+    skos:definition "Measurable service target over a stated window."@en, "Cible de service mesurable sur une fenêtre établie."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:SkillExecution a owl:Class ;
+    rdfs:label "Skill Execution"@en, "Exécution de compétence"@fr ;
+    skos:definition "Observed application of a specific skill during execution."@en, "Application observée d'une compétence précise pendant une exécution."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:SkillManifest a owl:Class ;
+    rdfs:label "Skill Manifest"@en, "Manifeste de compétence"@fr ;
+    skos:definition "Document declaring the identity, purpose and use of a skill package."@en, "Document qui déclare l'identité, la finalité et l'usage d'un paquet de compétence."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:SourceRevision a owl:Class ;
+    rdfs:label "Source Revision"@en, "Révision de source"@fr ;
+    skos:definition "Identifiable revision of source code."@en, "Révision identifiable du code source."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:SourceRevocation a owl:Class ;
+    rdfs:label "Source revocation"@en, "Révocation de source"@fr ;
+    skos:definition "The withdrawal of a source, so that what came from it must be reviewed."@en, "Retrait d'une source, de sorte que ce qui en provient doit être revu."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "agentflowplus/operate.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:StepExecution a owl:Class ;
+    rdfs:label "Step execution"@en, "Exécution d'étape"@fr ;
+    skos:definition "The run of one workflow step inside a run."@en, "Exécution d'une étape de flux de travail à l'intérieur d'une exécution."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "agentflowplus/engine.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Study a owl:Class ;
+    rdfs:label "Study"@en, "Étude"@fr ;
+    skos:definition "Investigation addressing one or more research questions."@en, "Investigation qui répond à une ou plusieurs questions de recherche."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:StudyProtocol a owl:Class ;
+    rdfs:label "Study Protocol"@en, "Protocole d'étude"@fr ;
+    skos:definition "Planned methodology, conditions and analysis criteria for a study."@en, "Méthodologie, conditions et critères d'analyse planifiés pour une étude."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:SymbolicModel a owl:Class ;
+    rdfs:label "Symbolic Model"@en, "Modèle symbolique"@fr ;
+    skos:definition "Model that represents or reasons with explicit symbols and rules."@en, "Modèle qui représente ou raisonne avec des symboles et des règles explicites."@fr ;
+    rdfs:subClassOf aao:Model ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:TaskAttempt a owl:Class ;
+    rdfs:label "Task attempt"@en, "Tentative de tâche"@fr ;
+    skos:definition "One try at running a task; a failed try can be followed by another."@en, "Une tentative d'exécution d'une tâche; une tentative échouée peut être suivie d'une autre."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "agentflowplus/missions.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:TaskSpecification a owl:Class ;
+    rdfs:label "Task Specification"@en, "Spécification de tâche"@fr ;
+    skos:definition "Definition of the prediction, generation, decision or interaction task."@en, "Définition de la tâche de prédiction, de génération, de décision ou d'interaction."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:TerminationPolicy a owl:Class ;
+    rdfs:label "Termination Policy"@en, "Politique d'arrêt"@fr ;
+    skos:definition "Stopping rule for an agent loop, including step or budget limits."@en, "Règle d'arrêt d'une boucle d'agent, y compris les limites d'étapes ou de budget."@fr ;
+    rdfs:subClassOf afpgov:Policy ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ThreatModel a owl:Class ;
+    rdfs:label "Threat Model"@en, "Modèle de menaces"@fr ;
+    skos:definition "Representation of assets, trust boundaries and plausible threats."@en, "Représentation des actifs, des frontières de confiance et des menaces plausibles."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Tokenizer a owl:Class ;
+    rdfs:label "Tokenizer"@en, "Segmenteur"@fr ;
+    skos:definition "Versioned mapping between input representations and model tokens."@en, "Correspondance versionnée entre des représentations d'intrant et des jetons de modèle."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ToolEffectClass a owl:Class ;
+    rdfs:label "Tool effect class"@en, "Classe d'effet d'outil"@fr ;
+    skos:definition "The kind of effect a tool can have on the outside world."@en, "Type d'effet qu'un outil peut avoir sur le monde extérieur."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    dcterms:source "agentflowplus/tools.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ToolGrant a owl:Class ;
+    rdfs:label "Tool grant"@en, "Autorisation d'outil"@fr ;
+    skos:definition "A permission that lets an agent, an instance or a person use one tool in a scope."@en, "Permission qui autorise un agent, une instance ou une personne à utiliser un outil dans une portée."@fr ;
+    rdfs:subClassOf afpgov:PermissionRequirement ;
+    dcterms:source "agentflowplus/tools.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ToolInvocation a owl:Class ;
+    rdfs:label "Tool invocation"@en, "Invocation d'outil"@fr ;
+    skos:definition "One use of a tool during a run."@en, "Un usage d'un outil pendant une exécution."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "agentflowplus/tools.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Trace a owl:Class ;
+    rdfs:label "Trace"@en, "Trace"@fr ;
+    skos:definition "Correlated record of the steps and events of a run."@en, "Enregistrement corrélé des étapes et des événements d'une exécution."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:TrainingHarness a owl:Class ;
+    rdfs:label "Training Harness"@en, "Banc d'entraînement"@fr ;
+    skos:definition "Harness that coordinates model fitting and checkpoint capture."@en, "Banc d'exécution qui coordonne l'ajustement du modèle et la capture des points de contrôle."@fr ;
+    rdfs:subClassOf aao:Harness ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:TrainingRun a owl:Class ;
+    rdfs:label "Training Run"@en, "Exécution d'entraînement"@fr ;
+    skos:definition "Execution that fits model parameters from data."@en, "Exécution qui ajuste les paramètres d'un modèle à partir de données."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Trial a owl:Class ;
+    rdfs:label "Trial"@en, "Essai"@fr ;
+    skos:definition "Individual execution under a specified experimental condition."@en, "Exécution individuelle sous une condition expérimentale précisée."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Trigger a owl:Class ;
+    rdfs:label "Trigger"@en, "Déclencheur"@fr ;
+    skos:definition "A schedule or event that starts a workflow."@en, "Calendrier ou événement qui démarre un flux de travail."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    dcterms:source "agentflowplus/operate.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:UncertaintyEstimate a owl:Class ;
+    rdfs:label "Uncertainty Estimate"@en, "Estimation d'incertitude"@fr ;
+    skos:definition "Description of variation or uncertainty associated with a finding."@en, "Description de la variation ou de l'incertitude associée à un résultat."@fr ;
+    rdfs:subClassOf aao:Artifact ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:WriteOperation a owl:Class ;
+    rdfs:label "Write operation"@en, "Opération d'écriture"@fr ;
+    skos:definition "A change sent to an outside system, with a key that prevents doing it twice."@en, "Modification envoyée à un système externe, avec une clé qui évite de la faire deux fois."@fr ;
+    rdfs:subClassOf aao:Occurrence ;
+    dcterms:source "agentflowplus/writepath.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:WriteRiskLevel a owl:Class ;
+    rdfs:label "Write risk level"@en, "Niveau de risque d'écriture"@fr ;
+    skos:definition "A rating of how risky a write to an outside system is."@en, "Cote du risque d'une écriture dans un système externe."@fr ;
+    rdfs:subClassOf afporg:Thing ;
+    dcterms:source "agentflowplus/writepath.py" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+#------------------------------------------------------------
+# Properties
+#------------------------------------------------------------
+aao:acceptsModality a owl:ObjectProperty ;
+    rdfs:label "accepts Modality"@en, "accepte la modalité"@fr ;
+    skos:definition "Identifies a supported input modality."@en, "Désigne une modalité d'entrée prise en charge."@fr ;
+    rdfs:domain aao:Model ;
+    rdfs:range aao:Modality ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:actualCost a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "actual cost"@en, "coût réel"@fr ;
+    skos:definition "The cost that was in fact charged."@en, "Coût effectivement facturé."@fr ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:range xsd:decimal ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:addresses a owl:ObjectProperty ;
+    rdfs:label "addresses"@en, "répond à"@fr ;
+    skos:definition "Identifies the question investigated."@en, "Désigne la question examinée."@fr ;
+    rdfs:domain aao:Study ;
+    rdfs:range aao:ResearchQuestion ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:answeredBy a owl:ObjectProperty ;
+    rdfs:label "answered by"@en, "a reçu réponse de"@fr ;
+    skos:definition "Links a request to the decision record that answers it."@en, "Relie une demande à l'enregistrement de décision qui y répond."@fr ;
+    rdfs:domain aao:HumanDecisionRequest ;
+    rdfs:range aao:DecisionRecord ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:appliedAutonomy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "applied autonomy"@en, "autonomie appliquée"@fr ;
+    skos:definition "Records the autonomy level that applied to a step execution."@en, "Consigne le niveau d'autonomie qui s'est appliqué à une exécution d'étape."@fr ;
+    rdfs:domain aao:StepExecution ;
+    rdfs:range aao:AutonomyLevel ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:appliesMethod a owl:ObjectProperty ;
+    rdfs:label "applies Method"@en, "applique la méthode"@fr ;
+    skos:definition "Records the learning procedure actually applied."@en, "Consigne la procédure d'apprentissage réellement appliquée."@fr ;
+    rdfs:domain aao:TrainingRun ;
+    rdfs:range aao:LearningMethod ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:approvedForClassification a owl:ObjectProperty ;
+    rdfs:label "approved for classification"@en, "approuvé pour la classification"@fr ;
+    skos:definition "Links a model policy to a data classification the model may handle."@en, "Relie une politique de modèles à une classification de données que le modèle peut traiter."@fr ;
+    rdfs:domain aao:ModelPolicy ;
+    rdfs:range afpinfo:DataClassification ;
+    afp:reviewRule "bases=configured,documented; autoAccept=" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:approvesProvider a owl:ObjectProperty ;
+    rdfs:label "approves provider"@en, "approuve le fournisseur"@fr ;
+    skos:definition "Links a model policy to a model provider it allows."@en, "Relie une politique de modèles à un fournisseur de modèles qu'elle permet."@fr ;
+    rdfs:domain aao:ModelPolicy ;
+    rdfs:range aao:ModelProvider ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:assesses a owl:ObjectProperty ;
+    rdfs:label "assesses"@en, "évalue"@fr ;
+    skos:definition "Identifies the artifact under evaluation."@en, "Désigne l'artefact évalué."@fr ;
+    rdfs:domain aao:EvaluationRun ;
+    rdfs:range aao:Artifact ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:attemptNumber a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "attempt number"@en, "numéro de tentative"@fr ;
+    skos:definition "The position of an attempt among the tries of a task."@en, "Rang d'une tentative parmi les essais d'une tâche."@fr ;
+    rdfs:domain aao:TaskAttempt ;
+    rdfs:range xsd:integer ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:attemptOf a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "attempt of"@en, "tentative de"@fr ;
+    skos:definition "Links an attempt to the task it tries."@en, "Relie une tentative à la tâche qu'elle essaie."@fr ;
+    rdfs:domain aao:TaskAttempt ;
+    rdfs:range aao:MissionTask ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:authorizedBy a owl:ObjectProperty ;
+    rdfs:label "authorized by"@en, "autorisée par"@fr ;
+    skos:definition "Links a write operation or a tool invocation to the decision that allowed it."@en, "Relie une opération d'écriture ou une invocation d'outil à la décision qui l'a permise."@fr ;
+    rdfs:domain aao:WriteOperation ;
+    rdfs:domain aao:ToolInvocation ;
+    rdfs:range aao:DecisionRecord ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:bindsModel a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "binds model"@en, "lie le modèle"@fr ;
+    skos:definition "Links a model binding to the model it selects."@en, "Relie une liaison de modèle au modèle qu'elle choisit."@fr ;
+    rdfs:domain aao:ModelBinding ;
+    rdfs:range aao:Model ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:boundToModel a owl:ObjectProperty ;
+    rdfs:label "bound to model"@en, "lié au modèle"@fr ;
+    skos:definition "Links a thing to the model binding it uses."@en, "Relie un élément à la liaison de modèle qu'il utilise."@fr ;
+    rdfs:domain afpai:Agent ;
+    rdfs:domain aao:Mission ;
+    rdfs:range aao:ModelBinding ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:calledModel a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "called model"@en, "a appelé le modèle"@fr ;
+    skos:definition "Links a model call to the model that answered it."@en, "Relie un appel de modèle au modèle qui y a répondu."@fr ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:range aao:Model ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:cappedBy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "capped by"@en, "plafonné par"@fr ;
+    skos:definition "Links a scope to the autonomy ceiling that limits it."@en, "Relie une portée au plafond d'autonomie qui la limite."@fr ;
+    rdfs:domain afporg:Engagement ;
+    rdfs:domain afpai:Agent ;
+    rdfs:range aao:AutonomyCeiling ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:classifiedRisk a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "classified risk"@en, "risque coté"@fr ;
+    skos:definition "Links a write operation to its risk level."@en, "Relie une opération d'écriture à son niveau de risque."@fr ;
+    rdfs:domain aao:WriteOperation ;
+    rdfs:range aao:WriteRiskLevel ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:classifiesFailure a owl:ObjectProperty ;
+    rdfs:label "classifies Failure"@en, "classe la défaillance"@fr ;
+    skos:definition "Classifies an observed operational failure."@en, "Classe une défaillance opérationnelle observée."@fr ;
+    rdfs:domain aao:Incident ;
+    rdfs:range aao:FailureMode ;
+    afp:reviewRule "bases=reported,documented,inferred; autoAccept=" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:comparesWith a owl:ObjectProperty ;
+    rdfs:label "compares With"@en, "se compare à"@fr ;
+    skos:definition "Identifies the reference condition for comparison."@en, "Désigne la condition de référence de la comparaison."@fr ;
+    rdfs:domain aao:ExperimentalCondition ;
+    rdfs:range aao:ExperimentalCondition ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:correlationId a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "correlation id"@en, "identifiant de corrélation"@fr ;
+    skos:definition "An identifier that ties related records together."@en, "Identifiant qui relie des enregistrements apparentés."@fr ;
+    rdfs:domain aao:Occurrence ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:credentialForRole a owl:ObjectProperty ;
+    rdfs:label "credential for role"@en, "titre pour le rôle"@fr ;
+    skos:definition "Links a reviewer credential to the role it qualifies for."@en, "Relie un titre de réviseur au rôle auquel il habilite."@fr ;
+    rdfs:domain aao:ReviewerCredential ;
+    rdfs:range afporg:Role ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:currency a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "currency"@en, "devise"@fr ;
+    skos:definition "The currency of a cost or budget figure."@en, "Devise d'un coût ou d'un budget."@fr ;
+    rdfs:domain aao:Budget ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:domain aao:BudgetReservation ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:decidableByRole a owl:ObjectProperty ;
+    rdfs:label "decidable by role"@en, "décidable par le rôle"@fr ;
+    skos:definition "Names a role that may decide a kind of request."@en, "Désigne un rôle qui peut trancher un type de demande."@fr ;
+    rdfs:domain aao:ApprovalPolicy ;
+    rdfs:domain aao:HumanDecisionRequest ;
+    rdfs:range afporg:Role ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:decidedAt a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "decided at"@en, "décidé à"@fr ;
+    skos:definition "The time a decision was given."@en, "Moment où une décision a été rendue."@fr ;
+    rdfs:domain aao:DecisionRecord ;
+    rdfs:range xsd:dateTime ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:decidedBy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "decided by"@en, "décidé par"@fr ;
+    skos:definition "Links a decision record to the person who decided."@en, "Relie un enregistrement de décision à la personne qui a décidé."@fr ;
+    rdfs:domain aao:DecisionRecord ;
+    rdfs:range afporg:Stakeholder ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:decidedInRole a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "decided in role"@en, "décidé dans le rôle"@fr ;
+    skos:definition "Links a decision record to the role in which the person decided."@en, "Relie un enregistrement de décision au rôle dans lequel la personne a décidé."@fr ;
+    rdfs:domain aao:DecisionRecord ;
+    rdfs:range afporg:Role ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:declaresTool a owl:ObjectProperty ;
+    rdfs:label "declares Tool"@en, "déclare l'outil"@fr ;
+    skos:definition "Declares a tool a skill is designed to use."@en, "Déclare un outil que la compétence est conçue pour utiliser."@fr ;
+    rdfs:domain afpai:Skill ;
+    rdfs:range afpint:MCPTool ;
+    rdfs:range afpint:APIOperation ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:delegatedTo a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "delegated To"@en, "déléguée à"@fr ;
+    skos:definition "Identifies the agent receiving delegated work."@en, "Désigne l'agent qui reçoit le travail délégué."@fr ;
+    rdfs:domain aao:Delegation ;
+    rdfs:range aao:AgentInstance ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:deploys a owl:ObjectProperty ;
+    rdfs:label "deploys"@en, "déploie"@fr ;
+    skos:definition "Identifies the deployed artifact."@en, "Désigne l'artefact ou la version déployée."@fr ;
+    rdfs:domain afplife:Deployment ;
+    rdfs:range aao:Artifact ;
+    rdfs:range afplife:Release ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:digest a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "digest"@en, "empreinte"@fr ;
+    skos:definition "Records a content digest with its algorithm identifier."@en, "Consigne une empreinte de contenu avec l'identifiant de son algorithme."@fr ;
+    rdfs:domain aao:Artifact ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:drawsOnBudget a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "draws on budget"@en, "puise dans le budget"@fr ;
+    skos:definition "Links a reservation or call to the budget it draws on."@en, "Relie une réservation ou un appel au budget dans lequel il puise."@fr ;
+    rdfs:domain aao:BudgetReservation ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:range aao:Budget ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:effectKind a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "effect kind"@en, "genre d'effet"@fr ;
+    skos:definition "The kind of effect a task or a write has."@en, "Genre d'effet d'une tâche ou d'une écriture."@fr ;
+    rdfs:domain aao:MissionTask ;
+    rdfs:domain aao:WriteOperation ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Values: none, read, external_write."@en, "Valeurs : none, read, external_write."@fr ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:emitsModality a owl:ObjectProperty ;
+    rdfs:label "emits Modality"@en, "émet la modalité"@fr ;
+    skos:definition "Identifies a supported output modality."@en, "Désigne une modalité de sortie produite."@fr ;
+    rdfs:domain aao:Model ;
+    rdfs:range aao:Modality ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:endedAt a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "ended At"@en, "terminée à"@fr ;
+    skos:definition "Records the end instant."@en, "Consigne l'instant de fin."@fr ;
+    rdfs:domain aao:Occurrence ;
+    rdfs:range xsd:dateTime ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:errorClass a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "error class"@en, "classe d'erreur"@fr ;
+    skos:definition "The class of an error, for example transient or permanent."@en, "Classe d'une erreur, par exemple transitoire ou permanente."@fr ;
+    rdfs:domain aao:TaskAttempt ;
+    rdfs:domain aao:ToolInvocation ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Values: invalid_output, transient, denied, missing_prerequisite, confirmed_external_failure, uncertain_external, budget, stale_approval, fatal."@en, "Valeurs : invalid_output, transient, denied, missing_prerequisite, confirmed_external_failure, uncertain_external, budget, stale_approval, fatal."@fr ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:estimatedMaxCost a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "estimated max cost"@en, "coût maximal estimé"@fr ;
+    skos:definition "The most a call or reservation is expected to cost."@en, "Maximum que devrait coûter un appel ou une réservation."@fr ;
+    rdfs:domain aao:BudgetReservation ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:range xsd:decimal ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:evaluatesTask a owl:ObjectProperty ;
+    rdfs:label "evaluates Task"@en, "évalue la tâche"@fr ;
+    skos:definition "Identifies a task covered by a benchmark."@en, "Désigne une tâche couverte par un banc d'essai."@fr ;
+    rdfs:domain aao:Benchmark ;
+    rdfs:range aao:TaskSpecification ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:executedAsRun a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "executed as run"@en, "exécutée comme exécution"@fr ;
+    skos:definition "Links an attempt to the run that carried it out."@en, "Relie une tentative à l'exécution qui l'a réalisée."@fr ;
+    rdfs:domain aao:TaskAttempt ;
+    rdfs:range afplife:Run ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:executesStep a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "executes step"@en, "exécute l'étape"@fr ;
+    skos:definition "Links a step execution to the workflow step it runs."@en, "Relie une exécution d'étape à l'étape de flux qu'elle exécute."@fr ;
+    rdfs:domain aao:StepExecution ;
+    rdfs:range afpai:WorkflowStep ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:executorKind a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "executor kind"@en, "genre d'exécutant"@fr ;
+    skos:definition "The kind of worker that runs or ran a task or step."@en, "Genre d'exécutant qui réalise ou a réalisé une tâche ou une étape."@fr ;
+    rdfs:domain aao:MissionTask ;
+    rdfs:domain aao:StepExecution ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Values: sql_read, agent, pdf, mail_compose, approval, mail_send."@en, "Valeurs : sql_read, agent, pdf, mail_compose, approval, mail_send."@fr ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:expiresAt a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "expires at"@en, "expire à"@fr ;
+    skos:definition "The time after which a request or grant no longer applies."@en, "Moment après lequel une demande ou une autorisation ne s'applique plus."@fr ;
+    rdfs:domain aao:HumanDecisionRequest ;
+    rdfs:domain aao:ToolGrant ;
+    rdfs:domain aao:MemoryEntry ;
+    rdfs:range xsd:dateTime ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:exposes a owl:ObjectProperty ;
+    rdfs:label "exposes"@en, "expose"@fr ;
+    skos:definition "Identifies a tool exposed by a connector."@en, "Désigne un outil exposé par un connecteur."@fr ;
+    rdfs:domain afpint:Connector ;
+    rdfs:range afpint:MCPTool ;
+    rdfs:range afpint:APIOperation ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:failoverOf a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "failover of"@en, "reprise de"@fr ;
+    skos:definition "Links a model call to the earlier call whose failure it replaced."@en, "Relie un appel de modèle à l'appel antérieur dont il a pris la relève après un échec."@fr ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:range aao:ModelCall ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:fenceToken a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "fence token"@en, "jeton d'exclusion"@fr ;
+    skos:definition "A number that stops an older worker from overwriting newer work."@en, "Nombre qui empêche un exécutant plus ancien d'écraser un travail plus récent."@fr ;
+    rdfs:domain aao:TaskAttempt ;
+    rdfs:range xsd:integer ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:grantee a owl:ObjectProperty ;
+    rdfs:label "grantee"@en, "bénéficiaire"@fr ;
+    skos:definition "Identifies the actor authorized by a grant."@en, "Désigne l'agent, l'instance ou la personne que l'autorisation habilite."@fr ;
+    rdfs:domain aao:ToolGrant ;
+    rdfs:range afpai:Agent ;
+    rdfs:range aao:AgentInstance ;
+    rdfs:range afporg:Stakeholder ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:grantsTool a owl:ObjectProperty ;
+    rdfs:label "grants tool"@en, "accorde l'outil"@fr ;
+    skos:definition "Links a tool grant to the tool it permits."@en, "Relie une autorisation d'outil à l'outil qu'elle permet."@fr ;
+    rdfs:domain aao:ToolGrant ;
+    rdfs:range afpint:MCPTool ;
+    rdfs:range afpint:APIOperation ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:hasAutonomyLevel a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has autonomy level"@en, "a pour niveau d'autonomie"@fr ;
+    skos:definition "Links an agent to its autonomy level."@en, "Relie un agent à son niveau d'autonomie."@fr ;
+    rdfs:domain afpai:Agent ;
+    rdfs:domain aao:AgentInstance ;
+    rdfs:range aao:AutonomyLevel ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:hasCostState a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has cost state"@en, "a pour état de coût"@fr ;
+    skos:definition "Links a model call to the firmness of its cost."@en, "Relie un appel de modèle à la fermeté de son coût."@fr ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:range aao:CostState ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:hasEffectClass a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has effect class"@en, "a pour classe d'effet"@fr ;
+    skos:definition "Links a tool to its effect class."@en, "Relie un outil à sa classe d'effet."@fr ;
+    rdfs:domain afpint:MCPTool ;
+    rdfs:domain afpint:APIOperation ;
+    rdfs:range aao:ToolEffectClass ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:hasLicense a owl:ObjectProperty ;
+    rdfs:label "has License"@en, "a pour licence"@fr ;
+    skos:definition "Identifies applicable usage terms."@en, "Désigne les conditions d'utilisation applicables."@fr ;
+    rdfs:domain aao:Artifact ;
+    rdfs:range aao:License ;
+    afp:reviewRule "bases=reported,documented,inferred; autoAccept=" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:hasLimitation a owl:ObjectProperty ;
+    rdfs:label "has Limitation"@en, "a pour limite"@fr ;
+    skos:definition "States a limit on interpretation."@en, "Énonce une borne à l'interprétation."@fr ;
+    rdfs:domain aao:ResearchClaim ;
+    rdfs:range aao:Limitation ;
+    afp:reviewRule "bases=reported,documented,inferred; autoAccept=" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:hasManifest a owl:ObjectProperty ;
+    rdfs:label "has Manifest"@en, "a pour manifeste"@fr ;
+    skos:definition "Identifies the manifest for a skill release."@en, "Désigne le manifeste d'une version de compétence."@fr ;
+    rdfs:domain afpai:Skill ;
+    rdfs:range aao:SkillManifest ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:hasModelArchitecture a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has model architecture"@en, "a pour architecture de modèle"@fr ;
+    skos:definition "Records the architectural design of a model."@en, "Consigne la conception architecturale d'un modèle."@fr ;
+    rdfs:domain aao:Model ;
+    rdfs:range aao:ModelArchitecture ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:hasOwner a owl:ObjectProperty ;
+    rdfs:label "has Owner"@en, "a pour responsable"@fr ;
+    skos:definition "Identifies the accountable owner."@en, "Désigne le responsable désigné."@fr ;
+    rdfs:domain afporg:Thing ;
+    rdfs:range afporg:Stakeholder ;
+    rdfs:range afporg:Organization ;
+    afp:reviewRule "bases=reported,documented,inferred; autoAccept=" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:hasParameters a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has Parameters"@en, "a pour paramètres"@fr ;
+    skos:definition "Captures training hyperparameter settings."@en, "Consigne les réglages d'hyperparamètres d'un entraînement."@fr ;
+    rdfs:domain aao:TrainingRun ;
+    rdfs:range aao:HyperparameterSet ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:hasPlanVersion a owl:ObjectProperty ;
+    rdfs:label "has plan version"@en, "a pour version de plan"@fr ;
+    skos:definition "Links a mission to one of its plan versions."@en, "Relie une mission à l'une de ses versions de plan."@fr ;
+    rdfs:domain aao:Mission ;
+    rdfs:range aao:MissionPlan ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:hasStepExecution a owl:ObjectProperty ;
+    rdfs:label "has step execution"@en, "a pour exécution d'étape"@fr ;
+    skos:definition "Links a run to one of its step executions."@en, "Relie une exécution à l'une de ses exécutions d'étape."@fr ;
+    rdfs:domain afplife:Run ;
+    rdfs:range aao:StepExecution ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:hasTier a owl:ObjectProperty ;
+    rdfs:label "has tier"@en, "a pour palier"@fr ;
+    skos:definition "Links a router policy to a tier."@en, "Relie une politique de routage à un palier."@fr ;
+    rdfs:domain aao:RouterPolicy ;
+    rdfs:range aao:RouterTier ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:hasUncertainty a owl:ObjectProperty ;
+    rdfs:label "has Uncertainty"@en, "a pour incertitude"@fr ;
+    skos:definition "Associates an uncertainty estimate with an observation."@en, "Associe une estimation d'incertitude à une observation."@fr ;
+    rdfs:domain aao:Measurement ;
+    rdfs:range aao:UncertaintyEstimate ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:holdsCredential a owl:ObjectProperty ;
+    rdfs:label "holds credential"@en, "détient le titre"@fr ;
+    skos:definition "Links a person to a reviewer credential."@en, "Relie une personne à un titre de réviseur."@fr ;
+    rdfs:domain afporg:Stakeholder ;
+    rdfs:range aao:ReviewerCredential ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:holdsGrant a owl:ObjectProperty ;
+    rdfs:label "holds grant"@en, "détient l'autorisation"@fr ;
+    skos:definition "Links an agent or person to a tool grant."@en, "Relie un agent ou une personne à une autorisation d'outil."@fr ;
+    rdfs:domain afpai:Agent ;
+    rdfs:domain aao:AgentInstance ;
+    rdfs:domain afporg:Stakeholder ;
+    rdfs:range aao:ToolGrant ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:idempotencyKey a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "idempotency key"@en, "clé d'idempotence"@fr ;
+    skos:definition "A key that lets a write be sent again without doing it twice."@en, "Clé qui permet de renvoyer une écriture sans la faire deux fois."@fr ;
+    rdfs:domain aao:WriteOperation ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:implementsProtocol a owl:ObjectProperty ;
+    rdfs:label "implements Protocol"@en, "met en œuvre le protocole"@fr ;
+    skos:definition "Names the communications contract of a connector."@en, "Nomme le contrat de communication d'un connecteur."@fr ;
+    rdfs:domain afpint:Connector ;
+    rdfs:range aao:Protocol ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:imposedBy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "imposed by"@en, "imposée par"@fr ;
+    skos:definition "Names what set the applied autonomy: the agent, the node, the workflow or the global setting."@en, "Désigne ce qui a fixé l'autonomie appliquée : l'agent, le nœud, le flux de travail ou le réglage global."@fr ;
+    rdfs:domain aao:StepExecution ;
+    rdfs:range afpai:Agent ;
+    rdfs:range afpai:WorkflowStep ;
+    rdfs:range afpai:Workflow ;
+    rdfs:range aao:AutonomyCeiling ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:inEnvironment a owl:ObjectProperty ;
+    rdfs:label "in Environment"@en, "dans l'environnement"@fr ;
+    skos:definition "Identifies the environment of execution."@en, "Désigne l'environnement d'exécution."@fr ;
+    rdfs:domain aao:Occurrence ;
+    rdfs:range aao:Environment ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:incidentAbout a owl:ObjectProperty ;
+    rdfs:label "incident about"@en, "incident au sujet de"@fr ;
+    skos:definition "Links an incident to the thing it concerns."@en, "Relie un incident à l'élément qu'il concerne."@fr ;
+    rdfs:domain aao:Incident ;
+    rdfs:range afporg:Thing ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:incidentStatus a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "incident status"@en, "statut de l'incident"@fr ;
+    skos:definition "The status of an incident."@en, "Statut d'un incident."@fr ;
+    rdfs:domain aao:Incident ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:includes a owl:ObjectProperty ;
+    rdfs:label "includes"@en, "inclut"@fr ;
+    skos:definition "Identifies a structural part of an artifact."@en, "Désigne une partie structurelle d'un artefact ou d'une version."@fr ;
+    rdfs:domain aao:Artifact ;
+    rdfs:domain afplife:Release ;
+    rdfs:range aao:Artifact ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:informedBy a owl:ObjectProperty ;
+    rdfs:label "informed by"@en, "éclairée par"@fr ;
+    skos:definition "Links a learning candidate to the evidence behind it."@en, "Relie un candidat d'apprentissage aux preuves qui le fondent."@fr ;
+    rdfs:domain aao:LearningCandidate ;
+    rdfs:range afpdisc:EvidenceRecord ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:inputHash a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "input hash"@en, "empreinte de l'intrant"@fr ;
+    skos:definition "A hash of the input given."@en, "Empreinte de l'intrant fourni."@fr ;
+    rdfs:domain aao:ToolInvocation ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:domain aao:StepExecution ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:inputSchema a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "input Schema"@en, "schéma d'entrée"@fr ;
+    skos:definition "Describes a tool input contract."@en, "Décrit le contrat d'entrée d'un outil."@fr ;
+    rdfs:domain afpint:MCPTool ;
+    rdfs:domain afpint:APIOperation ;
+    rdfs:range aao:InterfaceSchema ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:inputTokens a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "input tokens"@en, "jetons d'entrée"@fr ;
+    skos:definition "The number of input tokens of a model call."@en, "Nombre de jetons d'entrée d'un appel de modèle."@fr ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:range xsd:integer ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:instantiates a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "instantiates"@en, "instancie"@fr ;
+    skos:definition "Identifies the agent definition of a runtime actor."@en, "Désigne l'agent configuré dont un acteur d'exécution est l'instance."@fr ;
+    rdfs:domain aao:AgentInstance ;
+    rdfs:range afpai:Agent ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:instantiatesTemplate a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "instantiates template"@en, "instancie le gabarit"@fr ;
+    skos:definition "Links a mission to the template it came from."@en, "Relie une mission au gabarit dont elle provient."@fr ;
+    rdfs:domain aao:Mission ;
+    rdfs:range aao:MissionTemplate ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:invocationOf a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "invocation of"@en, "invocation de"@fr ;
+    skos:definition "Links a tool invocation to the tool used."@en, "Relie une invocation d'outil à l'outil utilisé."@fr ;
+    rdfs:domain aao:ToolInvocation ;
+    rdfs:range afpint:MCPTool ;
+    rdfs:range afpint:APIOperation ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:leaseUntil a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "lease until"@en, "bail jusqu'à"@fr ;
+    skos:definition "The time until which a worker holds an attempt."@en, "Moment jusqu'auquel un exécutant détient une tentative."@fr ;
+    rdfs:domain aao:TaskAttempt ;
+    rdfs:range xsd:dateTime ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:metric a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "metric"@en, "métrique"@fr ;
+    skos:definition "Identifies the metric definition."@en, "Désigne la définition de la métrique."@fr ;
+    rdfs:domain aao:Measurement ;
+    rdfs:range aao:Metric ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:missedRunPolicy a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "missed run policy"@en, "politique d'exécution manquée"@fr ;
+    skos:definition "What a trigger does when a run was missed."@en, "Ce que fait un déclencheur quand une exécution a été manquée."@fr ;
+    rdfs:domain aao:Trigger ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Values: skip, once, catch-up."@en, "Valeurs : skip, once, catch-up."@fr ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:missionStatus a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "mission status"@en, "statut de la mission"@fr ;
+    skos:definition "The status of a mission."@en, "Statut d'une mission."@fr ;
+    rdfs:domain aao:Mission ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Values: succeeded, failed, rejected, expired, cancelled, running, waiting_approval, blocked, needs_reconciliation, paused, draft."@en, "Valeurs : succeeded, failed, rejected, expired, cancelled, running, waiting_approval, blocked, needs_reconciliation, paused, draft."@fr ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:mitigates a owl:ObjectProperty ;
+    rdfs:label "mitigates"@en, "atténue"@fr ;
+    skos:definition "Links a control to the risk it addresses."@en, "Relie un contrôle au risque qu'il traite."@fr ;
+    rdfs:domain afpgov:Control ;
+    rdfs:range aao:RiskScenario ;
+    afp:reviewRule "bases=reported,documented,inferred; autoAccept=" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:modelId a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "model id"@en, "identifiant du modèle"@fr ;
+    skos:definition "The identifier a provider gives a model."@en, "Identifiant qu'un fournisseur donne à un modèle."@fr ;
+    rdfs:domain aao:Model ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:observedModelCall a owl:ObjectProperty ;
+    rdfs:label "observed model call"@en, "appel de modèle observé"@fr ;
+    skos:definition "Links a step execution to a model call made during it."@en, "Relie une exécution d'étape à un appel de modèle fait pendant celle-ci."@fr ;
+    rdfs:domain aao:StepExecution ;
+    rdfs:range aao:ModelCall ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:observedOn a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "observed On"@en, "observée sur"@fr ;
+    skos:definition "Identifies the activity to which the measured value applies."@en, "Désigne l'occurrence à laquelle la valeur mesurée s'applique."@fr ;
+    rdfs:domain aao:Measurement ;
+    rdfs:range aao:Occurrence ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:offeredBy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "offered by"@en, "offert par"@fr ;
+    skos:definition "Links a model to the provider that offers it."@en, "Relie un modèle au fournisseur qui l'offre."@fr ;
+    rdfs:domain aao:Model ;
+    rdfs:range aao:ModelProvider ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:offersSkill a owl:ObjectProperty ;
+    rdfs:label "offers Skill"@en, "offre la compétence"@fr ;
+    skos:definition "Declares a skill available to an agent design."@en, "Déclare une compétence disponible pour la conception d'un agent."@fr ;
+    rdfs:domain afpai:Agent ;
+    rdfs:range afpai:Skill ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:onSlice a owl:ObjectProperty ;
+    rdfs:label "on Slice"@en, "sur la tranche"@fr ;
+    skos:definition "Identifies the population subset for a measurement."@en, "Désigne le sous-ensemble de population visé par une mesure."@fr ;
+    rdfs:domain aao:Measurement ;
+    rdfs:range aao:PopulationSlice ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:operationState a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "operation state"@en, "état de l'opération"@fr ;
+    skos:definition "The state of a write operation."@en, "État d'une opération d'écriture."@fr ;
+    rdfs:domain aao:WriteOperation ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Values: pending, uncertain, confirmed, failed."@en, "Valeurs : pending, uncertain, confirmed, failed."@fr ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:outcome a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "outcome"@en, "issue"@fr ;
+    skos:definition "Records an activity outcome such as approved, denied or succeeded."@en, "Consigne l'issue d'une occurrence ou d'une décision, par exemple approuvée, refusée ou réussie."@fr ;
+    rdfs:domain aao:Occurrence ;
+    rdfs:domain aao:DecisionRecord ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:outputHash a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "output hash"@en, "empreinte du résultat"@fr ;
+    skos:definition "A hash of the result returned."@en, "Empreinte du résultat renvoyé."@fr ;
+    rdfs:domain aao:ToolInvocation ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:outputSchema a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "output Schema"@en, "schéma de sortie"@fr ;
+    skos:definition "Describes a tool response contract."@en, "Décrit le contrat de réponse d'un outil."@fr ;
+    rdfs:domain afpint:MCPTool ;
+    rdfs:domain afpint:APIOperation ;
+    rdfs:range aao:InterfaceSchema ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:outputTokens a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "output tokens"@en, "jetons de sortie"@fr ;
+    skos:definition "The number of output tokens of a model call."@en, "Nombre de jetons de sortie d'un appel de modèle."@fr ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:range xsd:integer ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:partOf a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "part Of"@en, "fait partie de"@fr ;
+    skos:definition "Identifies an enclosing execution or study."@en, "Désigne l'exécution ou l'étude englobante."@fr ;
+    rdfs:domain aao:Occurrence ;
+    rdfs:range aao:Occurrence ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:payloadHash a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "payload hash"@en, "empreinte de la charge utile"@fr ;
+    skos:definition "A hash of the data sent or approved."@en, "Empreinte des données envoyées ou approuvées."@fr ;
+    rdfs:domain aao:WriteOperation ;
+    rdfs:domain aao:ToolInvocation ;
+    rdfs:domain aao:DecisionRecord ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:performedBy a owl:ObjectProperty ;
+    rdfs:label "performed By"@en, "exécutée par"@fr ;
+    skos:definition "Attributes an observed activity to a participating actor."@en, "Attribue une occurrence observée à un acteur participant."@fr ;
+    rdfs:domain aao:Occurrence ;
+    rdfs:range aao:AgentInstance ;
+    rdfs:range afporg:Stakeholder ;
+    rdfs:range afporg:Organization ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:performedInvocation a owl:ObjectProperty ;
+    rdfs:label "performed invocation"@en, "a effectué l'invocation"@fr ;
+    skos:definition "Links a step execution to a tool invocation made during it."@en, "Relie une exécution d'étape à une invocation d'outil faite pendant celle-ci."@fr ;
+    rdfs:domain aao:StepExecution ;
+    rdfs:range aao:ToolInvocation ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:planVersion a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "plan version"@en, "version du plan"@fr ;
+    skos:definition "The version number of a mission plan."@en, "Numéro de version d'un plan de mission."@fr ;
+    rdfs:domain aao:MissionPlan ;
+    rdfs:range xsd:integer ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:plansTask a owl:ObjectProperty ;
+    rdfs:label "plans task"@en, "planifie la tâche"@fr ;
+    skos:definition "Links a plan to a task it contains."@en, "Relie un plan à une tâche qu'il contient."@fr ;
+    rdfs:domain aao:MissionPlan ;
+    rdfs:range aao:MissionTask ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:precedes a owl:ObjectProperty ;
+    rdfs:label "precedes"@en, "précède"@fr ;
+    skos:definition "Declares an ordering dependency between steps."@en, "Déclare une dépendance d'ordre entre des étapes."@fr ;
+    rdfs:domain afpai:WorkflowStep ;
+    rdfs:range afpai:WorkflowStep ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:priceRevision a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "price revision"@en, "révision des prix"@fr ;
+    skos:definition "The version of the price list used."@en, "Version de la liste de prix utilisée."@fr ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:providerId a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "provider id"@en, "identifiant du fournisseur"@fr ;
+    skos:definition "The identifier of a model provider."@en, "Identifiant d'un fournisseur de modèles."@fr ;
+    rdfs:domain aao:ModelProvider ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:pursues a owl:ObjectProperty ;
+    rdfs:label "pursues"@en, "poursuit"@fr ;
+    skos:definition "Associates an agent design with an intended outcome."@en, "Associe la conception d'un agent à un résultat visé."@fr ;
+    rdfs:domain afpai:Agent ;
+    rdfs:range afporg:BusinessObjective ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:raisedRequest a owl:ObjectProperty ;
+    rdfs:label "raised request"@en, "a soulevé la demande"@fr ;
+    skos:definition "Links a step execution to a human decision request it raised."@en, "Relie une exécution d'étape à une demande de décision humaine qu'elle a soulevée."@fr ;
+    rdfs:domain aao:StepExecution ;
+    rdfs:range aao:HumanDecisionRequest ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:readsContext a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "reads Context"@en, "lit le contexte"@fr ;
+    skos:definition "Identifies the context presented at inference."@en, "Désigne le contexte présenté lors de l'appel au modèle."@fr ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:range aao:ContextSnapshot ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:realizes a owl:ObjectProperty ;
+    rdfs:label "realizes"@en, "réalise"@fr ;
+    skos:definition "Identifies an ability implemented by the subject."@en, "Désigne une aptitude mise en œuvre par le sujet."@fr ;
+    rdfs:domain aao:Artifact ;
+    rdfs:range aao:Capability ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:reasoningTokens a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "reasoning tokens"@en, "jetons de raisonnement"@fr ;
+    skos:definition "The number of reasoning tokens of a model call."@en, "Nombre de jetons de raisonnement d'un appel de modèle."@fr ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:range xsd:integer ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:recordsWrite a owl:ObjectProperty ;
+    rdfs:label "records write"@en, "consigne l'écriture"@fr ;
+    skos:definition "Links a tool invocation to the write operation it caused."@en, "Relie une invocation d'outil à l'opération d'écriture qu'elle a causée."@fr ;
+    rdfs:domain aao:ToolInvocation ;
+    rdfs:range aao:WriteOperation ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:replicates a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "replicates"@en, "réplique"@fr ;
+    skos:definition "Identifies an earlier study being reassessed."@en, "Désigne l'étude antérieure qu'on réévalue."@fr ;
+    rdfs:domain aao:ReplicationStudy ;
+    rdfs:range aao:Study ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:requestKind a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "request kind"@en, "genre de demande"@fr ;
+    skos:definition "The kind of a human decision request."@en, "Genre d'une demande de décision humaine."@fr ;
+    rdfs:domain aao:HumanDecisionRequest ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Values: approval, input, question, action."@en, "Valeurs : approval, input, question, action."@fr ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:requestStatus a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "request status"@en, "statut de la demande"@fr ;
+    skos:definition "The status of a human decision request."@en, "Statut d'une demande de décision humaine."@fr ;
+    rdfs:domain aao:HumanDecisionRequest ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Values: pending, decided, consumed, expired, cancelled."@en, "Valeurs : pending, decided, consumed, expired, cancelled."@fr ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:reservationState a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "reservation state"@en, "état de la réservation"@fr ;
+    skos:definition "The state of a budget reservation."@en, "État d'une réservation de budget."@fr ;
+    rdfs:domain aao:BudgetReservation ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Values: reserved, settled, unpriced, released."@en, "Valeurs : reserved, settled, unpriced, released."@fr ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:reservedFor a owl:ObjectProperty ;
+    rdfs:label "reserved for"@en, "réservé pour"@fr ;
+    skos:definition "Links a budget reservation to the call or task it was held for."@en, "Relie une réservation de budget à l'appel ou à la tâche pour lesquels elle a été retenue."@fr ;
+    rdfs:domain aao:BudgetReservation ;
+    rdfs:range aao:ModelCall ;
+    rdfs:range aao:TaskAttempt ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:restores a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "restores"@en, "rétablit"@fr ;
+    skos:definition "Identifies the earlier deployment selected for restoration."@en, "Désigne le déploiement antérieur choisi pour le rétablissement."@fr ;
+    rdfs:domain aao:Rollback ;
+    rdfs:range afplife:Deployment ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:retryClass a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "retry class"@en, "classe de reprise"@fr ;
+    skos:definition "How a failed step may be retried."@en, "Manière dont une étape échouée peut être reprise."@fr ;
+    rdfs:domain aao:MissionTask ;
+    rdfs:domain aao:TaskAttempt ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Values: none, transient, repair."@en, "Valeurs : none, transient, repair."@fr ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:revision a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "revision"@en, "révision"@fr ;
+    skos:definition "A revision counter of a record."@en, "Compteur de révisions d'un enregistrement."@fr ;
+    rdfs:domain afporg:Thing ;
+    rdfs:range xsd:integer ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:revokesSource a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "revokes source"@en, "révoque la source"@fr ;
+    skos:definition "Links a source revocation to the source withdrawn."@en, "Relie une révocation de source à la source retirée."@fr ;
+    rdfs:domain aao:SourceRevocation ;
+    rdfs:range afpinfo:Document ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:rootCause a owl:ObjectProperty ;
+    rdfs:label "root cause"@en, "cause première"@fr ;
+    skos:definition "Links an incident to its root cause."@en, "Relie un incident à sa cause première."@fr ;
+    rdfs:domain aao:Incident ;
+    rdfs:range afporg:Thing ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:routedBy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "routed by"@en, "acheminé par"@fr ;
+    skos:definition "Links a binding to the router policy that chooses its model."@en, "Relie une liaison à la politique de routage qui choisit son modèle."@fr ;
+    rdfs:domain aao:ModelBinding ;
+    rdfs:range aao:RouterPolicy ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:runsWith a owl:ObjectProperty ;
+    rdfs:label "runs With"@en, "s'exécute avec"@fr ;
+    skos:definition "Identifies the harness used for this execution."@en, "Désigne le banc d'exécution utilisé pour cette exécution."@fr ;
+    rdfs:domain aao:Occurrence ;
+    rdfs:range aao:Harness ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:scopeEnvironment a owl:ObjectProperty ;
+    rdfs:label "scope Environment"@en, "environnement de portée"@fr ;
+    skos:definition "Identifies the environment in which a grant applies."@en, "Désigne l'environnement où une autorisation s'applique."@fr ;
+    rdfs:domain aao:ToolGrant ;
+    rdfs:range aao:Environment ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:scopedToEngagement a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "scoped to engagement"@en, "rattaché au mandat"@fr ;
+    skos:definition "Links an operational record to the one engagement it belongs to."@en, "Relie un enregistrement opérationnel au seul mandat auquel il appartient."@fr ;
+    rdfs:domain aao:Mission ;
+    rdfs:domain aao:Budget ;
+    rdfs:domain aao:Incident ;
+    rdfs:domain aao:ToolGrant ;
+    rdfs:range afporg:Engagement ;
+    afp:reviewRule "bases=reported,documented,inferred; autoAccept=" ;
+    afp:cardinality "1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:seed a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "seed"@en, "graine"@fr ;
+    skos:definition "Records the random seed for an experimental trial."@en, "Consigne la graine aléatoire d'un essai expérimental."@fr ;
+    rdfs:domain aao:Trial ;
+    rdfs:range xsd:integer ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:settledByReceipt a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "settled by receipt"@en, "réglée par l'accusé"@fr ;
+    skos:definition "Links a write operation to the connector receipt that closes it."@en, "Relie une opération d'écriture à l'accusé du connecteur qui la clôt."@fr ;
+    rdfs:domain aao:WriteOperation ;
+    rdfs:range aao:ConnectorReceipt ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:splitOf a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "split Of"@en, "partition de"@fr ;
+    skos:definition "Identifies the parent collection of a split."@en, "Désigne l'ensemble parent d'une partition."@fr ;
+    rdfs:domain aao:DatasetSplit ;
+    rdfs:range afpinfo:Dataset ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:splitRole a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "split Role"@en, "rôle de partition"@fr ;
+    skos:definition "Identifies the experimental role such as training or held-out test."@en, "Désigne le rôle expérimental, par exemple entraînement ou test réservé."@fr ;
+    rdfs:domain aao:DatasetSplit ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:startedAt a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "started At"@en, "démarrée à"@fr ;
+    skos:definition "Records the start instant."@en, "Consigne l'instant de début."@fr ;
+    rdfs:domain aao:Occurrence ;
+    rdfs:range xsd:dateTime ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:startsWorkflow a owl:ObjectProperty ;
+    rdfs:label "starts workflow"@en, "démarre le flux"@fr ;
+    skos:definition "Links a trigger to the workflow it starts."@en, "Relie un déclencheur au flux de travail qu'il démarre."@fr ;
+    rdfs:domain aao:Trigger ;
+    rdfs:range afpai:Workflow ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:supportedBy a owl:ObjectProperty ;
+    rdfs:label "supported By"@en, "appuyé par"@fr ;
+    skos:definition "Identifies evidence or results supporting an assertion."@en, "Désigne les preuves ou les résultats qui appuient une assertion."@fr ;
+    rdfs:domain aao:Artifact ;
+    rdfs:range aao:Artifact ;
+    afp:reviewRule "bases=reported,documented,inferred; autoAccept=" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:targets a owl:ObjectProperty ;
+    rdfs:label "targets"@en, "vise"@fr ;
+    skos:definition "Identifies the monitored entity about which an alert was raised."@en, "Désigne l'entité surveillée sur laquelle une alerte a été émise."@fr ;
+    rdfs:domain aao:AnomalyAlert ;
+    rdfs:range afporg:Thing ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:taskDependsOnTask a owl:ObjectProperty ;
+    rdfs:label "task depends on task"@en, "tâche dépend de la tâche"@fr ;
+    skos:definition "Says that a task cannot start before another task has finished."@en, "Indique qu'une tâche ne peut commencer avant la fin d'une autre."@fr ;
+    rdfs:domain aao:MissionTask ;
+    rdfs:range aao:MissionTask ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:taskState a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "task state"@en, "état de la tâche"@fr ;
+    skos:definition "The state of a task or attempt, such as pending, running, failed or done."@en, "État d'une tâche ou d'une tentative, par exemple en attente, en cours, échouée ou terminée."@fr ;
+    rdfs:domain aao:MissionTask ;
+    rdfs:domain aao:TaskAttempt ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Values: pending, running, waiting, blocked, succeeded, failed, expired, needs_reconciliation."@en, "Valeurs : pending, running, waiting, blocked, succeeded, failed, expired, needs_reconciliation."@fr ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:tests a owl:ObjectProperty ;
+    rdfs:label "tests"@en, "met à l'épreuve"@fr ;
+    skos:definition "Identifies a hypothesis examined."@en, "Désigne l'hypothèse examinée."@fr ;
+    rdfs:domain aao:Study ;
+    rdfs:range aao:Hypothesis ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:thinkingMode a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "thinking mode"@en, "mode de réflexion"@fr ;
+    skos:definition "The reasoning mode requested from a model."@en, "Mode de raisonnement demandé à un modèle."@fr ;
+    rdfs:domain aao:ModelBinding ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Values: model decides, off."@en, "Valeurs : model decides, off."@fr ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:triggerKind a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "trigger kind"@en, "genre de déclencheur"@fr ;
+    skos:definition "The kind of a trigger."@en, "Genre d'un déclencheur."@fr ;
+    rdfs:domain aao:Trigger ;
+    rdfs:range xsd:string ;
+    skos:scopeNote "Values: schedule, webhook, folder watcher."@en, "Valeurs : schedule, webhook, folder watcher."@fr ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:triggeredBy a owl:ObjectProperty ;
+    rdfs:label "triggered By"@en, "déclenchée par"@fr ;
+    skos:definition "Identifies an activity which prompted this activity."@en, "Désigne l'occurrence qui a provoqué celle-ci."@fr ;
+    rdfs:domain aao:Occurrence ;
+    rdfs:range aao:Occurrence ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:underCondition a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "under Condition"@en, "sous la condition"@fr ;
+    skos:definition "Identifies the treatment applied in a trial."@en, "Désigne le traitement appliqué dans un essai."@fr ;
+    rdfs:domain aao:Trial ;
+    rdfs:range aao:ExperimentalCondition ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:underGrant a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "under Grant"@en, "sous l'autorisation"@fr ;
+    skos:definition "Identifies the authorization asserted for a call."@en, "Désigne l'autorisation invoquée pour un appel."@fr ;
+    rdfs:domain aao:ToolInvocation ;
+    rdfs:range aao:ToolGrant ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:unit a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "unit"@en, "unité"@fr ;
+    skos:definition "Names the measurement unit or scale."@en, "Nomme l'unité ou l'échelle de mesure."@fr ;
+    rdfs:domain aao:Metric ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:uses a owl:ObjectProperty ;
+    rdfs:label "uses"@en, "utilise"@fr ;
+    skos:definition "Records an artifact actually used by an activity."@en, "Consigne un artefact réellement utilisé par une occurrence."@fr ;
+    rdfs:domain aao:Occurrence ;
+    rdfs:range aao:Artifact ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:usesBenchmark a owl:ObjectProperty ;
+    rdfs:label "uses Benchmark"@en, "utilise le banc d'essai"@fr ;
+    skos:definition "Identifies the evaluation procedure administered."@en, "Désigne la procédure d'évaluation administrée."@fr ;
+    rdfs:domain aao:EvaluationRun ;
+    rdfs:range aao:Benchmark ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:usesMethod a owl:ObjectProperty ;
+    rdfs:label "uses Method"@en, "utilise la méthode"@fr ;
+    skos:definition "Identifies a research method adopted in a study."@en, "Désigne une méthode de recherche adoptée dans une étude."@fr ;
+    rdfs:domain aao:Study ;
+    rdfs:range aao:ResearchMethod ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:usesSkill a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "uses Skill"@en, "utilise la compétence"@fr ;
+    skos:definition "Identifies the skill release actually executed."@en, "Désigne la version de compétence réellement exécutée."@fr ;
+    rdfs:domain aao:SkillExecution ;
+    rdfs:range afpai:Skill ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:value a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "value"@en, "valeur"@fr ;
+    skos:definition "Numeric observation in the unit defined by the metric."@en, "Observation numérique dans l'unité définie par la métrique."@fr ;
+    rdfs:domain aao:Measurement ;
+    rdfs:range xsd:decimal ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:version a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "version"@en, "version"@fr ;
+    skos:definition "Records a release identifier scoped to the artifact family."@en, "Consigne un identifiant de version propre à la famille d'artefacts."@fr ;
+    rdfs:domain aao:Artifact ;
+    rdfs:range xsd:string ;
+    afp:reviewRule "bases=configured,observed,inferred; autoAccept=configured,observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:viaTier a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "via tier"@en, "par le palier"@fr ;
+    skos:definition "Links a model call to the router tier that served it."@en, "Relie un appel de modèle au palier de routage qui l'a servi."@fr ;
+    rdfs:domain aao:ModelCall ;
+    rdfs:range aao:RouterTier ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:withAssurance a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "with assurance"@en, "avec assurance"@fr ;
+    skos:definition "Links a decision record to the identity assurance it carries."@en, "Relie un enregistrement de décision à l'assurance d'identité qu'il porte."@fr ;
+    rdfs:domain aao:DecisionRecord ;
+    rdfs:range aao:IdentityAssurance ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "1" ;
+    dcterms:source "agentflowplus/ (handoff 6.2)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:yields a owl:ObjectProperty ;
+    rdfs:label "yields"@en, "produit"@fr ;
+    skos:definition "Names an artifact that an occurrence produced."@en, "Désigne un artefact qu'une occurrence a produit."@fr ;
+    rdfs:domain aao:Occurrence ;
+    rdfs:range aao:Artifact ;
+    afp:reviewRule "bases=observed; autoAccept=observed" ;
+    afp:cardinality "0..n" ;
+    dcterms:source "AI_Ontology v0.1.0" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+#------------------------------------------------------------
+# Individuals (closed value sets)
+#------------------------------------------------------------
+aao:A0 a owl:NamedIndividual, aao:AutonomyLevel ;
+    rdfs:label "A0 Observe"@en, "A0 Observer"@fr ;
+    skos:definition "Observe only; no output reaches the outside."@en, "Observation seulement; aucun résultat ne sort."@fr ;
+    skos:notation "A0 Observe" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:A1 a owl:NamedIndividual, aao:AutonomyLevel ;
+    rdfs:label "A1 Inform"@en, "A1 Informer"@fr ;
+    skos:definition "Reports findings to a person."@en, "Communique ses constats à une personne."@fr ;
+    skos:notation "A1 Inform" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:A2 a owl:NamedIndividual, aao:AutonomyLevel ;
+    rdfs:label "A2 Recommend"@en, "A2 Recommander"@fr ;
+    skos:definition "Proposes actions for a person to take."@en, "Propose des actions à accomplir par une personne."@fr ;
+    skos:notation "A2 Recommend" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:A3 a owl:NamedIndividual, aao:AutonomyLevel ;
+    rdfs:label "A3 Prepare"@en, "A3 Préparer"@fr ;
+    skos:definition "Prepares actions ready to run after approval."@en, "Prépare des actions prêtes à s'exécuter après approbation."@fr ;
+    skos:notation "A3 Prepare" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:A4 a owl:NamedIndividual, aao:AutonomyLevel ;
+    rdfs:label "A4 Bounded Execute"@en, "A4 Exécuter dans des limites"@fr ;
+    skos:definition "Acts alone inside set bounds."@en, "Agit seul à l'intérieur de limites fixées."@fr ;
+    skos:notation "A4 Bounded Execute" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:A5 a owl:NamedIndividual, aao:AutonomyLevel ;
+    rdfs:label "A5 Autonomous"@en, "A5 Autonome"@fr ;
+    skos:definition "Acts alone, with after-the-fact review."@en, "Agit seul, avec revue a posteriori."@fr ;
+    skos:notation "A5 Autonomous" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ReadOnly a owl:NamedIndividual, aao:ToolEffectClass ;
+    rdfs:label "read-only"@en, "lecture seule"@fr ;
+    skos:definition "The tool reads and changes nothing."@en, "L'outil lit et ne change rien."@fr ;
+    skos:notation "read-only" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:ExternallyMutating a owl:NamedIndividual, aao:ToolEffectClass ;
+    rdfs:label "externally-mutating"@en, "modifie l'extérieur"@fr ;
+    skos:definition "The tool changes a system outside AgentFlow+."@en, "L'outil modifie un système extérieur à AgentFlow+."@fr ;
+    skos:notation "externally-mutating" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Destructive a owl:NamedIndividual, aao:ToolEffectClass ;
+    rdfs:label "destructive"@en, "destructif"@fr ;
+    skos:definition "The tool deletes or cannot be undone."@en, "L'outil supprime ou n'est pas réversible."@fr ;
+    skos:notation "destructive" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:UnknownEffect a owl:NamedIndividual, aao:ToolEffectClass ;
+    rdfs:label "unknown"@en, "inconnu"@fr ;
+    skos:definition "The effect of the tool is not known."@en, "L'effet de l'outil n'est pas connu."@fr ;
+    skos:notation "unknown" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Simulated a owl:NamedIndividual, aao:IdentityAssurance ;
+    rdfs:label "simulated"@en, "simulée"@fr ;
+    skos:definition "The identity was not checked; a test value."@en, "L'identité n'a pas été vérifiée; valeur d'essai."@fr ;
+    skos:notation "simulated" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:LocalAttribution a owl:NamedIndividual, aao:IdentityAssurance ;
+    rdfs:label "local-attribution"@en, "attribution locale"@fr ;
+    skos:definition "The identity comes from the local user session."@en, "L'identité provient de la session de l'utilisateur local."@fr ;
+    skos:notation "local-attribution" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:Authenticated a owl:NamedIndividual, aao:IdentityAssurance ;
+    rdfs:label "authenticated"@en, "authentifiée"@fr ;
+    skos:definition "The identity was proven by a sign-in."@en, "L'identité a été établie par une ouverture de session."@fr ;
+    skos:notation "authenticated" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:CostFree a owl:NamedIndividual, aao:CostState ;
+    rdfs:label "free"@en, "gratuit"@fr ;
+    skos:definition "No charge applies."@en, "Aucun frais ne s'applique."@fr ;
+    skos:notation "free" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:CostEstimated a owl:NamedIndividual, aao:CostState ;
+    rdfs:label "estimated"@en, "estimé"@fr ;
+    skos:definition "The cost is an estimate."@en, "Le coût est une estimation."@fr ;
+    skos:notation "estimated" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:CostReserved a owl:NamedIndividual, aao:CostState ;
+    rdfs:label "reserved"@en, "réservé"@fr ;
+    skos:definition "The amount is held in a reservation."@en, "Le montant est retenu dans une réservation."@fr ;
+    skos:notation "reserved" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:CostUnknown a owl:NamedIndividual, aao:CostState ;
+    rdfs:label "unknown"@en, "inconnu"@fr ;
+    skos:definition "The cost is not known."@en, "Le coût n'est pas connu."@fr ;
+    skos:notation "unknown" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:RiskLow a owl:NamedIndividual, aao:WriteRiskLevel ;
+    rdfs:label "low"@en, "faible"@fr ;
+    skos:definition "Low risk."@en, "Risque faible."@fr ;
+    skos:notation "low" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:RiskMedium a owl:NamedIndividual, aao:WriteRiskLevel ;
+    rdfs:label "medium"@en, "moyen"@fr ;
+    skos:definition "Medium risk."@en, "Risque moyen."@fr ;
+    skos:notation "medium" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .
+
+aao:RiskHigh a owl:NamedIndividual, aao:WriteRiskLevel ;
+    rdfs:label "high"@en, "élevé"@fr ;
+    skos:definition "High risk."@en, "Risque élevé."@fr ;
+    skos:notation "high" ;
+    dcterms:source "agentflowplus/ (handoff section 7)" ;
+    rdfs:isDefinedBy <https://leger.ca/aao> .

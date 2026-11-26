@@ -1,0 +1,7 @@
+# Which exact inputs and seed were recorded for each trial?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX ex: <https://leger.ca/aao/example/package#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?trial ?seed ?input
+WHERE { ?trial aao:partOf ex:RetrievalStudy ; aao:seed ?seed ; aao:uses ?input . }

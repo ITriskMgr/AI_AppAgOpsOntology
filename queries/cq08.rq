@@ -1,0 +1,8 @@
+# CQ8. Which missions are waiting on a human decision older than N hours, and which roles may decide it?
+PREFIX aao: <https://leger.ca/aao/>
+PREFIX afpai: <https://agentflowplus.local/ontology/ai_delivery/>
+PREFIX afpint: <https://agentflowplus.local/ontology/integration/>
+PREFIX afplife: <https://agentflowplus.local/ontology/lifecycle/>
+PREFIX ex: <https://leger.ca/aao/example/monthly#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?mission ?request ?role WHERE { ?request aao:requestStatus "pending" ; aao:startedAt ?t ; aao:decidableByRole ?role . FILTER (?t < "2026-11-04T00:00:00Z"^^xsd:dateTime) ?se aao:raisedRequest ?request . ?run aao:hasStepExecution ?se . ?att aao:executedAsRun ?run ; aao:attemptOf ?task . ?plan aao:plansTask ?task . ?mission aao:hasPlanVersion ?plan . }

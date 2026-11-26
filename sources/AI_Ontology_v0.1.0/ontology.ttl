@@ -1,0 +1,1151 @@
+@prefix ai: <https://example.org/ai-ontology#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/ai-ontology> a owl:Ontology ;
+    dcterms:title "AI Applications, Agents and Operations Ontology"@en ;
+    owl:versionInfo "0.1.0" .
+
+ai:AIApplication a owl:Class ;
+    rdfs:label "AI Application"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Versionable software system delivering an AI-enabled use case."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Adapter a owl:Class ;
+    rdfs:label "Adapter"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Parameter-efficient modification intended for a compatible base model."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:AgentHarness a owl:Class ;
+    rdfs:label "Agent Harness"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Harness that coordinates agent steps, tool access and termination."@en ;
+    rdfs:subClassOf ai:Harness .
+
+ai:AgentMessage a owl:Class ;
+    rdfs:label "Agent Message"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Message exchanged between actors in a multi-agent interaction."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:AgentRun a owl:Class ;
+    rdfs:label "Agent Run"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "One execution by an instantiated agent."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:AnnotationScheme a owl:Class ;
+    rdfs:label "Annotation Scheme"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Rules or vocabulary used to assign data labels."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Budget a owl:Class ;
+    rdfs:label "Budget"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Resource allowance for an execution or service."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:BuildRun a owl:Class ;
+    rdfs:label "Build Run"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Execution that assembles a release from identified inputs."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:Checkpoint a owl:Class ;
+    rdfs:label "Checkpoint"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Saved model state at an identified training step."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:ComputeResource a owl:Class ;
+    rdfs:label "Compute Resource"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Computing capacity described by hardware or allocation attributes."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Configuration a owl:Class ;
+    rdfs:label "Configuration"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Versioned settings controlling runtime or experimental behavior."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:ConsentRecord a owl:Class ;
+    rdfs:label "Consent Record"@en ;
+    dcterms:subject "Governance and assurance" ;
+    rdfs:comment "Evidence describing permission for a stated data use."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:DataPipeline a owl:Class ;
+    rdfs:label "Data Pipeline"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Workflow specification for collecting, labeling, transforming or filtering records."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:DataQualityCheck a owl:Class ;
+    rdfs:label "Data Quality Check"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Examination of quality, leakage, representativeness or contamination."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:DataStatement a owl:Class ;
+    rdfs:label "Data Statement"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Documentation of collection, composition, rights and limitations of data."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:DependencyManifest a owl:Class ;
+    rdfs:label "Dependency Manifest"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Inventory of software, models and other dependencies."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:DistillationRun a owl:Class ;
+    rdfs:label "Distillation Run"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Training a model with supervision from another model."@en ;
+    rdfs:subClassOf ai:TrainingRun .
+
+ai:Embedding a owl:Class ;
+    rdfs:label "Embedding"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Vector representation derived from an input."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:EmbeddingModel a owl:Class ;
+    rdfs:label "Embedding Model"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Model producing vector representations for similarity or downstream tasks."@en ;
+    rdfs:subClassOf ai:Model .
+
+ai:EvaluationHarness a owl:Class ;
+    rdfs:label "Evaluation Harness"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Harness that administers trials and records evaluation results."@en ;
+    rdfs:subClassOf ai:Harness .
+
+ai:EvaluationRubric a owl:Class ;
+    rdfs:label "Evaluation Rubric"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Criteria and scoring anchors used by a human or automated evaluator."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Evidence a owl:Class ;
+    rdfs:label "Evidence"@en ;
+    dcterms:subject "Governance and assurance" ;
+    rdfs:comment "Artifact retained to support a claim, review or decision."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:FeedbackReview a owl:Class ;
+    rdfs:label "Feedback Review"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Examination of feedback from users, evaluators or affected parties."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:FineTuningRun a owl:Class ;
+    rdfs:label "Fine Tuning Run"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Training initialized from an existing model to adapt its behavior."@en ;
+    rdfs:subClassOf ai:TrainingRun .
+
+ai:Guardrail a owl:Class ;
+    rdfs:label "Guardrail"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Runtime mechanism that checks or constrains an input, action or output."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:HumanReview a owl:Class ;
+    rdfs:label "Human Review"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Assessment performed with an identified human reviewer."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:ImpactAssessment a owl:Class ;
+    rdfs:label "Impact Assessment"@en ;
+    dcterms:subject "Governance and assurance" ;
+    rdfs:comment "Assessment of consequences for affected parties or systems."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:KnowledgeGraph a owl:Class ;
+    rdfs:label "Knowledge Graph"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Structured collection of entities and relationships used as knowledge."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:LanguageModel a owl:Class ;
+    rdfs:label "Language Model"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Model that assigns or generates representations or sequences of language tokens."@en ;
+    rdfs:subClassOf ai:Model .
+
+ai:MemoryPolicy a owl:Class ;
+    rdfs:label "Memory Policy"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Rules for reading, writing, retaining or forgetting memory."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:MemoryStore a owl:Class ;
+    rdfs:label "Memory Store"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Persistent or session-scoped store for information available across steps."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:ModelCard a owl:Class ;
+    rdfs:label "Model Card"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Documentation of model uses, limitations and evaluation evidence."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:MonitoringRun a owl:Class ;
+    rdfs:label "Monitoring Run"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Observation of a system over a specified interval."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:MultimodalModel a owl:Class ;
+    rdfs:label "Multimodal Model"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Model that accepts or produces multiple modalities."@en ;
+    rdfs:subClassOf ai:Model .
+
+ai:Organization a owl:Class ;
+    rdfs:label "Organization"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Institution, supplier, research partner or accountable organization."@en ;
+    rdfs:subClassOf ai:Actor .
+
+ai:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Individual participant, operator, reviewer or investigator."@en ;
+    rdfs:subClassOf ai:Actor .
+
+ai:Plan a owl:Class ;
+    rdfs:label "Plan"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Proposed sequence or dependency structure for achieving an objective."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:PreprocessingRun a owl:Class ;
+    rdfs:label "Preprocessing Run"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Execution of data cleaning, filtering or transformation."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:PromptTemplate a owl:Class ;
+    rdfs:label "Prompt Template"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Parameterized instructions and context supplied to a model."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Publication a owl:Class ;
+    rdfs:label "Publication"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Research output communicating methods, findings or data."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:QuantizationScheme a owl:Class ;
+    rdfs:label "Quantization Scheme"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Representation and precision choices used to compress numerical parameters."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Release a owl:Class ;
+    rdfs:label "Release"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Identifiable approved or candidate distribution of artifacts."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:RetentionPolicy a owl:Class ;
+    rdfs:label "Retention Policy"@en ;
+    dcterms:subject "Governance and assurance" ;
+    rdfs:comment "Policy specifying retention periods and disposal rules."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Retrieval a owl:Class ;
+    rdfs:label "Retrieval"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Selection of items from a corpus or index for downstream use."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:RetrievalIndex a owl:Class ;
+    rdfs:label "Retrieval Index"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Searchable representation of a corpus used to select evidence."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:RewardFunction a owl:Class ;
+    rdfs:label "Reward Function"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Rule assigning a reward signal to states, actions or outputs."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:RoutingPolicy a owl:Class ;
+    rdfs:label "Routing Policy"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Rule for selecting a model, tool, specialist or fallback."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Runbook a owl:Class ;
+    rdfs:label "Runbook"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Procedure for operating or recovering a service."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:RuntimeImage a owl:Class ;
+    rdfs:label "Runtime Image"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Captured software environment used to execute a workload."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:ServiceObjective a owl:Class ;
+    rdfs:label "Service Objective"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Measurable service target over a stated window."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:SourceRevision a owl:Class ;
+    rdfs:label "Source Revision"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Identifiable revision of source code."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:StudyProtocol a owl:Class ;
+    rdfs:label "Study Protocol"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Planned methodology, conditions and analysis criteria for a study."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:SymbolicModel a owl:Class ;
+    rdfs:label "Symbolic Model"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Model that represents or reasons with explicit symbols and rules."@en ;
+    rdfs:subClassOf ai:Model .
+
+ai:TerminationPolicy a owl:Class ;
+    rdfs:label "Termination Policy"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Stopping rule for an agent loop, including step or budget limits."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:ThreatModel a owl:Class ;
+    rdfs:label "Threat Model"@en ;
+    dcterms:subject "Governance and assurance" ;
+    rdfs:comment "Representation of assets, trust boundaries and plausible threats."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Tokenizer a owl:Class ;
+    rdfs:label "Tokenizer"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Versioned mapping between input representations and model tokens."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Trace a owl:Class ;
+    rdfs:label "Trace"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Correlated record of the steps and events of a run."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:TrainingHarness a owl:Class ;
+    rdfs:label "Training Harness"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Harness that coordinates model fitting and checkpoint capture."@en ;
+    rdfs:subClassOf ai:Harness .
+
+ai:WorkflowRun a owl:Class ;
+    rdfs:label "Workflow Run"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Execution of a workflow definition."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:acceptsModality a owl:ObjectProperty ;
+    rdfs:label "accepts Modality"@en ;
+    rdfs:comment "Identifies a supported input modality."@en ;
+    rdfs:domain ai:Model ;
+    rdfs:range ai:Modality .
+
+ai:addresses a owl:ObjectProperty ;
+    rdfs:label "addresses"@en ;
+    rdfs:comment "Identifies the question investigated."@en ;
+    rdfs:domain ai:Study ;
+    rdfs:range ai:ResearchQuestion .
+
+ai:appliesMethod a owl:ObjectProperty ;
+    rdfs:label "applies Method"@en ;
+    rdfs:comment "Records the learning procedure actually applied."@en ;
+    rdfs:domain ai:TrainingRun ;
+    rdfs:range ai:LearningMethod .
+
+ai:architecture a owl:ObjectProperty ;
+    rdfs:label "architecture"@en ;
+    rdfs:comment "Records the architectural design of a model."@en ;
+    rdfs:domain ai:Model ;
+    rdfs:range ai:Architecture .
+
+ai:assesses a owl:ObjectProperty ;
+    rdfs:label "assesses"@en ;
+    rdfs:comment "Identifies the artifact under evaluation."@en ;
+    rdfs:domain ai:EvaluationRun ;
+    rdfs:range ai:Artifact .
+
+ai:classifiesFailure a owl:ObjectProperty ;
+    rdfs:label "classifies Failure"@en ;
+    rdfs:comment "Classifies an observed operational failure."@en ;
+    rdfs:domain ai:Incident ;
+    rdfs:range ai:FailureMode .
+
+ai:comparesWith a owl:ObjectProperty ;
+    rdfs:label "compares With"@en ;
+    rdfs:comment "Identifies the reference condition for comparison."@en ;
+    rdfs:domain ai:ExperimentalCondition ;
+    rdfs:range ai:ExperimentalCondition .
+
+ai:decidesOn a owl:ObjectProperty ;
+    rdfs:label "decides On"@en ;
+    rdfs:comment "Identifies the proposed action being reviewed."@en ;
+    rdfs:domain ai:ApprovalDecision ;
+    rdfs:range ai:Activity .
+
+ai:declaresTool a owl:ObjectProperty ;
+    rdfs:label "declares Tool"@en ;
+    rdfs:comment "Declares a tool a skill is designed to use."@en ;
+    rdfs:domain ai:Skill ;
+    rdfs:range ai:Tool .
+
+ai:delegatedTo a owl:ObjectProperty ;
+    rdfs:label "delegated To"@en ;
+    rdfs:comment "Identifies the agent receiving delegated work."@en ;
+    rdfs:domain ai:Delegation ;
+    rdfs:range ai:AgentInstance .
+
+ai:dependsOn a owl:ObjectProperty ;
+    rdfs:label "depends On"@en ;
+    rdfs:comment "Identifies a required dependency at design or build time."@en ;
+    rdfs:domain ai:Artifact ;
+    rdfs:range ai:Artifact .
+
+ai:deploys a owl:ObjectProperty ;
+    rdfs:label "deploys"@en ;
+    rdfs:comment "Identifies the deployed artifact."@en ;
+    rdfs:domain ai:Deployment ;
+    rdfs:range ai:Artifact .
+
+ai:derivedFrom a owl:ObjectProperty ;
+    rdfs:label "derived From"@en ;
+    rdfs:comment "Identifies an artifact contributing to this artifact’s derivation."@en ;
+    rdfs:domain ai:Artifact ;
+    rdfs:range ai:Artifact ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ai:digest a owl:DatatypeProperty ;
+    rdfs:label "digest"@en ;
+    rdfs:comment "Records a content digest with its algorithm identifier."@en ;
+    rdfs:domain ai:Artifact ;
+    rdfs:range xsd:string .
+
+ai:emitsModality a owl:ObjectProperty ;
+    rdfs:label "emits Modality"@en ;
+    rdfs:comment "Identifies a supported output modality."@en ;
+    rdfs:domain ai:Model ;
+    rdfs:range ai:Modality .
+
+ai:endedAt a owl:DatatypeProperty ;
+    rdfs:label "ended At"@en ;
+    rdfs:comment "Records the end instant."@en ;
+    rdfs:domain ai:Activity ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf prov:endedAtTime .
+
+ai:evaluatesTask a owl:ObjectProperty ;
+    rdfs:label "evaluates Task"@en ;
+    rdfs:comment "Identifies a task covered by a benchmark."@en ;
+    rdfs:domain ai:Benchmark ;
+    rdfs:range ai:TaskSpecification .
+
+ai:exposes a owl:ObjectProperty ;
+    rdfs:label "exposes"@en ;
+    rdfs:comment "Identifies a tool exposed by a connector."@en ;
+    rdfs:domain ai:Connector ;
+    rdfs:range ai:Tool .
+
+ai:governedBy a owl:ObjectProperty ;
+    rdfs:label "governed By"@en ;
+    rdfs:comment "Identifies an applicable policy."@en ;
+    rdfs:domain ai:Entity ;
+    rdfs:range ai:Policy .
+
+ai:grantee a owl:ObjectProperty ;
+    rdfs:label "grantee"@en ;
+    rdfs:comment "Identifies the actor authorized by a grant."@en ;
+    rdfs:domain ai:PermissionGrant ;
+    rdfs:range ai:Actor .
+
+ai:hasLicense a owl:ObjectProperty ;
+    rdfs:label "has License"@en ;
+    rdfs:comment "Identifies applicable usage terms."@en ;
+    rdfs:domain ai:Artifact ;
+    rdfs:range ai:License .
+
+ai:hasLimitation a owl:ObjectProperty ;
+    rdfs:label "has Limitation"@en ;
+    rdfs:comment "States a limit on interpretation."@en ;
+    rdfs:domain ai:ResearchClaim ;
+    rdfs:range ai:Limitation .
+
+ai:hasManifest a owl:ObjectProperty ;
+    rdfs:label "has Manifest"@en ;
+    rdfs:comment "Identifies the manifest for a skill release."@en ;
+    rdfs:domain ai:Skill ;
+    rdfs:range ai:SkillManifest .
+
+ai:hasOwner a owl:ObjectProperty ;
+    rdfs:label "has Owner"@en ;
+    rdfs:comment "Identifies the accountable owner."@en ;
+    rdfs:domain ai:Entity ;
+    rdfs:range ai:Actor .
+
+ai:hasParameters a owl:ObjectProperty ;
+    rdfs:label "has Parameters"@en ;
+    rdfs:comment "Captures training hyperparameter settings."@en ;
+    rdfs:domain ai:TrainingRun ;
+    rdfs:range ai:HyperparameterSet .
+
+ai:hasStep a owl:ObjectProperty ;
+    rdfs:label "has Step"@en ;
+    rdfs:comment "Declares a workflow step."@en ;
+    rdfs:domain ai:Workflow ;
+    rdfs:range ai:WorkflowStep .
+
+ai:hasUncertainty a owl:ObjectProperty ;
+    rdfs:label "has Uncertainty"@en ;
+    rdfs:comment "Associates an uncertainty estimate with an observation."@en ;
+    rdfs:domain ai:Measurement ;
+    rdfs:range ai:UncertaintyEstimate .
+
+ai:implementsProtocol a owl:ObjectProperty ;
+    rdfs:label "implements Protocol"@en ;
+    rdfs:comment "Names the communications contract of a connector."@en ;
+    rdfs:domain ai:Connector ;
+    rdfs:range ai:Protocol .
+
+ai:inEnvironment a owl:ObjectProperty ;
+    rdfs:label "in Environment"@en ;
+    rdfs:comment "Identifies the environment of execution."@en ;
+    rdfs:domain ai:Activity ;
+    rdfs:range ai:Environment .
+
+ai:includes a owl:ObjectProperty ;
+    rdfs:label "includes"@en ;
+    rdfs:comment "Identifies a structural part of an artifact."@en ;
+    rdfs:domain ai:Artifact ;
+    rdfs:range ai:Artifact .
+
+ai:inputSchema a owl:ObjectProperty ;
+    rdfs:label "input Schema"@en ;
+    rdfs:comment "Describes a tool input contract."@en ;
+    rdfs:domain ai:Tool ;
+    rdfs:range ai:InterfaceSchema .
+
+ai:instantiates a owl:ObjectProperty ;
+    rdfs:label "instantiates"@en ;
+    rdfs:comment "Identifies the agent definition of a runtime actor."@en ;
+    rdfs:domain ai:AgentInstance ;
+    rdfs:range ai:AgentDefinition .
+
+ai:invokes a owl:ObjectProperty ;
+    rdfs:label "invokes"@en ;
+    rdfs:comment "Identifies the target of an attempted invocation."@en ;
+    rdfs:domain ai:ToolCall ;
+    rdfs:range ai:Tool ;
+    rdfs:subPropertyOf ai:uses .
+
+ai:metric a owl:ObjectProperty ;
+    rdfs:label "metric"@en ;
+    rdfs:comment "Identifies the metric definition."@en ;
+    rdfs:domain ai:Measurement ;
+    rdfs:range ai:Metric .
+
+ai:mitigates a owl:ObjectProperty ;
+    rdfs:label "mitigates"@en ;
+    rdfs:comment "Links a control to the risk it addresses."@en ;
+    rdfs:domain ai:Control ;
+    rdfs:range ai:RiskScenario .
+
+ai:observedOn a owl:ObjectProperty ;
+    rdfs:label "observed On"@en ;
+    rdfs:comment "Identifies the activity to which the measured value applies."@en ;
+    rdfs:domain ai:Measurement ;
+    rdfs:range ai:Activity .
+
+ai:offersSkill a owl:ObjectProperty ;
+    rdfs:label "offers Skill"@en ;
+    rdfs:comment "Declares a skill available to an agent design."@en ;
+    rdfs:domain ai:AgentDefinition ;
+    rdfs:range ai:Skill .
+
+ai:onSlice a owl:ObjectProperty ;
+    rdfs:label "on Slice"@en ;
+    rdfs:comment "Identifies the population subset for a measurement."@en ;
+    rdfs:domain ai:Measurement ;
+    rdfs:range ai:PopulationSlice .
+
+ai:outcome a owl:DatatypeProperty ;
+    rdfs:label "outcome"@en ;
+    rdfs:comment "Records an activity outcome such as approved, denied or succeeded."@en ;
+    rdfs:domain ai:Activity ;
+    rdfs:range xsd:string .
+
+ai:outputSchema a owl:ObjectProperty ;
+    rdfs:label "output Schema"@en ;
+    rdfs:comment "Describes a tool response contract."@en ;
+    rdfs:domain ai:Tool ;
+    rdfs:range ai:InterfaceSchema .
+
+ai:partOf a owl:ObjectProperty ;
+    rdfs:label "part Of"@en ;
+    rdfs:comment "Identifies an enclosing execution or study."@en ;
+    rdfs:domain ai:Activity ;
+    rdfs:range ai:Activity .
+
+ai:performedBy a owl:ObjectProperty ;
+    rdfs:label "performed By"@en ;
+    rdfs:comment "Attributes an observed activity to a participating actor."@en ;
+    rdfs:domain ai:Activity ;
+    rdfs:range ai:Actor ;
+    rdfs:subPropertyOf prov:wasAssociatedWith .
+
+ai:permitsTool a owl:ObjectProperty ;
+    rdfs:label "permits Tool"@en ;
+    rdfs:comment "Identifies a tool in the grant scope."@en ;
+    rdfs:domain ai:PermissionGrant ;
+    rdfs:range ai:Tool .
+
+ai:precedes a owl:ObjectProperty ;
+    rdfs:label "precedes"@en ;
+    rdfs:comment "Declares an ordering dependency between steps."@en ;
+    rdfs:domain ai:WorkflowStep ;
+    rdfs:range ai:WorkflowStep .
+
+ai:produces a owl:ObjectProperty ;
+    rdfs:label "produces"@en ;
+    rdfs:comment "Records an output generated by an activity."@en ;
+    rdfs:domain ai:Activity ;
+    rdfs:range ai:Artifact ;
+    rdfs:subPropertyOf prov:generated .
+
+ai:pursues a owl:ObjectProperty ;
+    rdfs:label "pursues"@en ;
+    rdfs:comment "Associates an agent design with an intended outcome."@en ;
+    rdfs:domain ai:AgentDefinition ;
+    rdfs:range ai:Objective .
+
+ai:readsContext a owl:ObjectProperty ;
+    rdfs:label "reads Context"@en ;
+    rdfs:comment "Identifies the context presented at inference."@en ;
+    rdfs:domain ai:Inference ;
+    rdfs:range ai:ContextSnapshot ;
+    rdfs:subPropertyOf ai:uses .
+
+ai:realizes a owl:ObjectProperty ;
+    rdfs:label "realizes"@en ;
+    rdfs:comment "Identifies an ability implemented by the subject."@en ;
+    rdfs:domain ai:Artifact ;
+    rdfs:range ai:Capability .
+
+ai:replicates a owl:ObjectProperty ;
+    rdfs:label "replicates"@en ;
+    rdfs:comment "Identifies an earlier study being reassessed."@en ;
+    rdfs:domain ai:ReplicationStudy ;
+    rdfs:range ai:Study .
+
+ai:restores a owl:ObjectProperty ;
+    rdfs:label "restores"@en ;
+    rdfs:comment "Identifies the earlier deployment selected for restoration."@en ;
+    rdfs:domain ai:Rollback ;
+    rdfs:range ai:Deployment .
+
+ai:runsWith a owl:ObjectProperty ;
+    rdfs:label "runs With"@en ;
+    rdfs:comment "Identifies the harness used for this execution."@en ;
+    rdfs:domain ai:Activity ;
+    rdfs:range ai:Harness ;
+    rdfs:subPropertyOf ai:uses .
+
+ai:scopeEnvironment a owl:ObjectProperty ;
+    rdfs:label "scope Environment"@en ;
+    rdfs:comment "Identifies the environment in which a grant applies."@en ;
+    rdfs:domain ai:PermissionGrant ;
+    rdfs:range ai:Environment .
+
+ai:seed a owl:DatatypeProperty ;
+    rdfs:label "seed"@en ;
+    rdfs:comment "Records the random seed for an experimental trial."@en ;
+    rdfs:domain ai:Trial ;
+    rdfs:range xsd:integer .
+
+ai:splitOf a owl:ObjectProperty ;
+    rdfs:label "split Of"@en ;
+    rdfs:comment "Identifies the parent collection of a split."@en ;
+    rdfs:domain ai:DatasetSplit ;
+    rdfs:range ai:Dataset .
+
+ai:splitRole a owl:DatatypeProperty ;
+    rdfs:label "split Role"@en ;
+    rdfs:comment "Identifies the experimental role such as training or held-out test."@en ;
+    rdfs:domain ai:DatasetSplit ;
+    rdfs:range xsd:string .
+
+ai:startedAt a owl:DatatypeProperty ;
+    rdfs:label "started At"@en ;
+    rdfs:comment "Records the start instant."@en ;
+    rdfs:domain ai:Activity ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf prov:startedAtTime .
+
+ai:supportedBy a owl:ObjectProperty ;
+    rdfs:label "supported By"@en ;
+    rdfs:comment "Identifies evidence or results supporting an assertion."@en ;
+    rdfs:domain ai:Artifact ;
+    rdfs:range ai:Artifact .
+
+ai:targets a owl:ObjectProperty ;
+    rdfs:label "targets"@en ;
+    rdfs:comment "Identifies the monitored entity about which an alert was raised."@en ;
+    rdfs:domain ai:Alert ;
+    rdfs:range ai:Entity .
+
+ai:tests a owl:ObjectProperty ;
+    rdfs:label "tests"@en ;
+    rdfs:comment "Identifies a hypothesis examined."@en ;
+    rdfs:domain ai:Study ;
+    rdfs:range ai:Hypothesis .
+
+ai:triggeredBy a owl:ObjectProperty ;
+    rdfs:label "triggered By"@en ;
+    rdfs:comment "Identifies an activity which prompted this activity."@en ;
+    rdfs:domain ai:Activity ;
+    rdfs:range ai:Activity .
+
+ai:underCondition a owl:ObjectProperty ;
+    rdfs:label "under Condition"@en ;
+    rdfs:comment "Identifies the treatment applied in a trial."@en ;
+    rdfs:domain ai:Trial ;
+    rdfs:range ai:ExperimentalCondition .
+
+ai:underGrant a owl:ObjectProperty ;
+    rdfs:label "under Grant"@en ;
+    rdfs:comment "Identifies the authorization asserted for a call."@en ;
+    rdfs:domain ai:ToolCall ;
+    rdfs:range ai:PermissionGrant .
+
+ai:unit a owl:DatatypeProperty ;
+    rdfs:label "unit"@en ;
+    rdfs:comment "Names the measurement unit or scale."@en ;
+    rdfs:domain ai:Metric ;
+    rdfs:range xsd:string .
+
+ai:usesBenchmark a owl:ObjectProperty ;
+    rdfs:label "uses Benchmark"@en ;
+    rdfs:comment "Identifies the evaluation procedure administered."@en ;
+    rdfs:domain ai:EvaluationRun ;
+    rdfs:range ai:Benchmark ;
+    rdfs:subPropertyOf ai:uses .
+
+ai:usesMethod a owl:ObjectProperty ;
+    rdfs:label "uses Method"@en ;
+    rdfs:comment "Identifies a research method adopted in a study."@en ;
+    rdfs:domain ai:Study ;
+    rdfs:range ai:ResearchMethod .
+
+ai:usesModel a owl:ObjectProperty ;
+    rdfs:label "uses Model"@en ;
+    rdfs:comment "Identifies the model used for one inference."@en ;
+    rdfs:domain ai:Inference ;
+    rdfs:range ai:Model ;
+    rdfs:subPropertyOf ai:uses .
+
+ai:usesSkill a owl:ObjectProperty ;
+    rdfs:label "uses Skill"@en ;
+    rdfs:comment "Identifies the skill release actually executed."@en ;
+    rdfs:domain ai:SkillExecution ;
+    rdfs:range ai:Skill ;
+    rdfs:subPropertyOf ai:uses .
+
+ai:value a owl:DatatypeProperty ;
+    rdfs:label "value"@en ;
+    rdfs:comment "Numeric observation in the unit defined by the metric."@en ;
+    rdfs:domain ai:Measurement ;
+    rdfs:range xsd:decimal .
+
+ai:version a owl:DatatypeProperty ;
+    rdfs:label "version"@en ;
+    rdfs:comment "Records a release identifier scoped to the artifact family."@en ;
+    rdfs:domain ai:Artifact ;
+    rdfs:range xsd:string .
+
+ai:Alert a owl:Class ;
+    rdfs:label "Alert"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Recorded notification of a condition requiring attention."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:ApprovalDecision a owl:Class ;
+    rdfs:label "Approval Decision"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Accountable decision on a particular proposed action."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:Architecture a owl:Class ;
+    rdfs:label "Architecture"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Structural design of a model, including its component arrangement."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Capability a owl:Class ;
+    rdfs:label "Capability"@en ;
+    dcterms:subject "Foundation" ;
+    rdfs:comment "Ability expressed independently of the implementation that realizes it."@en ;
+    rdfs:subClassOf ai:Entity .
+
+ai:ContextSnapshot a owl:Class ;
+    rdfs:label "Context Snapshot"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Record of the inputs actually assembled for one inference."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Control a owl:Class ;
+    rdfs:label "Control"@en ;
+    dcterms:subject "Governance and assurance" ;
+    rdfs:comment "Safeguard designed to modify a risk."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Dataset a owl:Class ;
+    rdfs:label "Dataset"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Identified collection of data with a defined scope and provenance."@en ;
+    rdfs:subClassOf dcat:Dataset,
+        ai:Artifact .
+
+ai:Delegation a owl:Class ;
+    rdfs:label "Delegation"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Assignment of work to another runtime actor."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:FailureMode a owl:Class ;
+    rdfs:label "Failure Mode"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Recurring pattern of failure used to classify evaluation or incident evidence."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:HyperparameterSet a owl:Class ;
+    rdfs:label "Hyperparameter Set"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Configuration of learning rate, optimizer, batch size or other training choices."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Hypothesis a owl:Class ;
+    rdfs:label "Hypothesis"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Testable statement anticipating a relationship or outcome."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Incident a owl:Class ;
+    rdfs:label "Incident"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Recorded operational or security event requiring investigation."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:LearningMethod a owl:Class ;
+    rdfs:label "Learning Method"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Description of a learning procedure such as supervised, self-supervised or reinforcement learning."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:License a owl:Class ;
+    rdfs:label "License"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Terms governing rights to use, modify or distribute an artifact."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Limitation a owl:Class ;
+    rdfs:label "Limitation"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Recorded boundary on interpretation or generalization."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Objective a owl:Class ;
+    rdfs:label "Objective"@en ;
+    dcterms:subject "Foundation" ;
+    rdfs:comment "Intended outcome used to guide work or assess success."@en ;
+    rdfs:subClassOf ai:Entity .
+
+ai:Policy a owl:Class ;
+    rdfs:label "Policy"@en ;
+    dcterms:subject "Governance and assurance" ;
+    rdfs:comment "Rule set governing behavior, access, review or accountability."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:PopulationSlice a owl:Class ;
+    rdfs:label "Population Slice"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Definition of a subset used to study differential performance."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Protocol a owl:Class ;
+    rdfs:label "Protocol"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Interaction contract implemented by communicating components."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:ReplicationStudy a owl:Class ;
+    rdfs:label "Replication Study"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Study attempting to reassess an earlier investigation."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:ResearchClaim a owl:Class ;
+    rdfs:label "Research Claim"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Interpretation linked to supporting evidence and scope."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:ResearchMethod a owl:Class ;
+    rdfs:label "Research Method"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Description of an experimental, qualitative, observational or mixed method."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:ResearchQuestion a owl:Class ;
+    rdfs:label "Research Question"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Question investigated by a study."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:RiskScenario a owl:Class ;
+    rdfs:label "Risk Scenario"@en ;
+    dcterms:subject "Governance and assurance" ;
+    rdfs:comment "Description of a possible event and its consequences."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Rollback a owl:Class ;
+    rdfs:label "Rollback"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Action restoring a previously selected deployment state."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:SkillExecution a owl:Class ;
+    rdfs:label "Skill Execution"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Observed application of a specific skill during execution."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:SkillManifest a owl:Class ;
+    rdfs:label "Skill Manifest"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Document declaring the identity, purpose and use of a skill package."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:TaskSpecification a owl:Class ;
+    rdfs:label "Task Specification"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Definition of the prediction, generation, decision or interaction task."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:UncertaintyEstimate a owl:Class ;
+    rdfs:label "Uncertainty Estimate"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Description of variation or uncertainty associated with a finding."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Workflow a owl:Class ;
+    rdfs:label "Workflow"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Definition of coordinated steps, ordering and branching."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:AgentInstance a owl:Class ;
+    rdfs:label "Agent Instance"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Instantiated software actor executing an agent definition."@en ;
+    rdfs:subClassOf prov:SoftwareAgent,
+        ai:Actor .
+
+ai:Benchmark a owl:Class ;
+    rdfs:label "Benchmark"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Defined evaluation tasks, data and scoring procedure."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Connector a owl:Class ;
+    rdfs:label "Connector"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Adapter that makes external interfaces available to a system."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:DatasetSplit a owl:Class ;
+    rdfs:label "Dataset Split"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Identified selection of records assigned a particular experimental role."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Deployment a owl:Class ;
+    rdfs:label "Deployment"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Action making an artifact available in an environment."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:Environment a owl:Class ;
+    rdfs:label "Environment"@en ;
+    dcterms:subject "Foundation" ;
+    rdfs:comment "Execution context with particular resources, configuration and access boundaries."@en ;
+    rdfs:subClassOf ai:Entity .
+
+ai:EvaluationRun a owl:Class ;
+    rdfs:label "Evaluation Run"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Execution that assesses a target against a benchmark or rubric."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:Inference a owl:Class ;
+    rdfs:label "Inference"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Application of a model to a concrete input context."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:InterfaceSchema a owl:Class ;
+    rdfs:label "Interface Schema"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Contract describing admissible inputs or outputs at an interface."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Metric a owl:Class ;
+    rdfs:label "Metric"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Definition of a measurement, including its interpretation."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Modality a owl:Class ;
+    rdfs:label "Modality"@en ;
+    dcterms:subject "Development and lifecycle" ;
+    rdfs:comment "Kind of information consumed or produced, such as text, image, audio or sensor data."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:ToolCall a owl:Class ;
+    rdfs:label "Tool Call"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "One attempted invocation of a tool interface."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:Trial a owl:Class ;
+    rdfs:label "Trial"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Individual execution under a specified experimental condition."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:AgentDefinition a owl:Class ;
+    rdfs:label "Agent Definition"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Specification of an agent’s objectives, behavior, resources and interfaces."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:ExperimentalCondition a owl:Class ;
+    rdfs:label "Experimental Condition"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Specification of a treatment or comparison configuration."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:WorkflowStep a owl:Class ;
+    rdfs:label "Workflow Step"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Definition of one unit of work inside a workflow."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Harness a owl:Class ;
+    rdfs:label "Harness"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Software that supplies an execution loop, context and instrumentation for a workload."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:PermissionGrant a owl:Class ;
+    rdfs:label "Permission Grant"@en ;
+    dcterms:subject "Governance and assurance" ;
+    rdfs:comment "Recorded authorization scoped to an actor, tool and context."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Skill a owl:Class ;
+    rdfs:label "Skill"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Reusable package of instructions and optional resources for performing a task."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Study a owl:Class ;
+    rdfs:label "Study"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Investigation addressing one or more research questions."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:TrainingRun a owl:Class ;
+    rdfs:label "Training Run"@en ;
+    dcterms:subject "Operations" ;
+    rdfs:comment "Execution that fits model parameters from data."@en ;
+    rdfs:subClassOf ai:Activity .
+
+ai:Measurement a owl:Class ;
+    rdfs:label "Measurement"@en ;
+    dcterms:subject "Research and evaluation" ;
+    rdfs:comment "Observed value of a metric for an identified activity."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Actor a owl:Class ;
+    rdfs:label "Actor"@en ;
+    dcterms:subject "Foundation" ;
+    rdfs:comment "Person, organization or runtime software agent bearing responsibility."@en ;
+    rdfs:subClassOf prov:Agent,
+        ai:Entity .
+
+ai:Tool a owl:Class ;
+    rdfs:label "Tool"@en ;
+    dcterms:subject "Application design" ;
+    rdfs:comment "Callable interface for an operation on data or an external system."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:uses a owl:ObjectProperty ;
+    rdfs:label "uses"@en ;
+    rdfs:comment "Records an artifact actually used by an activity."@en ;
+    rdfs:domain ai:Activity ;
+    rdfs:range ai:Artifact ;
+    rdfs:subPropertyOf prov:used .
+
+ai:Model a owl:Class ;
+    rdfs:label "Model"@en ;
+    dcterms:subject "Models and data" ;
+    rdfs:comment "Identified model artifact usable for inference or training."@en ;
+    rdfs:subClassOf ai:Artifact .
+
+ai:Entity a owl:Class ;
+    rdfs:label "Entity"@en ;
+    dcterms:subject "Foundation" ;
+    rdfs:comment "Identifiable thing described in the AI system inventory."@en .
+
+ai:Activity a owl:Class ;
+    rdfs:label "Activity"@en ;
+    dcterms:subject "Foundation" ;
+    rdfs:comment "Occurrence with a distinct execution identity."@en ;
+    rdfs:subClassOf prov:Activity,
+        ai:Entity ;
+    owl:disjointWith ai:Artifact .
+
+ai:Artifact a owl:Class ;
+    rdfs:label "Artifact"@en ;
+    dcterms:subject "Foundation" ;
+    rdfs:comment "Identifiable information or software item that can be used, released or produced."@en ;
+    rdfs:subClassOf prov:Entity,
+        ai:Entity .
+

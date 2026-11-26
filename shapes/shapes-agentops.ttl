@@ -1,0 +1,59 @@
+# Turtle 1.1. SHACL shapes for the AgentOps part of AAO (checked against examples/monthly-report.ttl).
+@prefix aao: <https://leger.ca/aao/> .
+@prefix afporg: <https://agentflowplus.local/ontology/organization/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aao:MissionShape a sh:NodeShape ;
+    sh:targetClass aao:Mission ;
+    sh:property [ sh:path aao:scopedToEngagement ; sh:class afporg:Engagement ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:missionStatus ; sh:datatype xsd:string ; sh:in ( "succeeded" "failed" "rejected" "expired" "cancelled" "running" "waiting_approval" "blocked" "needs_reconciliation" "paused" "draft" ) ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:hasPlanVersion ; sh:class aao:MissionPlan ; sh:minCount 1 ] .
+
+aao:MissionTaskShape a sh:NodeShape ;
+    sh:targetClass aao:MissionTask ;
+    sh:property [ sh:path aao:executorKind ; sh:datatype xsd:string ; sh:in ( "sql_read" "agent" "pdf" "mail_compose" "approval" "mail_send" ) ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:effectKind ; sh:datatype xsd:string ; sh:in ( "none" "read" "external_write" ) ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:retryClass ; sh:datatype xsd:string ; sh:in ( "none" "transient" "repair" ) ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:taskState ; sh:datatype xsd:string ; sh:in ( "pending" "running" "waiting" "blocked" "succeeded" "failed" "expired" "needs_reconciliation" ) ; sh:maxCount 1 ] .
+
+aao:TaskAttemptShape a sh:NodeShape ;
+    sh:targetClass aao:TaskAttempt ;
+    sh:property [ sh:path aao:attemptOf ; sh:class aao:MissionTask ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:attemptNumber ; sh:datatype xsd:integer ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:taskState ; sh:datatype xsd:string ; sh:in ( "pending" "running" "waiting" "blocked" "succeeded" "failed" "expired" "needs_reconciliation" ) ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:errorClass ; sh:datatype xsd:string ; sh:in ( "invalid_output" "transient" "denied" "missing_prerequisite" "confirmed_external_failure" "uncertain_external" "budget" "stale_approval" "fatal" ) ; sh:maxCount 1 ] .
+
+aao:ModelCallShape a sh:NodeShape ;
+    sh:targetClass aao:ModelCall ;
+    sh:property [ sh:path aao:calledModel ; sh:class aao:Model ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:hasCostState ; sh:class aao:CostState ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+aao:DecisionRecordShape a sh:NodeShape ;
+    sh:targetClass aao:DecisionRecord ;
+    sh:property [ sh:path aao:decidedBy ; sh:class afporg:Stakeholder ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:withAssurance ; sh:class aao:IdentityAssurance ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:outcome ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+aao:HumanDecisionRequestShape a sh:NodeShape ;
+    sh:targetClass aao:HumanDecisionRequest ;
+    sh:property [ sh:path aao:requestKind ; sh:datatype xsd:string ; sh:in ( "approval" "input" "question" "action" ) ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:requestStatus ; sh:datatype xsd:string ; sh:in ( "pending" "decided" "consumed" "expired" "cancelled" ) ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:decidableByRole ; sh:class afporg:Role ; sh:minCount 1 ] .
+
+aao:ToolGrantShape a sh:NodeShape ;
+    sh:targetClass aao:ToolGrant ;
+    sh:property [ sh:path aao:scopedToEngagement ; sh:class afporg:Engagement ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+aao:WriteOperationShape a sh:NodeShape ;
+    sh:targetClass aao:WriteOperation ;
+    sh:property [ sh:path aao:operationState ; sh:datatype xsd:string ; sh:in ( "pending" "uncertain" "confirmed" "failed" ) ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:payloadHash ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:idempotencyKey ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path aao:classifiedRisk ; sh:class aao:WriteRiskLevel ; sh:maxCount 1 ] ;
+    sh:sparql [ sh:message "A confirmed write must be settled by a connector receipt." ;
+        sh:select """PREFIX aao: <https://leger.ca/aao/>
+            SELECT $this WHERE { $this aao:operationState "confirmed" . FILTER NOT EXISTS { $this aao:settledByReceipt ?r } }""" ] ,
+      [ sh:message "The payload dispatched must be byte-identical to the payload approved (same hash)." ;
+        sh:select """PREFIX aao: <https://leger.ca/aao/>
+            SELECT $this WHERE { $this aao:authorizedBy ?d ; aao:payloadHash ?h . ?d aao:payloadHash ?hd . FILTER (?h != ?hd) }""" ] .
